@@ -54,6 +54,15 @@ async function check(browser, name, viewport, reducedMotion) {
   await page.locator("#map-markers .exhibit-marker").nth(1).click();
   assert.match(await page.locator("#map-detail").textContent(), /SUE.*Hell Creek Formation/s);
 
+  const silhouette = page.locator('.scale-board image');
+  assert.equal(await silhouette.getAttribute("href"), "assets/trex-sue-scale.svg");
+  const animalBounds = await silhouette.evaluate(image => {
+    const { x, y, width, height } = image.getBBox();
+    return { x, width, baseline: y + height };
+  });
+  assert.equal(animalBounds.x, 35);
+  assert.equal(animalBounds.width, 12 * 50);
+  assert.ok(Math.abs(animalBounds.baseline - 245) < 0.01);
   await page.locator("#units").click();
   assert.match(await page.locator(".scale-board").textContent(), /39\.4 ft/);
   assert.equal(await page.locator("#units").evaluate(button => button === document.activeElement), true);

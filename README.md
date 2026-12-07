@@ -15,7 +15,7 @@ With Playwright and Chromium available, run `node scripts/smoke.cjs` against the
 ## Artwork and data
 
 - The entrance uses original generated art. It depicts a speculative floodplain scene and life reconstruction. Desktop and mobile WebP files are served locally.
-- The anatomical outline, skeletal overlay and black scale silhouette are original schematics. The scale graphic uses 50 SVG units per metre and puts the human and animal on the same baseline. Its 12 m animal and 1.75 m person are reference sizes.
+- The anatomy outline and skeletal overlay are original schematics. The black scale silhouette is the SUE (FMNH PR 2081) outline isolated, cropped and recolored from [Tyrannosaurus specimens by KoprX](https://commons.wikimedia.org/wiki/File:Tyrannosaurus_specimens.svg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The chart uses 50 SVG units per metre, with a 12 m animal and 1.75 m person on the same baseline. Both are reference sizes.
 - The modern locator uses public-domain [Natural Earth data](https://www.naturalearthdata.com/about/terms-of-use/). Rebuild it with `python3 scripts/build-map.py COUNTRIES.geojson BOUNDARY_LINES.geojson` using the 110m admin-0 countries and 50m admin-1 boundary lines from [Natural Earth Vector](https://github.com/nvkelso/natural-earth-vector). Markers represent selected fossil discovery regions. No inferred range polygon is displayed.
 - Exhibit claims link to museum accounts and research papers. Label estimates and anatomical inferences wherever they appear. Cite a documented specimen before adding a fossil marker.
 
