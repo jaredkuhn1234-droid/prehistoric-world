@@ -66,9 +66,9 @@ async function checkDesktop(browser) {
   }
 }
 
-async function checkMobile(browser) {
+async function checkMobile(browser, width) {
   const page = await browser.newPage({
-    viewport: { width: 390, height: 850 },
+    viewport: { width, height: 700 },
     hasTouch: true,
     reducedMotion: "reduce",
     ignoreHTTPSErrors,
@@ -82,19 +82,47 @@ async function checkMobile(browser) {
     await whole.waitFor();
     assert.equal(await stage.locator("#toggle-skeleton-orbit").isHidden(), true);
     const original = await modelOrbit(viewer);
-    const tail = viewer.getByRole("button", { name: "Tail", exact: true });
-    for (const name of ["Skull", "Tail"]) {
-      const pin = await viewer.getByRole("button", { name, exact: true }).boundingBox();
-      const canvas = await viewer.boundingBox();
-      assert.ok(pin.x >= canvas.x && pin.x + pin.width <= canvas.x + canvas.width);
+    const note = page.locator("#skeleton-tour-detail");
+    const regions = page.locator("#skeleton-tour-regions");
+    const names = ["Skull", "Forelimbs", "Rib cage", "Hindlimbs", "Tail"];
+    const boxes = await Promise.all(names.map(name => viewer.getByRole("button", { name, exact: true }).boundingBox()));
+    const canvas = await viewer.boundingBox();
+    for (const box of boxes) {
+      assert.ok(Math.round(box.width) >= 44 && Math.round(box.height) >= 44);
+      assert.ok(box.x >= canvas.x && box.x + box.width <= canvas.x + canvas.width);
     }
-    await snapshot(page, "skeleton-mobile");
-    await tail.tap();
-    assert.equal(await page.locator("#skeleton-tour-detail h3").textContent(), "Tail");
-    assert.ok((await modelOrbit(viewer)).radius < original.radius * 0.8);
-    await page.locator("#skeleton-tour-regions").getByRole("button", { name: "Hindlimbs" }).tap();
-    assert.equal(await page.locator("#skeleton-tour-detail h3").textContent(), "Hindlimbs");
-    console.log("Mobile touch, alternate controls and reduced motion passed");
+    for (const [a, b] of [[0, 1], [1, 2]]) {
+      const first = boxes[a];
+      const next = boxes[b];
+      assert.ok(first.y + first.height <= next.y || next.y + next.height <= first.y);
+    }
+    await snapshot(page, "skeleton-mobile-" + width);
+
+    // Start with the note extending under the bottom edge to exercise the scroll.
+    await stage.evaluate(element => {
+      scrollBy({ top: element.getBoundingClientRect().bottom - innerHeight + 30, behavior: "instant" });
+    });
+    for (const name of ["Skull", "Forelimbs", "Tail"]) {
+      await viewer.getByRole("button", { name, exact: true }).tap();
+      assert.equal(await note.locator("h3").textContent(), name);
+      assert.ok((await modelOrbit(viewer)).radius < original.radius * 0.8);
+      await page.waitForFunction(() => {
+        const note = document.querySelector("#skeleton-tour-detail").getBoundingClientRect();
+        const stage = document.querySelector(".skeleton-tour-stage").getBoundingClientRect();
+        const regions = document.querySelector("#skeleton-tour-regions").getBoundingClientRect();
+        const bar = document.querySelector(".chapter-nav").getBoundingClientRect();
+        return Math.abs(note.top - stage.bottom) < 2 &&
+          note.top >= bar.bottom && note.bottom < innerHeight &&
+          regions.top >= note.bottom;
+      }, {}, { timeout: 5000 });
+      if (name === "Skull" && process.env.EXHIBIT_SCREENSHOTS) {
+        await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/skeleton-note-" + width + ".png" });
+      }
+      if (name !== "Tail") await whole.tap();
+    }
+    await regions.getByRole("button", { name: "Hindlimbs" }).tap();
+    assert.equal(await note.locator("h3").textContent(), "Hindlimbs");
+    console.log("Mobile touch targets, note visibility and reduced motion passed at " + width + "px");
   } finally {
     await page.close();
   }
@@ -120,7 +148,8 @@ async function checkFallback(browser) {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: launchArgs });
   try {
     await checkDesktop(browser);
-    await checkMobile(browser);
+    await checkMobile(browser, 390);
+    await checkMobile(browser, 320);
     await checkFallback(browser);
   } finally {
     await browser.close();

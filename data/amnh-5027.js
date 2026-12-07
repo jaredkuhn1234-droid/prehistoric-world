@@ -3,6 +3,7 @@
 export const skeletonRegions = [
   {
     title: "Skull",
+    mobilePin: "above",
     position: "19.8196m 15.9416m -0.4873m",
     normal: "0.3069 0.9025 -0.3022",
     orbit: [164, 74, 23],
@@ -10,6 +11,7 @@ export const skeletonRegions = [
   },
   {
     title: "Forelimbs",
+    mobilePin: "below",
     position: "13.1460m 11.6303m -1.5413m",
     normal: "0.9023 0.0474 -0.4286",
     orbit: [154, 83, 20],
