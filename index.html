@@ -1,5 +1,5 @@
 <!doctype html><html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.7.0">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.7.3">
 </head>
 <body><a class="skip-link" href="#anatomy">Skip to the exhibit</a><div class="read-progress" aria-hidden="true"></div>
 <header><strong>PREHISTORIC WORLD <small> / DIGITAL MUSEUM</small></strong><nav><a href="#collection">Encyclopedia</a><a href="#geography">Fossil map</a><a href="#timeline">Timeline</a><a href="#sources">Sources</a></nav></header>
@@ -14,8 +14,16 @@
   <p class="section-intro">Choose a region to see what the bones reveal and where scientists rely on models or inference.</p>
   <div class="interactive-exhibit">
     <div>
-      <div class="exhibit-visual anatomy-visual"><img src="assets/trex-diagram.svg" alt="" width="600" height="250"><img class="skeleton-overlay" src="assets/trex-bones.svg" alt="" width="600" height="250" hidden><div id="anatomy-markers" aria-hidden="true"></div></div>
+      <div class="exhibit-visual anatomy-visual">
+        <img src="assets/sue-skeleton-side.webp" alt="Side-view skeletal reconstruction of SUE, showing the skull, rib cage, limbs and tail" width="1200" height="384" loading="lazy">
+        <div id="anatomy-markers" aria-hidden="true"></div>
+      </div>
       <div id="anatomy-controls" class="exhibit-controls" role="group" aria-label="Anatomical regions"></div>
+      <figure class="skeleton-top" hidden>
+        <img src="assets/sue-skeleton-top.webp" alt="SUE’s skeletal reconstruction from above, with the skull on the left and tail tapering to the right" width="1200" height="209" loading="lazy">
+        <figcaption>View from above</figcaption>
+      </figure>
+      <p class="visual-credit">SUE (FMNH PR 2081) · <a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Sue_skeletal_reconstruction.png">Reconstruction by Scott A. Hartman</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Cropped views</p>
     </div>
     <article id="anatomy-detail" class="exhibit-detail" aria-live="polite"></article>
   </div>
@@ -40,9 +48,9 @@
 <section id="biology" class="panel"><span class="eyebrow">Life history</span><h2>Understanding the animal</h2><div class="dossier"><article><h3>Classification</h3><p>Dinosauria · Theropoda · Tyrannosauridae · Tyrannosaurus rex. Named by Henry Fairfield Osborn in 1905. <a href="https://www.amnh.org/dinosaurs/tyrannosaurus-rex">AMNH</a></p></article><article><h3>Feeding ecology</h3><p>Its large skull and teeth were adaptations for feeding on other animals. Predation and scavenging are not mutually exclusive behaviors. Potential prey included horned dinosaurs and duck-billed dinosaurs. <a href="https://australian.museum/learn/dinosaurs/fact-sheets/tyrannosaurus-rex/">Australian Museum</a></p></article><article><h3>Ancient habitat</h3><p>Parts of present-day Montana and Wyoming were then lowland environments with rivers and floodplains. Modern landscapes are not a direct representation of Cretaceous habitats. <a href="https://www.si.edu/newsdesk/factsheets/tyrannosaurus-rex">Smithsonian</a></p></article><article><h3>Growth and aging</h3><p>Growth marks preserved inside fossil bones allow researchers to estimate age and reconstruct growth histories. Such estimates depend on preservation and interpretation. <a href="https://www.amnh.org/dinosaurs/tyrannosaurus-rex">AMNH</a></p></article><article><h3>Discovery history</h3><p>Early partial skeletons were collected in Wyoming and Montana by Barnum Brown in 1900 and 1902, before the formal naming of the species in 1905. <a href="https://australian.museum/learn/dinosaurs/fact-sheets/tyrannosaurus-rex/">Australian Museum</a></p></article><article><h3>What remains uncertain</h3><p>Exact coloration, individual behavior, maximum running speed and precise geographic range cannot be directly observed in fossils. Reconstructions and numerical estimates must be distinguished from preserved evidence.</p></article></div><div class="dossier" id="research-notes"></div></section>
 <section id="timeline" class="panel"><span class="eyebrow">Deep time</span><h2>The age of dinosaurs</h2><div class="timeline" aria-label="Mesozoic timeline; highlighted end marks T. rex range"><i></i></div><div class="periods"><button data-period="triassic">Triassic</button><button data-period="jurassic">Jurassic</button><button data-period="cretaceous" aria-pressed="true">Cretaceous</button></div><p id="period-detail" aria-live="polite"></p></section>
 <section id="collection"><h2>Creature encyclopedia</h2><label for="search">Search the collection</label><input id="search" type="search" placeholder="Species, period, diet…"><p id="count" aria-live="polite"></p><div id="results"></div></section>
-<section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy outline is an original schematic.</p><ol id="references"></ol></section></main>
-<footer>Prehistoric World · Prototype 0.7.1 · Independent educational project</footer>
+<section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol></section></main>
+<footer>Prehistoric World · Prototype 0.7.3 · Independent educational project</footer>
 <script src="app.js?v=0.7.1" type="module"></script>
 <script src="navigation.js?v=0.7.0" defer></script>
-<script src="exhibit.js?v=0.7.0" type="module"></script>
+<script src="exhibit.js?v=0.7.3" type="module"></script>
 </body></html>

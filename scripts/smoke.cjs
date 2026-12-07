@@ -30,6 +30,10 @@ async function check(browser, name, viewport, reducedMotion) {
     await motion.click();
   }
 
+  const plate = page.locator(".anatomy-visual img");
+  await plate.scrollIntoViewIfNeeded();
+  await plate.evaluate(img => img.decode());
+  assert.ok(await plate.evaluate(img => img.naturalWidth > 0));
   const regions = page.locator("#anatomy-controls button");
   assert.equal(await regions.count(), 10);
   for (const region of await regions.all()) {
@@ -38,11 +42,23 @@ async function check(browser, name, viewport, reducedMotion) {
     assert.equal(await region.getAttribute("aria-pressed"), "true");
     assert.equal(await page.locator("#anatomy-detail h3").textContent(), await region.textContent());
   }
-  assert.equal(await page.locator(".skeleton-overlay").isVisible(), true);
+  assert.equal(await page.locator(".skeleton-top").isVisible(), true);
+  await page.locator(".skeleton-top img").scrollIntoViewIfNeeded();
+  await page.locator(".skeleton-top img").evaluate(img => img.decode());
   await page.locator("#anatomy-markers .exhibit-marker").first().click();
   assert.equal(await page.locator("#anatomy-detail h3").textContent(), "Skull");
 
-  assert.equal(await page.locator(".skeleton-overlay").isHidden(), true);
+  assert.equal(await page.locator(".skeleton-top").isHidden(), true);
+  for (const [region, structure] of [
+    ["Skull", "Eye socket (orbit)"], ["Jaws", "Lower jaw (mandible)"], ["Teeth", "Exposed tooth crown"],
+  ]) {
+    await page.locator("#anatomy-controls").getByRole("button", { name: region, exact: true }).click();
+    assert.equal(await page.locator(".skull-detail figcaption").textContent(), structure);
+    await page.locator(".skull-detail img").evaluate(img => img.decode());
+  }
+  await page.locator(".fossil-photo summary").click();
+  await page.locator(".fossil-photo img").scrollIntoViewIfNeeded();
+  await page.locator(".fossil-photo img").evaluate(img => img.decode());
 
   const sites = page.locator("#map-controls button");
   assert.equal(await sites.count(), 3);
