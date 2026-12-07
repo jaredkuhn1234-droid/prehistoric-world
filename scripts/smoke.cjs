@@ -5,7 +5,7 @@ const base = process.env.EXHIBIT_URL || "http://localhost:3000/";
 const browserPath = process.env.CHROMIUM_PATH;
 
 async function check(browser, name, viewport, reducedMotion) {
-  const page = await browser.newPage({ viewport, reducedMotion });
+  const page = await browser.newPage({ viewport, reducedMotion, hasTouch: viewport.width <= 700 });
   const failures = [];
   page.on("pageerror", error => failures.push(error.message));
   page.on("response", response => {
@@ -50,14 +50,31 @@ async function check(browser, name, viewport, reducedMotion) {
   assert.equal(await page.locator("#anatomy-detail h3").textContent(), "Skull");
 
   assert.equal(await page.locator(".skeleton-top").isHidden(), true);
-  for (const [region, structure] of [
-    ["Skull", "Eye socket (orbit)"], ["Jaws", "Lower jaw (mandible)"], ["Teeth", "Exposed tooth crown"],
+  for (const [region, structure, image] of [
+    ["Skull", "Eye socket (orbit)", "skull"], ["Jaws", "Lower jaw (mandible)", "jaw"], ["Teeth", "Exposed tooth crown", "teeth"],
   ]) {
     await page.locator("#anatomy-controls").getByRole("button", { name: region, exact: true }).click();
     assert.equal(await page.locator(".skull-detail figcaption").textContent(), structure);
-    await page.locator(".skull-detail img").evaluate(img => img.decode());
+    const closeUp = page.locator(".skull-detail img");
+    assert.equal(await closeUp.getAttribute("src"), "assets/sue-" + image + "-detail.webp");
+    await closeUp.evaluate(img => img.decode());
   }
-  await page.locator(".fossil-photo summary").click();
+  if (viewport.width <= 700) {
+    await page.locator("#anatomy-controls").getByRole("button", { name: "Teeth", exact: true }).tap();
+    assert.equal(await page.locator("#anatomy-detail h3").evaluate(heading => {
+      const chapterBar = document.querySelector(".chapter-nav").getBoundingClientRect();
+      const box = heading.getBoundingClientRect();
+      return document.activeElement === heading && box.top >= chapterBar.bottom && box.bottom < innerHeight;
+    }), true);
+    await page.locator(".anatomy-back").click();
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), "Teeth");
+    await page.locator(".fossil-photo summary").click();
+  } else {
+    const plateBounds = await page.locator(".skull-detail").boundingBox();
+    const photoBounds = await page.locator(".fossil-photo").boundingBox();
+    assert.ok(photoBounds.x >= plateBounds.x + plateBounds.width);
+    assert.ok(Math.abs(photoBounds.y - plateBounds.y) < 2);
+  }
   await page.locator(".fossil-photo img").scrollIntoViewIfNeeded();
   await page.locator(".fossil-photo img").evaluate(img => img.decode());
 

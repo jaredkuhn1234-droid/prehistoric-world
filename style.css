@@ -127,11 +127,27 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 .skeleton-top figcaption { font-size: 13px; color: var(--muted); margin-top: 6px }
 .motion-paused { scroll-behavior: auto }
 
-.skull-detail { margin: 20px 0 12px; max-width: 380px }
-.skull-detail figcaption { color: var(--gold); font-size: 14px; margin-top: 6px }
-.skull-detail .exhibit-marker { width: 13px; height: 13px; pointer-events: none }
+#anatomy-detail { min-height: 0 }
+#anatomy-detail h3, #anatomy-controls button { scroll-margin-top: 84px }
+.anatomy-back { display: none }
+.anatomy-plates, .skeleton-top { grid-column: 1 / -1 }
+.anatomy-plates:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.skull-detail { margin: 0 }
+.skull-detail .exhibit-visual { background: #fff }
+.skull-detail figcaption { color: var(--gold); font-size: 14px; margin-top: 8px }
+.skull-detail .exhibit-marker { width: 15px; height: 15px; pointer-events: none }
 .fossil-photo summary { color: var(--gold); cursor: pointer }
-.fossil-photo img { display: block; max-width: min(100%, 300px); height: auto; margin-top: 14px }
+.fossil-photo img { display: block; max-width: 100%; width: auto; max-height: 440px; height: auto; margin-top: 14px }
+@media (max-width: 700px) {
+  .anatomy-back { display: inline-block; margin-top: 8px }
+  .anatomy-plates:not([hidden]) { grid-template-columns: minmax(0, 1fr) }
+  #anatomy-controls button { min-height: 44px }
+}
 
 .book-intro {
   --book-duration: 2.75s;
