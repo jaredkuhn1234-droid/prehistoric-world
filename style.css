@@ -126,3 +126,9 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 .skeleton-top img { width: 100%; height: auto; display: block; background: #fff }
 .skeleton-top figcaption { font-size: 13px; color: var(--muted); margin-top: 6px }
 .motion-paused { scroll-behavior: auto }
+
+.skull-detail { margin: 20px 0 12px; max-width: 380px }
+.skull-detail figcaption { color: var(--gold); font-size: 14px; margin-top: 6px }
+.skull-detail .exhibit-marker { width: 13px; height: 13px; pointer-events: none }
+.fossil-photo summary { color: var(--gold); cursor: pointer }
+.fossil-photo img { display: block; max-width: min(100%, 300px); height: auto; margin-top: 14px }
