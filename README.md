@@ -33,3 +33,9 @@ The right tibia of “Peter” (Peter_014) is a digital scan by Palaeo3D, archiv
 The web mesh was produced with gltfpack 1.3 using `gltfpack -i SOURCE.glb -o assets/models/peter-tibia.glb -si 0.008 -sp -se 0.003`. Recheck the three surface coordinates in `data/peter-tibia.js` if the mesh or its orientation changes.
 
 The locally bundled [model-viewer 4.0.0](https://www.npmjs.com/package/@google/model-viewer/v/4.0.0) and its license are in `assets/vendor`. The module and GLB load only when a visitor chooses to open the model. With the local server running, `node scripts/fossil-viewer-smoke.cjs` exercises the 3D interactions and the fallback using Chromium.
+
+### Full skeleton tour
+
+The full-body scan is [Thomas Flynn’s photogrammetry of the AMNH 5027 mount](https://sketchfab.com/3d-models/tyrannosaurus-rex-amnh-quick-scan-135a235bd3d743fbad55ab0919df23db), used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The mount includes restorations and its display base. The downloadable source is mirrored in [Objaverse](https://huggingface.co/datasets/allenai/objaverse). The site uses a texture-optimized GLB and a rendered preview of that same model. Use `gltfpack -i SOURCE.glb -o assets/models/amnh-5027.glb -tw -tl 2048 -tq 9` with gltfpack 1.3 to reproduce the web mesh. Recheck the point positions in `data/amnh-5027.js` if the model changes.
+
+Run `node scripts/skeleton-tour-smoke.cjs` against the local server to test the camera, touch hotspots, reduced motion, and the static fallback.
