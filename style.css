@@ -256,3 +256,22 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 @media (prefers-reduced-motion: reduce) {
   .book-intro { display: none }
 }
+
+.fossil-viewer-stage { position: relative; min-width: 0; background: #17221d; border: 1px solid var(--rule) }
+.fossil-viewer-stage model-viewer, .fossil-viewer-poster { display: block; width: 100%; aspect-ratio: 4 / 3 }
+.fossil-viewer-poster[hidden], .fossil-viewer-stage model-viewer[hidden] { display: none }
+.fossil-viewer-poster { position: relative }
+.fossil-viewer-poster img { width: 100%; height: 100%; object-fit: cover; display: block }
+.fossil-viewer-poster button { position: absolute; bottom: 14px; left: 14px; background: #122319f2 }
+#fossil-viewer-status { position: absolute; inset: auto 12px 64px; margin: 0; font-size: 13px; pointer-events: none }
+#fossil-viewer-status:not(:empty) { padding: 6px 10px; background: #121a16ed }
+.fossil-viewer-details { border-top: 1px solid var(--rule); padding-top: 4px }
+.fossil-3d-pin { border-radius: 50%; min-width: 38px; min-height: 38px; padding: 0; border: 2px solid var(--gold); background: #17281b; font-weight: 700 }
+.fossil-3d-pin:not([data-visible]) { visibility: hidden; pointer-events: none }
+.fossil-reset { position: absolute; right: 10px; top: 10px; font-size: 13px }
+@media (max-width: 700px) {
+  .fossil-viewer-stage model-viewer, .fossil-viewer-poster { aspect-ratio: 1 / 1 }
+}
+.fossil-viewer-stage model-viewer { height: auto }
+.fossil-viewer-stage model-viewer.fossil-model-loading { position: absolute; inset: 0; visibility: hidden }
+.fossil-3d-pin[aria-pressed="true"] { box-shadow: 0 0 0 3px #e2c58c66 }

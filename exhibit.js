@@ -89,6 +89,9 @@ function mountExhibit(prefix, entries) {
     if (entry.formation) add(detail, "p", entry.formation, "formation");
     add(detail, "p", entry.detail);
     sourceLink(detail, entry.source);
+    if (isAnatomy && entry.title === "Hindlimbs") {
+      add(add(detail, "p"), "a", "Explore Peter’s tibia in 3D").href = "#fossil-3d";
+    }
     if (isAnatomy && userInitiated && compactAnatomy.matches) {
       heading.tabIndex = -1;
       bringIntoView(heading);
