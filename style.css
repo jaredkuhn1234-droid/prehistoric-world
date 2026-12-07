@@ -325,12 +325,70 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
   border-bottom: 1px solid var(--rule);
   padding-block: 16px;
 }
-.skeleton-tour-dock .exhibit-controls { margin: 0; align-content: start }
+#skeleton-tour-regions { grid-column: 1; grid-row: 1; margin: 0; align-content: start }
+#skeleton-tour-detail { grid-column: 2; grid-row: 1 }
 .skeleton-tour-dock h3 { margin-top: 2px }
 .skeleton-tour-dock p { margin-bottom: 0 }
 @media (max-width: 700px) {
   .skeleton-tour-stage model-viewer, .skeleton-tour-poster { aspect-ratio: 1 / 1 }
-  .skeleton-tour-dock { grid-template-columns: minmax(0, 1fr) }
-  .skeleton-tour-pin { min-width: 32px; min-height: 32px; font-size: 12px }
-  .skeleton-tour-dock .exhibit-controls button { min-height: 44px }
+  .skeleton-tour-actions { top: 10px; bottom: auto }
+  .skeleton-tour-dock { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 12px }
+  #skeleton-tour-detail {
+    grid-column: 1;
+    padding: 12px 14px 14px;
+    background: #18251f;
+    border: 1px solid var(--rule);
+    border-top: 0;
+  }
+  #skeleton-tour-detail h3 { color: var(--gold); font-size: 23px }
+  #skeleton-tour-regions { grid-row: 2 }
+  #skeleton-tour-regions button { min-height: 44px }
+
+  .skeleton-tour-pin[aria-pressed] {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+    translate: 0 var(--marker-offset, 0);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .skeleton-tour-pin span {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #f3d898;
+    border-radius: 50%;
+    color: #ffe9b4;
+    background: #102019;
+    pointer-events: none;
+  }
+  .skeleton-tour-pin[aria-pressed="true"] span { background: var(--gold); color: #182219 }
+  .skeleton-tour-pin[data-mobile-pin="above"] {
+    --stem-length: 30px;
+    --marker-offset: calc(0px - var(--stem-length));
+    --stem-start: 50%;
+  }
+  .skeleton-tour-pin[data-mobile-pin="below"] {
+    --stem-length: 34px;
+    --marker-offset: var(--stem-length);
+    --stem-start: calc(50% - var(--stem-length));
+  }
+  .skeleton-tour-pin[data-mobile-pin]::before {
+    content: "";
+    position: absolute;
+    top: var(--stem-start);
+    left: 50%;
+    width: 1px;
+    height: var(--stem-length);
+    background: #f3d898;
+    pointer-events: none;
+  }
 }

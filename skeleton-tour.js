@@ -1,4 +1,4 @@
-import { skeletonRegions } from "./data/amnh-5027.js";
+import { skeletonRegions } from "./data/amnh-5027.js?v=0.9.1";
 
 const stage = document.querySelector(".skeleton-tour-stage");
 const poster = stage.querySelector(".skeleton-tour-poster");
@@ -9,6 +9,7 @@ const orbitButton = document.querySelector("#toggle-skeleton-orbit");
 const resetButton = document.querySelector("#reset-skeleton-view");
 const regionList = document.querySelector("#skeleton-tour-regions");
 const detail = document.querySelector("#skeleton-tour-detail");
+const chapterBar = document.querySelector(".chapter-nav");
 const overview = { title: detail.querySelector("h3").textContent, detail: detail.querySelector("p").textContent };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const compact = matchMedia("(max-width: 700px)");
@@ -40,7 +41,7 @@ function updateDetails(index) {
 }
 
 function wholeDistance() {
-  return compact.matches ? 118 : 70;
+  return compact.matches ? 124 : 70;
 }
 
 function wholeView() {
@@ -66,6 +67,21 @@ function focusRegion(index) {
   viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + fittedDistance + "%";
   viewer.fieldOfView = "32deg";
   if (reducedMotion.matches) viewer.jumpCameraToGoal();
+}
+
+function selectRegion(index) {
+  focusRegion(index);
+  if (!compact.matches) return;
+
+  // Scroll only far enough to read the note so the close-up stays in view.
+  const note = detail.getBoundingClientRect();
+  const top = Math.max(0, chapterBar.getBoundingClientRect().bottom) + 12;
+  const bottom = innerHeight - 12;
+  const distance = note.top < top ? note.top - top : Math.max(0, note.bottom - bottom);
+  if (distance !== 0) {
+    const motionPaused = document.documentElement.classList.contains("motion-paused");
+    scrollBy({ top: distance, behavior: reducedMotion.matches || motionPaused ? "instant" : "smooth" });
+  }
 }
 
 function animateOrbit(now) {
@@ -99,7 +115,7 @@ skeletonRegions.forEach((region, index) => {
   button.textContent = region.title;
   button.setAttribute("aria-controls", detail.id);
   button.setAttribute("aria-pressed", "false");
-  button.addEventListener("click", () => focusRegion(index));
+  button.addEventListener("click", () => selectRegion(index));
   buttons.push(button);
   regionList.append(button);
 });
@@ -127,11 +143,14 @@ function createViewer() {
     pin.dataset.position = region.position;
     pin.dataset.normal = region.normal;
     pin.dataset.visibilityAttribute = "visible";
-    pin.textContent = String(index + 1);
+    if (region.mobilePin) pin.dataset.mobilePin = region.mobilePin;
+    const number = document.createElement("span");
+    number.textContent = String(index + 1);
+    pin.append(number);
     pin.setAttribute("aria-label", region.title);
     pin.setAttribute("aria-controls", detail.id);
     pin.setAttribute("aria-pressed", String(index === selected));
-    pin.addEventListener("click", () => focusRegion(index));
+    pin.addEventListener("click", () => selectRegion(index));
     pins.push(pin);
     model.append(pin);
   });
