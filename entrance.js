@@ -4,8 +4,8 @@ const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 function showBook() {
   if (motionPreference.matches || location.hash || scrollY > 48) return;
   try {
-    if (sessionStorage.getItem("pw-book-opened")) return;
-    sessionStorage.setItem("pw-book-opened", "true");
+    if (sessionStorage.getItem("pw-book-opened-v2")) return;
+    sessionStorage.setItem("pw-book-opened-v2", "true");
   } catch {
     // The entrance still works if session storage is disabled.
   }
@@ -13,7 +13,7 @@ function showBook() {
   const skip = intro.querySelector(".book-skip");
   const cover = intro.querySelector(".book-cover");
   const leaf = intro.querySelector(".book-leaf");
-  const fallback = setTimeout(finish, 2200);
+  const fallback = setTimeout(finish, 3500);
 
   function finish() {
     clearTimeout(fallback);

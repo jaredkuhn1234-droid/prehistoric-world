@@ -134,6 +134,7 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 .fossil-photo img { display: block; max-width: min(100%, 300px); height: auto; margin-top: 14px }
 
 .book-intro {
+  --book-duration: 2.75s;
   position: absolute;
   inset: 0;
   z-index: 4;
@@ -144,7 +145,7 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 .book-stage {
   position: absolute;
   inset: 0;
-  perspective: max(900px, 115vw);
+  perspective: max(1100px, 160vw);
   perspective-origin: 36% 48%;
 }
 .book-cover, .book-leaf {
@@ -168,7 +169,7 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
   border-right: 6px double #957249;
   box-shadow: inset 12px 0 18px #0b0505aa, inset -2px 0 14px #120705;
   color: #edce94;
-  animation: book-cover-open 1.35s cubic-bezier(.55, .05, .27, 1) both;
+  animation: book-cover-open var(--book-duration) both;
 }
 .book-cover::before, .book-cover::after {
   position: absolute;
@@ -200,7 +201,8 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
     repeating-linear-gradient(0deg, #8a674710 0 1px, transparent 1px 7px),
     linear-gradient(90deg, #845e32, #d6ba82 8%, #efe1b9 60%, #c8aa75);
   border-right: 7px double #785940;
-  animation: book-page-turn 1.65s cubic-bezier(.48, .14, .25, 1) both;
+  box-shadow: inset -12px 0 24px #3d210e55;
+  animation: book-page-turn var(--book-duration) both;
 }
 .book-skip {
   position: absolute;
@@ -211,13 +213,24 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
   border-color: #d2b479;
   pointer-events: auto;
 }
+.book-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #140c04a8, #2416042e 55%, transparent);
+  animation: book-shadow-lift var(--book-duration) both;
+}
 @keyframes book-cover-open {
-  0%, 24% { transform: rotateY(0deg) }
-  100% { transform: rotateY(-105deg) }
+  0%, 18% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(.46, 0, .25, 1) }
+  63%, 100% { transform: rotateY(-105deg) }
 }
 @keyframes book-page-turn {
-  0%, 44% { transform: rotateY(0deg) }
-  100% { transform: rotateY(-110deg) }
+  0%, 46% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(.39, .04, .35, 1) }
+  94%, 100% { transform: rotateY(-105deg) }
+}
+@keyframes book-shadow-lift {
+  0%, 52% { opacity: 1 }
+  100% { opacity: 0 }
 }
 @media (prefers-reduced-motion: reduce) {
   .book-intro { display: none }
