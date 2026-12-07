@@ -131,7 +131,7 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 #anatomy-detail h3, #anatomy-controls button { scroll-margin-top: 84px }
 .anatomy-back { display: none }
 .anatomy-plates, .skeleton-top { grid-column: 1 / -1 }
-.anatomy-plates:not([hidden]) {
+.anatomy-plates.has-close-up:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 56px);
@@ -141,11 +141,16 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 .skull-detail .exhibit-visual { background: #fff }
 .skull-detail figcaption { color: var(--gold); font-size: 14px; margin-top: 8px }
 .skull-detail .exhibit-marker { width: 15px; height: 15px; pointer-events: none }
-.fossil-photo summary { color: var(--gold); cursor: pointer }
-.fossil-photo img { display: block; max-width: 100%; width: auto; max-height: 440px; height: auto; margin-top: 14px }
+.fossil-photo { margin: 0; max-width: 680px }
+.fossil-photo h4 { color: var(--gold); margin: 0 0 8px; font-size: 14px; font-weight: 650 }
+.fossil-photo img { display: block; max-width: 100%; width: auto; max-height: 440px; height: auto }
+.fossil-photo figcaption { margin-top: 10px }
+.fossil-specimen { display: block; margin-top: 4px }
+.fossil-caption { margin-block: 8px }
+
 @media (max-width: 700px) {
   .anatomy-back { display: inline-block; margin-top: 8px }
-  .anatomy-plates:not([hidden]) { grid-template-columns: minmax(0, 1fr) }
+  .anatomy-plates.has-close-up:not([hidden]) { grid-template-columns: minmax(0, 1fr) }
   #anatomy-controls button { min-height: 44px }
 }
 

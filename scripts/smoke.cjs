@@ -37,11 +37,22 @@ async function check(browser, name, viewport, reducedMotion) {
   assert.ok(await plate.evaluate(img => img.naturalWidth > 0));
   const regions = page.locator("#anatomy-controls button");
   assert.equal(await regions.count(), 10);
-  for (const region of await regions.all()) {
+  const fossilFiles = [
+    "fossils/skull.webp", "sue-skull-fossil.webp", "fossils/tooth.webp", "fossils/skull.webp",
+    "fossils/neck.webp", "fossils/forelimbs.webp", "fossils/hindlimbs.webp",
+    "fossils/torso.webp", "fossils/tail.webp", "fossils/skeleton.webp",
+  ];
+  const fossilPhoto = page.locator(".fossil-photo img");
+  for (const [index, region] of (await regions.all()).entries()) {
     await region.focus();
     await page.keyboard.press("Enter");
     assert.equal(await region.getAttribute("aria-pressed"), "true");
     assert.equal(await page.locator("#anatomy-detail h3").textContent(), await region.textContent());
+    assert.equal(await fossilPhoto.getAttribute("src"), "assets/" + fossilFiles[index]);
+    assert.match(await page.locator(".fossil-source").getAttribute("href"), /^https:\/\/commons\.wikimedia\.org/);
+    assert.match(await page.locator(".fossil-license").textContent(), /CC BY-SA/);
+    await fossilPhoto.scrollIntoViewIfNeeded();
+    await fossilPhoto.evaluate(img => img.decode());
   }
   assert.equal(await page.locator(".skeleton-top").isVisible(), true);
   await page.locator(".skeleton-top img").scrollIntoViewIfNeeded();
@@ -68,7 +79,7 @@ async function check(browser, name, viewport, reducedMotion) {
     }), true);
     await page.locator(".anatomy-back").click();
     assert.equal(await page.evaluate(() => document.activeElement.textContent), "Teeth");
-    await page.locator(".fossil-photo summary").click();
+    assert.equal(await fossilPhoto.isVisible(), true);
   } else {
     const plateBounds = await page.locator(".skull-detail").boundingBox();
     const photoBounds = await page.locator(".fossil-photo").boundingBox();

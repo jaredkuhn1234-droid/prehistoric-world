@@ -6,7 +6,7 @@ An independent digital museum of prehistoric life, hosted on GitHub Pages. The f
 
 Run `python3 -m http.server 3000` from the repository root and open http://localhost:3000/. An HTTP server is required for the browser’s JavaScript modules.
 
-The catalog lives in `data/creatures.js`. Anatomy, documented fossil localities and research notes live in `data/trex-exhibit.js`. The anatomy and map controls share a renderer in `exhibit.js`.
+The catalog lives in `data/creatures.js`. Anatomy, documented fossil localities and research notes live in `data/trex-exhibit.js`. Part-specific fossil examples and photo credits live in `data/trex-fossils.js`. The anatomy and map controls share a renderer in `exhibit.js`.
 
 ## Browser checks
 
