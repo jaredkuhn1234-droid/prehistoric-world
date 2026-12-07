@@ -1,4 +1,5 @@
 import { anatomy, localities, research } from "./data/trex-exhibit.js?v=0.7.3";
+import { fossilExamples } from "./data/trex-fossils.js";
 
 function add(parent, tag, content, className) {
   const element = document.createElement(tag);
@@ -21,14 +22,34 @@ const skullDetails = {
 const compactAnatomy = matchMedia("(max-width: 700px)");
 const skeleton = document.querySelector(".skeleton-top");
 const comparison = document.querySelector("#anatomy-comparison");
+const plate = comparison.querySelector(".skull-detail");
 const fossil = comparison.querySelector(".fossil-photo");
-fossil.open = !compactAnatomy.matches;
-compactAnatomy.addEventListener("change", () => { fossil.open = !compactAnatomy.matches; });
+
+function showFossil(example) {
+  const image = fossil.querySelector("img");
+  image.width = example.width;
+  image.height = example.height;
+  image.alt = example.title;
+  image.src = "assets/" + example.asset;
+  fossil.querySelector("strong").textContent = example.title;
+  fossil.querySelector(".fossil-specimen").textContent = example.specimen;
+  fossil.querySelector(".fossil-caption").textContent = example.caption;
+  fossil.querySelector(".fossil-edit").textContent = example.edit;
+  const source = fossil.querySelector(".fossil-source");
+  source.textContent = "Photo by " + example.artist;
+  source.href = example.source;
+  const license = fossil.querySelector(".fossil-license");
+  license.textContent = example.license;
+  license.href = "https://creativecommons.org/licenses/by-sa/" + example.licenseVersion + "/";
+}
 
 function showAnatomyPlate(entry) {
   skeleton.hidden = entry.title !== "Skeleton";
   const closeUp = skullDetails[entry.title];
-  comparison.hidden = !closeUp;
+  comparison.hidden = false;
+  plate.hidden = !closeUp;
+  comparison.classList.toggle("has-close-up", Boolean(closeUp));
+  showFossil(fossilExamples[entry.title]);
   if (!closeUp) return;
 
   const image = comparison.querySelector(".skull-detail img");
