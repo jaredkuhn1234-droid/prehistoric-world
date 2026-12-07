@@ -1,5 +1,5 @@
 <!doctype html><html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.8.0">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.9.0">
 </head>
 <body><a class="skip-link" href="#anatomy">Skip to the exhibit</a><div class="read-progress" aria-hidden="true"></div>
 <header><strong>PREHISTORIC WORLD <small> / DIGITAL MUSEUM</small></strong><nav><a href="#collection">Encyclopedia</a><a href="#geography">Fossil map</a><a href="#timeline">Timeline</a><a href="#sources">Sources</a></nav></header>
@@ -15,8 +15,33 @@
   </div>
   <button class="book-skip" type="button">Skip intro</button>
 </div><div class="ambient" aria-hidden="true"><i style="--x:12%;--y:30%;--delay:-0s"></i><i style="--x:49%;--y:53%;--delay:-1.7s"></i><i style="--x:86%;--y:76%;--delay:-3.4s"></i><i style="--x:26%;--y:10%;--delay:-5.1s"></i><i style="--x:63%;--y:33%;--delay:-6.8s"></i><i style="--x:3%;--y:56%;--delay:-8.5s"></i><i style="--x:40%;--y:79%;--delay:-10.2s"></i><i style="--x:77%;--y:13%;--delay:-11.9s"></i><i style="--x:17%;--y:36%;--delay:-13.6s"></i><i style="--x:54%;--y:59%;--delay:-15.299999999999999s"></i><i style="--x:91%;--y:82%;--delay:-17s"></i><i style="--x:31%;--y:16%;--delay:-18.7s"></i><i style="--x:68%;--y:39%;--delay:-20.4s"></i><i style="--x:8%;--y:62%;--delay:-22.099999999999998s"></i><i style="--x:45%;--y:85%;--delay:-23.8s"></i><i style="--x:82%;--y:19%;--delay:-25.5s"></i></div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><picture class="hero-scene" aria-hidden="true"><source media="(max-width: 700px)" srcset="assets/hell-creek-dawn-mobile.webp"><img src="assets/hell-creek-dawn.webp" alt="" width="1672" height="941" fetchpriority="high"></picture>
-<div class="hero-copy"><span class="eyebrow">Late Cretaceous · Western North America</span><h1>Tyrannosaurus<br><i>rex</i></h1><p>Meet the predator of the Hell Creek floodplains through its anatomy and the fossils it left behind.</p><a class="cta" href="#anatomy">Explore the anatomy <span aria-hidden="true">↓</span></a></div>
-<a class="scene-credit" href="#sources">Speculative life reconstruction</a></section><nav class="chapter-nav" aria-label="Exhibit chapters"><a href="#anatomy">Anatomy</a><a href="#fossil-3d">3D fossil</a><a href="#exhibit">Size &amp; overview</a><a href="#geography">Fossil map</a><a href="#biology">Life history</a><a href="#timeline">Deep time</a><a href="#collection">Collection</a><a href="#sources">Research</a></nav>
+<div class="hero-copy"><span class="eyebrow">Late Cretaceous · Western North America</span><h1>Tyrannosaurus<br><i>rex</i></h1><p>Meet the predator of the Hell Creek floodplains through its anatomy and the fossils it left behind.</p><a class="cta" id="open-skeleton-tour" href="#skeleton-3d">Explore the skeleton <span aria-hidden="true">↓</span></a></div>
+<a class="scene-credit" href="#sources">Speculative life reconstruction</a></section><nav class="chapter-nav" aria-label="Exhibit chapters"><a href="#skeleton-3d">3D skeleton</a><a href="#anatomy">Anatomy</a><a href="#fossil-3d">3D fossil</a><a href="#exhibit">Size &amp; overview</a><a href="#geography">Fossil map</a><a href="#biology">Life history</a><a href="#timeline">Deep time</a><a href="#collection">Collection</a><a href="#sources">Research</a></nav>
+
+<section id="skeleton-3d">
+  <span class="eyebrow">Interactive skeleton</span>
+  <h2>Walk around a T. rex</h2>
+  <p class="section-intro">Orbit the full mounted skeleton of AMNH 5027. Drag to look around, zoom to get closer, or select a region to move the camera to it.</p>
+  <div class="skeleton-tour-stage">
+    <div class="skeleton-tour-poster">
+      <img src="assets/models/amnh-5027-poster.webp" alt="Side view of the mounted T. rex skeleton AMNH 5027" width="1000" height="550" loading="lazy">
+      <button type="button" id="load-skeleton-tour">Start 3D tour</button>
+    </div>
+    <div class="skeleton-tour-actions" hidden>
+      <button type="button" id="toggle-skeleton-orbit" aria-pressed="false">Auto-orbit</button>
+      <button type="button" id="reset-skeleton-view">Whole skeleton</button>
+    </div>
+    <p class="skeleton-tour-status" role="status"></p>
+  </div>
+  <div class="skeleton-tour-dock">
+    <div class="exhibit-controls" id="skeleton-tour-regions" role="group" aria-label="Skeleton regions"></div>
+    <article id="skeleton-tour-detail" aria-live="polite">
+      <h3>AMNH 5027</h3>
+      <p>Barnum Brown discovered this specimen in Montana in 1908. The 3D scan shows the assembled museum mount, including restored areas and its display base.</p>
+    </article>
+  </div>
+  <p class="visual-credit"><a href="https://www.amnh.org/exhibitions/permanent/saurischian-dinosaurs/tyrannosaurus-rex">Museum specimen record</a> · Scan by <a href="https://sketchfab.com/3d-models/tyrannosaurus-rex-amnh-quick-scan-135a235bd3d743fbad55ab0919df23db">Thomas Flynn</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · Textures optimized for the web</p>
+</section>
 
 <section id="anatomy">
   <span class="eyebrow">Anatomy</span>
@@ -98,10 +123,11 @@
 <section id="timeline" class="panel"><span class="eyebrow">Deep time</span><h2>The age of dinosaurs</h2><div class="timeline" aria-label="Mesozoic timeline; highlighted end marks T. rex range"><i></i></div><div class="periods"><button data-period="triassic">Triassic</button><button data-period="jurassic">Jurassic</button><button data-period="cretaceous" aria-pressed="true">Cretaceous</button></div><p id="period-detail" aria-live="polite"></p></section>
 <section id="collection"><h2>Creature encyclopedia</h2><label for="search">Search the collection</label><input id="search" type="search" placeholder="Species, period, diet…"><p id="count" aria-live="polite"></p><div id="results"></div></section>
 <section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol></section></main>
-<footer>Prehistoric World · Prototype 0.8.0 · Independent educational project</footer>
+<footer>Prehistoric World · Prototype 0.9.0 · Independent educational project</footer>
 <script src="app.js?v=0.7.1" type="module"></script>
 <script src="navigation.js?v=0.7.0" defer></script>
 <script src="exhibit.js?v=0.8.0" type="module"></script>
 <script src="entrance.js?v=0.7.5" defer></script>
 <script src="fossil-viewer.js?v=0.8.0" type="module"></script>
+<script src="skeleton-tour.js?v=0.9.0" type="module"></script>
 </body></html>
