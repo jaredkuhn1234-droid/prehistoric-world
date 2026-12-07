@@ -5,16 +5,16 @@ const bite = ["Gignac & Erickson · Bone fragmentation", "https://doi.org/10.103
 const motion = ["Sellers et al. · Running mechanics", "https://doi.org/10.7717/peerj.3420"];
 
 export const anatomy = [
-  ["Skull", 8, 20, "Fossil evidence", "The adult skull was deep and robust. Its reinforced bones supported high feeding loads, and skull openings are visible in preserved specimens.", bite],
-  ["Jaws", 8, 38, "Biomechanical estimate", "Muscle reconstructions and models estimate the forces the jaws could generate. Tooth marks and fragmented bone independently record what tyrannosaurs did while feeding.", bite],
-  ["Teeth", 3, 31, "Fossil evidence", "Thick, serrated teeth punctured flesh and could damage bone. Preserved bite traces and bone fragments in fossil dung help reconstruct feeding.", bite],
-  ["Eyes", 14, 17, "Anatomical inference", "Forward-facing eye sockets allowed overlapping fields of view. Visual performance is inferred from skull geometry, and eye color remains unknown.", ["Stevens · Binocular vision", "https://doi.org/10.1671/0272-4634(2006)26%5B321:BVITD%5D2.0.CO;2"]],
-  ["Neck", 20, 34, "Anatomical inference", "Neck vertebrae and muscle attachment surfaces help reconstruct how the head was supported and moved. The precise muscle dimensions are inferred.", amnh],
-  ["Forelimbs", 20, 54, "Function unresolved", "The short arms bore two functional fingers. Bone and joints constrain the movements available to the animal, while specific uses during life remain debated.", amnh],
-  ["Hindlimbs", 30, 75, "Biomechanical estimate", "The hindlimbs supported the animal’s weight. A stress-constrained simulation found that true running in a large adult could impose excessive skeletal loads. Maximum speed remains model dependent.", motion],
-  ["Torso", 36, 32, "Fossil evidence", "Ribs and belly ribs help constrain the shape of the trunk. Reconstructing the soft tissue around the skeleton is a major source of uncertainty in mass estimates.", scotty],
-  ["Tail", 70, 35, "Anatomical inference", "A long tail helped balance the animal. Attachment sites on tail vertebrae and the femur inform reconstructions of muscles that pulled the hindlimb backward.", motion],
-  ["Skeleton", 48, 82, "Fossil evidence", "SUE preserves much of one individual’s skeleton. Comparative study of several individuals helps researchers distinguish shared anatomy from differences in age, injury and preservation.", sue],
+  ["Skull", 11.3, 26, "Fossil evidence", "The adult skull was deep and robust. Its reinforced bones supported high feeding loads, and skull openings are visible in preserved specimens.", bite],
+  ["Jaws", 9, 35, "Biomechanical estimate", "Muscle reconstructions and models estimate the forces the jaws could generate. Tooth marks and fragmented bone independently record what tyrannosaurs did while feeding.", bite],
+  ["Teeth", 3.1, 35, "Fossil evidence", "Thick, serrated teeth punctured flesh and could damage bone. Preserved bite traces and bone fragments in fossil dung help reconstruct feeding.", bite],
+  ["Eyes", 7.6, 18, "Anatomical inference", "Forward-facing eye sockets allowed overlapping fields of view. Visual performance is inferred from skull geometry, and eye color remains unknown.", ["Stevens · Binocular vision", "https://doi.org/10.1671/0272-4634(2006)26%5B321:BVITD%5D2.0.CO;2"]],
+  ["Neck", 16.7, 22, "Anatomical inference", "Neck vertebrae and muscle attachment surfaces help reconstruct how the head was supported and moved. The precise muscle dimensions are inferred.", amnh],
+  ["Forelimbs", 24.5, 52, "Function unresolved", "The short arms bore two functional fingers. Bone and joints constrain the movements available to the animal, while specific uses during life remain debated.", amnh],
+  ["Hindlimbs", 48.5, 67, "Biomechanical estimate", "The hindlimbs supported the animal’s weight. A stress-constrained simulation found that true running in a large adult could impose excessive skeletal loads. Maximum speed remains model dependent.", motion],
+  ["Torso", 30.5, 37, "Fossil evidence", "Ribs and belly ribs help constrain the shape of the trunk. Reconstructing the soft tissue around the skeleton is a major source of uncertainty in mass estimates.", scotty],
+  ["Tail", 68, 28, "Anatomical inference", "A long tail helped balance the animal. Attachment sites on tail vertebrae and the femur inform reconstructions of muscles that pulled the hindlimb backward.", motion],
+  ["Skeleton", 42, 19, "Fossil evidence", "SUE preserves much of one individual’s skeleton. Select Skeleton to see the reconstruction from above. It shows the breadth of the skull and rib cage and how the tail narrows behind the hips.", sue],
 ];
 
 export const localities = [

@@ -74,7 +74,7 @@ h3 { font-size: 28px; margin: .4em 0 }
 .interactive-exhibit { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 24px }
 .exhibit-visual { position: relative; background: #182622; border: 1px solid var(--rule); overflow: hidden }
 .exhibit-visual img { width: 100%; height: auto; display: block }
-.anatomy-visual { background: radial-gradient(ellipse at 39% 50%, #415347, #1a2722 72%) }
+.anatomy-visual { background: #fff }
 .exhibit-marker { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #18251e; border: 1px solid var(--gold); color: var(--gold); cursor: pointer; font-size: 12px }
 .anatomy-visual .exhibit-marker { width: 15px; height: 15px }
 .exhibit-marker.selected { background: var(--gold); color: var(--bg); box-shadow: 0 0 0 3px #f3d89355; z-index: 1 }
@@ -122,6 +122,7 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 }
 .skip-link { position: fixed; z-index: 7; top: 10px; left: 10px; padding: 10px; background: var(--bg); transform: translateY(-160%) }
 .skip-link:focus { transform: none }
-.exhibit-visual .skeleton-overlay { position: absolute; inset: 0; pointer-events: none }
-.exhibit-visual .skeleton-overlay[hidden] { display: none }
+.skeleton-top { margin: 18px 0 0 }
+.skeleton-top img { width: 100%; height: auto; display: block; background: #fff }
+.skeleton-top figcaption { font-size: 13px; color: var(--muted); margin-top: 6px }
 .motion-paused { scroll-behavior: auto }

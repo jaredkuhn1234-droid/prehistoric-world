@@ -1,4 +1,4 @@
-import { anatomy, localities, research } from "./data/trex-exhibit.js";
+import { anatomy, localities, research } from "./data/trex-exhibit.js?v=0.7.2";
 
 function add(parent, tag, content, className) {
   const element = document.createElement(tag);
@@ -16,7 +16,7 @@ function mountExhibit(prefix, entries) {
   const controls = document.getElementById(prefix + "-controls");
   const markers = document.getElementById(prefix + "-markers");
   const detail = document.getElementById(prefix + "-detail");
-  const skeleton = document.querySelector(".skeleton-overlay");
+  const skeleton = document.querySelector(".skeleton-top");
   const buttons = [];
   const dots = [];
 
