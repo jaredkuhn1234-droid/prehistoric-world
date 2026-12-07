@@ -1,0 +1,94 @@
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+
+const base = process.env.EXHIBIT_URL || "http://localhost:3000/";
+const browserPath = process.env.CHROMIUM_PATH;
+
+async function check(browser, name, viewport, reducedMotion) {
+  const page = await browser.newPage({ viewport, reducedMotion });
+  const failures = [];
+  page.on("pageerror", error => failures.push(error.message));
+  page.on("response", response => {
+    if (response.url().startsWith(base) && response.status() >= 400) {
+      failures.push(response.status() + " " + response.url());
+    }
+  });
+  await page.goto(base);
+  await page.locator("#anatomy-controls button").last().waitFor();
+  assert.equal(await page.locator(".hero-scene img").evaluate(img => img.complete && img.naturalWidth > 0), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  if (process.env.EXHIBIT_SCREENSHOTS) {
+    await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/" + name + "-entrance.png", animations: "disabled" });
+  }
+
+  const motion = page.locator(".motion-toggle");
+  if (reducedMotion === "reduce") {
+    assert.equal(await motion.isHidden(), true);
+  } else {
+    await motion.click();
+    assert.equal(await motion.getAttribute("aria-pressed"), "true");
+    await motion.click();
+  }
+
+  const regions = page.locator("#anatomy-controls button");
+  assert.equal(await regions.count(), 10);
+  for (const region of await regions.all()) {
+    await region.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await region.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#anatomy-detail h3").textContent(), await region.textContent());
+  }
+  assert.equal(await page.locator(".skeleton-overlay").isVisible(), true);
+  await page.locator("#anatomy-markers .exhibit-marker").first().click();
+  assert.equal(await page.locator("#anatomy-detail h3").textContent(), "Skull");
+
+  assert.equal(await page.locator(".skeleton-overlay").isHidden(), true);
+
+  const sites = page.locator("#map-controls button");
+  assert.equal(await sites.count(), 3);
+  for (const site of await sites.all()) {
+    await site.click();
+    assert.equal(await site.getAttribute("aria-pressed"), "true");
+  }
+  assert.match(await page.locator("#map-detail").textContent(), /Scotty.*Frenchman Formation/s);
+  await page.locator("#map-markers .exhibit-marker").nth(1).click();
+  assert.match(await page.locator("#map-detail").textContent(), /SUE.*Hell Creek Formation/s);
+
+  await page.locator("#units").click();
+  assert.match(await page.locator(".scale-board").textContent(), /39\.4 ft/);
+  assert.equal(await page.locator("#units").evaluate(button => button === document.activeElement), true);
+  await page.locator("#units").click();
+  assert.match(await page.locator(".scale-board").textContent(), /1\.75 m/);
+  await page.locator("[data-period=triassic]").click();
+  assert.match(await page.locator("#period-detail").textContent(), /earliest dinosaurs/);
+  await page.locator("#search").fill("tyrannosaurus");
+  assert.equal(await page.locator("#results a").count(), 1);
+  await page.locator("#search").fill("impossible search");
+  assert.equal(await page.locator("#results a").count(), 0);
+
+  if (process.env.EXHIBIT_SCREENSHOTS) {
+    for (const section of ["anatomy", "geography"]) {
+      await page.locator("#" + section).screenshot({
+        path: process.env.EXHIBIT_SCREENSHOTS + "/" + name + "-" + section + ".png",
+        animations: "disabled",
+      });
+    }
+  }
+  assert.deepEqual(failures, []);
+  console.log(name + " passed");
+  await page.close();
+}
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: browserPath, args: ["--no-sandbox"] });
+  try {
+    await check(browser, "desktop", { width: 1440, height: 900 }, "no-preference");
+    await check(browser, "mobile", { width: 390, height: 844 }, "reduce");
+    await check(browser, "compact-mobile", { width: 320, height: 700 }, "reduce");
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

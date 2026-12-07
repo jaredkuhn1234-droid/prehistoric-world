@@ -1,1 +1,27 @@
-# prehistoric-world
+# Prehistoric World
+
+An independent digital museum of prehistoric life, hosted on GitHub Pages. The first flagship exhibit covers *Tyrannosaurus rex*. The site uses static HTML, CSS and JavaScript with no production dependencies or paid services.
+
+## Local development
+
+Run `python3 -m http.server 3000` from the repository root and open http://localhost:3000/. An HTTP server is required for the browser’s JavaScript modules.
+
+The catalog lives in `data/creatures.js`. Anatomy, documented fossil localities and research notes live in `data/trex-exhibit.js`. The anatomy and map controls share a renderer in `exhibit.js`.
+
+## Browser checks
+
+With Playwright and Chromium available, run `node scripts/smoke.cjs` against the local server. Set `CHROMIUM_PATH` to use system Chromium, `EXHIBIT_URL` for another server and `EXHIBIT_SCREENSHOTS` to an existing directory to save screenshots. Outside environments that provide Playwright, install it locally with `npm install --no-save --no-package-lock playwright` and run `npx playwright install chromium`.
+
+## Artwork and data
+
+- The entrance uses original generated art. It depicts a speculative floodplain scene and life reconstruction. Desktop and mobile WebP files are served locally.
+- The anatomical outline, skeletal overlay and black scale silhouette are original schematics. The scale graphic uses 50 SVG units per metre and puts the human and animal on the same baseline. Its 12 m animal and 1.75 m person are reference sizes.
+- The modern locator uses public-domain [Natural Earth data](https://www.naturalearthdata.com/about/terms-of-use/). Rebuild it with `python3 scripts/build-map.py COUNTRIES.geojson BOUNDARY_LINES.geojson` using the 110m admin-0 countries and 50m admin-1 boundary lines from [Natural Earth Vector](https://github.com/nvkelso/natural-earth-vector). Markers represent selected fossil discovery regions. No inferred range polygon is displayed.
+- Exhibit claims link to museum accounts and research papers. Label estimates and anatomical inferences wherever they appear. Cite a documented specimen before adding a fossil marker.
+
+## Roadmap
+
+1. **Flagship refinement.** Review artwork and schematic anatomy with a paleontologist or museum educator. Develop a specimen-based skeletal plate and add complete coverage of evolutionary relationships, habitat, behavior and contemporary species.
+2. **Geography.** Expand the specimen inventory from published locality data and add a separately labeled inferred distribution only where supported. Evaluate licensed paleogeographic reconstructions for a modern/ancient switch.
+3. **Collection.** Add reusable species pages and richer search, filters and comparisons once the flagship template is ready.
+4. **Optional exhibits.** Prototype local 3D models and opt-in environmental audio within the static-hosting and performance budget.
