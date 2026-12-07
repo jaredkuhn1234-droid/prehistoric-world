@@ -1,0 +1,33 @@
+const amnh = ["American Museum of Natural History", "https://www.amnh.org/dinosaurs/tyrannosaurus-rex"];
+const sue = ["Field Museum · SUE", "https://www.fieldmuseum.org/blog/sue-t-rex"];
+const scotty = ["Persons et al. · Scotty", "https://doi.org/10.1002/ar.24118"];
+const bite = ["Gignac & Erickson · Bone fragmentation", "https://doi.org/10.1038/s41598-017-02161-w"];
+const motion = ["Sellers et al. · Running mechanics", "https://doi.org/10.7717/peerj.3420"];
+
+export const anatomy = [
+  ["Skull", 8, 20, "Fossil evidence", "The adult skull was deep and robust. Its reinforced bones supported high feeding loads, and skull openings are visible in preserved specimens.", bite],
+  ["Jaws", 8, 38, "Biomechanical estimate", "Muscle reconstructions and models estimate the forces the jaws could generate. Tooth marks and fragmented bone independently record what tyrannosaurs did while feeding.", bite],
+  ["Teeth", 3, 31, "Fossil evidence", "Thick, serrated teeth punctured flesh and could damage bone. Preserved bite traces and bone fragments in fossil dung help reconstruct feeding.", bite],
+  ["Eyes", 14, 17, "Anatomical inference", "Forward-facing eye sockets allowed overlapping fields of view. Visual performance is inferred from skull geometry, and eye color remains unknown.", ["Stevens · Binocular vision", "https://doi.org/10.1671/0272-4634(2006)26%5B321:BVITD%5D2.0.CO;2"]],
+  ["Neck", 20, 34, "Anatomical inference", "Neck vertebrae and muscle attachment surfaces help reconstruct how the head was supported and moved. The precise muscle dimensions are inferred.", amnh],
+  ["Forelimbs", 20, 54, "Function unresolved", "The short arms bore two functional fingers. Bone and joints constrain the movements available to the animal, while specific uses during life remain debated.", amnh],
+  ["Hindlimbs", 30, 75, "Biomechanical estimate", "The hindlimbs supported the animal’s weight. A stress-constrained simulation found that true running in a large adult could impose excessive skeletal loads. Maximum speed remains model dependent.", motion],
+  ["Torso", 36, 32, "Fossil evidence", "Ribs and belly ribs help constrain the shape of the trunk. Reconstructing the soft tissue around the skeleton is a major source of uncertainty in mass estimates.", scotty],
+  ["Tail", 70, 35, "Anatomical inference", "A long tail helped balance the animal. Attachment sites on tail vertebrae and the femur inform reconstructions of muscles that pulled the hindlimb backward.", motion],
+  ["Skeleton", 48, 82, "Fossil evidence", "SUE preserves much of one individual’s skeleton. Comparative study of several individuals helps researchers distinguish shared anatomy from differences in age, injury and preservation.", sue],
+];
+
+export const localities = [
+  { place: "Eastern Montana, USA", specimen: "Type specimen · CM 9380", formation: "Hell Creek Formation", point: [-106.4, 47.4], detail: "Barnum Brown collected the type specimen in 1902. Henry Fairfield Osborn used it when naming Tyrannosaurus rex in 1905.", source: amnh },
+  { place: "Northwestern South Dakota, USA", specimen: "SUE · FMNH PR 2081", formation: "Hell Creek Formation", point: [-102.0, 45.0], detail: "Sue Hendrickson discovered the skeleton near Faith in 1990. It is now held at the Field Museum in Chicago.", source: sue },
+  { place: "Southwestern Saskatchewan, Canada", specimen: "Scotty · RSM P2523.8", formation: "Frenchman Formation", point: [-108.9, 49.6], detail: "Found in the Frenchman River Valley in 1991, Scotty is among the largest described T. rex individuals by estimated mass.", source: scotty },
+];
+
+export const research = [
+  ["Evolutionary history", "T. rex was one of the last and largest tyrannosauroids. Earlier members of that wider group include smaller-bodied animals. The large-bodied tyrannosaurids were a later branch.", ["Brusatte & Carr · Tyrannosauroid evolution", "https://doi.org/10.1038/srep20252"]],
+  ["Growth and lifespan", "Growth rings in fossil bones provide age estimates. One study estimated that SUE died at about 28 years old. That is an estimate for an individual. The species’ maximum lifespan remains unknown.", ["Erickson et al. · Growth and life history", "https://doi.org/10.1038/nature02699"]],
+  ["A living prey animal", "A tyrannosaur tooth lodged in a healed hadrosaur tail injury records an encounter that the prey survived. This supports active predation. T. rex could also have scavenged when opportunities arose.", ["DePalma et al. · Direct evidence of predation", "https://doi.org/10.1073/pnas.1216534110"]],
+  ["Reproduction", "Researchers identified tissue consistent with medullary bone in MOR 1125. In living birds this tissue serves as a calcium reservoir for eggshell formation. Clutch size and nesting behavior in T. rex remain unresolved.", ["Schweitzer et al. · Medullary bone", "https://doi.org/10.1126/science.1112158"]],
+  ["Mass estimates", "A limb-bone scaling study estimated Scotty’s mass at roughly 8.9 metric tonnes. The result depends on the specimen and estimation method.", scotty],
+  ["Extinction", "T. rex disappears from the fossil record at the end of the Cretaceous, about 66 million years ago. A global review links the Chicxulub impact to the end-Cretaceous mass extinction.", ["Schulte et al. · Chicxulub impact", "https://doi.org/10.1126/science.1177265"]],
+];
