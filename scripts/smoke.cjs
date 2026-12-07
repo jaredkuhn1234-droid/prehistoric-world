@@ -15,6 +15,7 @@ async function check(browser, name, viewport, reducedMotion) {
   });
   await page.goto(base);
   await page.locator("#anatomy-controls button").last().waitFor();
+  await page.locator(".book-intro").waitFor({ state: "hidden" });
   assert.equal(await page.locator(".hero-scene img").evaluate(img => img.complete && img.naturalWidth > 0), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   if (process.env.EXHIBIT_SCREENSHOTS) {
@@ -104,9 +105,33 @@ async function check(browser, name, viewport, reducedMotion) {
   await page.close();
 }
 
+async function checkBook(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(base, { waitUntil: "domcontentloaded" });
+  const intro = page.locator(".book-intro");
+  await intro.waitFor({ state: "visible" });
+  if (process.env.EXHIBIT_SCREENSHOTS) {
+    await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/mobile-book-cover.png" });
+  }
+  await page.locator(".book-skip").focus();
+  await page.keyboard.press("Enter");
+  await intro.waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".hero .cta").evaluate(link => link === document.activeElement), true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  assert.equal(await intro.isHidden(), true);
+  await page.close();
+
+  const deepLink = await browser.newPage();
+  await deepLink.goto(new URL("#anatomy", base).href, { waitUntil: "domcontentloaded" });
+  assert.equal(await deepLink.locator(".book-intro").isHidden(), true);
+  await deepLink.close();
+  console.log("book skip, focus, repeat visits and deep links passed");
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: browserPath, args: ["--no-sandbox"] });
   try {
+    await checkBook(browser);
     await check(browser, "desktop", { width: 1440, height: 900 }, "no-preference");
     await check(browser, "mobile", { width: 390, height: 844 }, "reduce");
     await check(browser, "compact-mobile", { width: 320, height: 700 }, "reduce");

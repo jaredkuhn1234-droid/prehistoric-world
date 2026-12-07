@@ -1,10 +1,20 @@
 <!doctype html><html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.7.3">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.7.4">
 </head>
 <body><a class="skip-link" href="#anatomy">Skip to the exhibit</a><div class="read-progress" aria-hidden="true"></div>
 <header><strong>PREHISTORIC WORLD <small> / DIGITAL MUSEUM</small></strong><nav><a href="#collection">Encyclopedia</a><a href="#geography">Fossil map</a><a href="#timeline">Timeline</a><a href="#sources">Sources</a></nav></header>
 <main>
-<section class="hero"><div class="ambient" aria-hidden="true"><i style="--x:12%;--y:30%;--delay:-0s"></i><i style="--x:49%;--y:53%;--delay:-1.7s"></i><i style="--x:86%;--y:76%;--delay:-3.4s"></i><i style="--x:26%;--y:10%;--delay:-5.1s"></i><i style="--x:63%;--y:33%;--delay:-6.8s"></i><i style="--x:3%;--y:56%;--delay:-8.5s"></i><i style="--x:40%;--y:79%;--delay:-10.2s"></i><i style="--x:77%;--y:13%;--delay:-11.9s"></i><i style="--x:17%;--y:36%;--delay:-13.6s"></i><i style="--x:54%;--y:59%;--delay:-15.299999999999999s"></i><i style="--x:91%;--y:82%;--delay:-17s"></i><i style="--x:31%;--y:16%;--delay:-18.7s"></i><i style="--x:68%;--y:39%;--delay:-20.4s"></i><i style="--x:8%;--y:62%;--delay:-22.099999999999998s"></i><i style="--x:45%;--y:85%;--delay:-23.8s"></i><i style="--x:82%;--y:19%;--delay:-25.5s"></i></div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><picture class="hero-scene" aria-hidden="true"><source media="(max-width: 700px)" srcset="assets/hell-creek-dawn-mobile.webp"><img src="assets/hell-creek-dawn.webp" alt="" width="1672" height="941" fetchpriority="high"></picture>
+<section class="hero">
+<div class="book-intro" hidden>
+  <div class="book-stage" aria-hidden="true">
+    <div class="book-leaf"></div>
+    <div class="book-cover">
+      <div class="book-title"><span>Prehistoric</span><span>World</span></div>
+      <span class="book-subtitle">An explorer’s field journal</span>
+    </div>
+  </div>
+  <button class="book-skip" type="button">Skip intro</button>
+</div><div class="ambient" aria-hidden="true"><i style="--x:12%;--y:30%;--delay:-0s"></i><i style="--x:49%;--y:53%;--delay:-1.7s"></i><i style="--x:86%;--y:76%;--delay:-3.4s"></i><i style="--x:26%;--y:10%;--delay:-5.1s"></i><i style="--x:63%;--y:33%;--delay:-6.8s"></i><i style="--x:3%;--y:56%;--delay:-8.5s"></i><i style="--x:40%;--y:79%;--delay:-10.2s"></i><i style="--x:77%;--y:13%;--delay:-11.9s"></i><i style="--x:17%;--y:36%;--delay:-13.6s"></i><i style="--x:54%;--y:59%;--delay:-15.299999999999999s"></i><i style="--x:91%;--y:82%;--delay:-17s"></i><i style="--x:31%;--y:16%;--delay:-18.7s"></i><i style="--x:68%;--y:39%;--delay:-20.4s"></i><i style="--x:8%;--y:62%;--delay:-22.099999999999998s"></i><i style="--x:45%;--y:85%;--delay:-23.8s"></i><i style="--x:82%;--y:19%;--delay:-25.5s"></i></div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><picture class="hero-scene" aria-hidden="true"><source media="(max-width: 700px)" srcset="assets/hell-creek-dawn-mobile.webp"><img src="assets/hell-creek-dawn.webp" alt="" width="1672" height="941" fetchpriority="high"></picture>
 <div class="hero-copy"><span class="eyebrow">Late Cretaceous · Western North America</span><h1>Tyrannosaurus<br><i>rex</i></h1><p>Meet the predator of the Hell Creek floodplains through its anatomy and the fossils it left behind.</p><a class="cta" href="#anatomy">Explore the anatomy <span aria-hidden="true">↓</span></a></div>
 <a class="scene-credit" href="#sources">Speculative life reconstruction</a></section><nav class="chapter-nav" aria-label="Exhibit chapters"><a href="#anatomy">Anatomy</a><a href="#exhibit">Size &amp; overview</a><a href="#geography">Fossil map</a><a href="#biology">Life history</a><a href="#timeline">Deep time</a><a href="#collection">Collection</a><a href="#sources">Research</a></nav>
 
@@ -49,8 +59,9 @@
 <section id="timeline" class="panel"><span class="eyebrow">Deep time</span><h2>The age of dinosaurs</h2><div class="timeline" aria-label="Mesozoic timeline; highlighted end marks T. rex range"><i></i></div><div class="periods"><button data-period="triassic">Triassic</button><button data-period="jurassic">Jurassic</button><button data-period="cretaceous" aria-pressed="true">Cretaceous</button></div><p id="period-detail" aria-live="polite"></p></section>
 <section id="collection"><h2>Creature encyclopedia</h2><label for="search">Search the collection</label><input id="search" type="search" placeholder="Species, period, diet…"><p id="count" aria-live="polite"></p><div id="results"></div></section>
 <section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol></section></main>
-<footer>Prehistoric World · Prototype 0.7.3 · Independent educational project</footer>
+<footer>Prehistoric World · Prototype 0.7.4 · Independent educational project</footer>
 <script src="app.js?v=0.7.1" type="module"></script>
 <script src="navigation.js?v=0.7.0" defer></script>
 <script src="exhibit.js?v=0.7.3" type="module"></script>
+<script src="entrance.js?v=0.7.4" defer></script>
 </body></html>
