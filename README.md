@@ -25,3 +25,11 @@ With Playwright and Chromium available, run `node scripts/smoke.cjs` against the
 2. **Geography.** Expand the specimen inventory from published locality data and add a separately labeled inferred distribution only where supported. Evaluate licensed paleogeographic reconstructions for a modern/ancient switch.
 3. **Collection.** Add reusable species pages and richer search, filters and comparisons once the flagship template is ready.
 4. **Optional exhibits.** Prototype local 3D models and opt-in environmental audio within the static-hosting and performance budget.
+
+## Interactive fossil model
+
+The right tibia of “Peter” (Peter_014) is a digital scan by Palaeo3D, archived at [Zenodo](https://doi.org/10.5281/zenodo.10368232) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site hosts a simplified GLB and a still rendered from that same mesh. The original scan is available in the source archive. The web mesh preserves the original scale and vertex colors with reduced geometric detail.
+
+The web mesh was produced with gltfpack 1.3 using `gltfpack -i SOURCE.glb -o assets/models/peter-tibia.glb -si 0.008 -sp -se 0.003`. Recheck the three surface coordinates in `data/peter-tibia.js` if the mesh or its orientation changes.
+
+The locally bundled [model-viewer 4.0.0](https://www.npmjs.com/package/@google/model-viewer/v/4.0.0) and its license are in `assets/vendor`. The module and GLB load only when a visitor chooses to open the model. With the local server running, `node scripts/fossil-viewer-smoke.cjs` exercises the 3D interactions and the fallback using Chromium.
