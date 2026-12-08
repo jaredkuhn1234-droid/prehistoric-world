@@ -201,6 +201,102 @@ async function checkFallback(browser) {
   }
 }
 
+async function checkHatcher(browser, width) {
+  const mobile = width < 700;
+  const page = await browser.newPage({
+    viewport: { width, height: mobile ? 740 : 900 },
+    hasTouch: mobile,
+    reducedMotion: mobile ? "reduce" : "no-preference",
+    ignoreHTTPSErrors,
+  });
+  try {
+    const errors = [];
+    let requests = 0;
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("request", request => {
+      if (request.url().endsWith("/hatcher.glb")) requests++;
+    });
+    await page.goto(new URL("triceratops.html", base).href);
+    const atlas = page.locator("#trike-geography");
+    const mapDetail = atlas.locator("#map-detail");
+    const sites = atlas.locator("#map-controls");
+    await atlas.locator("#map-markers .exhibit-marker").nth(1).click();
+    assert.equal(await sites.getByRole("button", { name: "Horridus" }).getAttribute("aria-pressed"), "true");
+    assert.match(await mapDetail.textContent(), /Montana, USA.*Melbourne Museum/);
+    await sites.getByRole("button", { name: "Paris skull" }).click();
+    assert.match(await mapDetail.textContent(), /MNHN 1912.20/);
+    await sites.getByRole("button", { name: "Big John" }).click();
+    assert.match(await mapDetail.textContent(), /South Dakota.*Hell Creek Formation/s);
+    await sites.getByRole("button", { name: "Hatcher" }).click();
+    assert.match(await mapDetail.textContent(), /Niobrara County/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.equal(requests, 0);
+    if (process.env.EXHIBIT_SCREENSHOTS) {
+      await atlas.locator("h2").evaluate(heading => heading.scrollIntoView({ block: "center" }));
+      await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/hatcher-map-" + width + ".png" });
+    }
+
+    const open = page.getByRole("button", { name: "Start 3D tour" });
+    await open.click();
+    const inspector = page.getByRole("dialog");
+    const viewer = inspector.locator("model-viewer");
+    const whole = inspector.getByRole("button", { name: "Whole mount" });
+    const heading = inspector.locator("#skeleton-tour-detail h3");
+    const regions = inspector.getByRole("group", { name: "Skeleton regions" });
+    await whole.waitFor();
+    assert.equal(requests, 1);
+    assert.match(await inspector.getByRole("heading", { level: 2 }).textContent(), /USNM PAL500000/);
+    if (mobile) {
+      assert.equal(await inspector.locator("#toggle-skeleton-orbit").isHidden(), true);
+    } else {
+      const original = await modelOrbit(viewer);
+      await page.waitForFunction(theta => {
+        return Math.abs(document.querySelector(".skeleton-tour-stage model-viewer").getCameraOrbit().theta - theta) > 0.06;
+      }, original.theta);
+      await inspector.getByRole("button", { name: "Pause orbit" }).click();
+      await whole.click();
+      await page.waitForFunction(() => {
+        const theta = document.querySelector(".skeleton-tour-stage model-viewer").getCameraOrbit().theta;
+        return Math.cos(theta - 1.5 * Math.PI) > 0.9999;
+      });
+    }
+    await snapshot(page, "hatcher-whole-" + width);
+
+    const skull = viewer.getByRole("button", { name: "Horns" });
+    if (mobile) await skull.tap();
+    else await skull.click();
+    assert.equal(await heading.textContent(), "Horns");
+    await page.waitForFunction(() => {
+      const target = document.querySelector(".skeleton-tour-stage model-viewer").getCameraTarget();
+      return Math.abs(target.z - 2.4819) < 0.15;
+    });
+    await whole.click();
+    for (const name of ["Horns", "Beak", "Rib cage", "Forelimbs", "Hindlimbs", "Tail", "Frill"]) {
+      await regions.getByRole("button", { name, exact: true }).click();
+      assert.equal(await heading.textContent(), name);
+    }
+    const evidence = inspector.locator(".skeleton-tour-fossils");
+    await evidence.locator("summary").click();
+    const photo = evidence.locator("img");
+    await photo.waitFor();
+    assert.equal(await photo.getAttribute("src"), "assets/fossils/triceratops-frill.webp");
+    await photo.evaluate(img => img.decode());
+    assert.match(await evidence.textContent(), /Big John.*CC BY-SA 4.0/s);
+    await snapshot(page, "hatcher-frill-" + width);
+    await regions.getByRole("button", { name: "Forelimbs", exact: true }).click();
+    assert.equal(await photo.getAttribute("src"), "assets/fossils/hatcher-forelimbs.webp");
+    await photo.evaluate(img => img.decode());
+    assert.match(await evidence.textContent(), /Rendered from the composite mount/);
+    await page.keyboard.press("Escape");
+    await inspector.waitFor({ state: "hidden" });
+    assert.equal(await open.evaluate(element => document.activeElement === element), true);
+    assert.deepEqual(errors, []);
+    console.log("Hatcher orbit, regions, evidence and fossil sites passed at " + width + "px");
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: launchArgs });
   try {
@@ -208,6 +304,9 @@ async function checkFallback(browser) {
     await checkMobile(browser, 390);
     await checkMobile(browser, 320);
     await checkFallback(browser);
+    await checkHatcher(browser, 1440);
+    await checkHatcher(browser, 390);
+    await checkHatcher(browser, 320);
   } finally {
     await browser.close();
   }

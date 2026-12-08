@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore the horns, frill, fossils and habitat of Triceratops horridus.">
+  <meta name="description" content="Orbit the Smithsonian’s Triceratops skeleton in 3D and explore fossil evidence, anatomy and where Triceratops horridus lived.">
   <title>Triceratops horridus | Prehistoric World</title>
-  <link rel="stylesheet" href="style.css?v=0.10.1">
+  <link rel="stylesheet" href="style.css?v=0.10.2">
   <script src="species-transition.js?v=0.10.1"></script>
 </head>
 <body class="species-page triceratops-page">
-  <a class="skip-link" href="#trike-fossil">Skip to the fossil</a>
+  <a class="skip-link" href="#trike-tour">Skip to the exhibit</a>
   <div class="read-progress" aria-hidden="true"></div>
   <header>
     <strong><a href="./">PREHISTORIC WORLD</a> <small> / DIGITAL MUSEUM</small></strong>
@@ -25,22 +25,79 @@
         <span class="eyebrow">Late Cretaceous · Western North America</span>
         <h1>Triceratops<br><i>horridus</i></h1>
         <p>Three horns, a broad frill, and teeth that sliced through tough vegetation.</p>
-        <a class="cta" href="#trike-fossil">Examine the skull <span aria-hidden="true">↓</span></a>
+        <a class="cta" id="open-skeleton-tour" aria-haspopup="dialog" href="#trike-tour">Explore the 3D skeleton <span aria-hidden="true">↓</span></a>
       </div>
       <a class="scene-credit" href="#trike-sources">Speculative life reconstruction</a>
       <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
     </section>
     <nav class="chapter-nav" aria-label="Triceratops chapters">
+      <a href="#trike-tour">3D skeleton</a>
       <a href="#trike-fossil">The skull</a>
       <a href="#trike-life">Life &amp; habitat</a>
+      <a href="#trike-geography">Fossil sites</a>
       <a href="#trike-scale">Size comparison</a>
       <a href="#trike-sources">Research</a>
     </nav>
+    <section id="trike-tour">
+      <span class="eyebrow">Interactive skeleton</span>
+      <h2>Meet Hatcher in 3D</h2>
+      <p class="section-intro">Orbit the Smithsonian’s Triceratops mount and pick a bone for a close-up. The museum built this composite display from casts and 3D prints based on several fossil individuals.</p>
+      <div class="skeleton-tour-preview">
+        <img src="assets/models/hatcher-poster.webp" alt="Hatcher reconstructed in its fallen display pose" width="1000" height="550" loading="lazy">
+        <button type="button" id="load-skeleton-tour" aria-haspopup="dialog">Start 3D tour</button>
+      </div>
+      <p class="visual-credit"><a href="https://www.si.edu/object/triceratops-horridus-marsh-1889:nmnhpaleobiology_3572783">USNM PAL500000 specimen record</a> · <a href="https://3d.si.edu/object/3d/triceratops-horridus-marsh-1889:d8c623be-4ebc-11ea-b77f-2e728ce88125">Smithsonian 3D Digitization</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · Textures optimized for the web</p>
+    </section>
+
+    <dialog id="skeleton-inspector" data-specimen="hatcher" aria-labelledby="skeleton-inspector-title">
+      <div class="skeleton-inspector-shell">
+        <header class="skeleton-inspector-header">
+          <h2 id="skeleton-inspector-title">Triceratops horridus <span>USNM PAL500000</span></h2>
+          <button type="button" id="close-skeleton-tour">Close exhibit</button>
+        </header>
+        <div class="skeleton-tour-stage">
+          <img class="skeleton-tour-poster" src="assets/models/hatcher-poster.webp" alt="Hatcher in the Smithsonian display pose" width="1000" height="550" loading="lazy">
+          <div class="skeleton-tour-load">
+            <p class="skeleton-tour-status" role="status"></p>
+            <button type="button" id="retry-skeleton-tour" hidden>Retry 3D scan</button>
+          </div>
+        </div>
+        <aside class="skeleton-tour-dock" aria-label="Selected anatomy">
+          <div class="skeleton-tour-reading">
+            <article id="skeleton-tour-detail" aria-live="polite" aria-atomic="true">
+              <h3>Whole mount</h3>
+              <p>Hatcher is a composite mount made from casts and 3D prints. The exhibit’s fallen pose shows how the reconstructed bones fit together. Drag to orbit or choose a region.</p>
+            </article>
+            <details class="skeleton-tour-fossils">
+              <summary>See fossil evidence</summary>
+              <div class="exhibit-controls" id="tour-fossil-options" role="group" aria-label="Fossil evidence options" hidden></div>
+              <figure class="fossil-photo">
+                <img alt="" loading="lazy" hidden>
+                <figcaption>
+                  <strong></strong>
+                  <small class="fossil-specimen"></small>
+                  <p class="fossil-caption"></p>
+                  <small class="visual-credit"><a class="fossil-source"></a> · <span class="fossil-edit"></span> · <a class="fossil-license"></a></small>
+                </figcaption>
+              </figure>
+            </details>
+          </div>
+        </aside>
+        <div class="skeleton-tour-toolbar">
+          <div class="skeleton-tour-actions" hidden>
+            <button type="button" id="reset-skeleton-view">Whole mount</button>
+            <button type="button" id="toggle-skeleton-orbit" aria-pressed="false">Pause orbit</button>
+          </div>
+          <div class="exhibit-controls" id="skeleton-tour-regions" role="group" aria-label="Skeleton regions"></div>
+        </div>
+      </div>
+    </dialog>
+
     <section id="trike-fossil" class="species-plate">
       <div>
         <span class="eyebrow">Fossil specimen</span>
         <h2>Read the skull</h2>
-        <p>The two long horns above the eyes and smaller horn on the snout are bony cores. Behind them, the frill extends from the back of the skull. The beak itself was a soft-tissue structure supported by bones at the front of the jaws.</p>
+        <p>The two long horns above the eyes and smaller horn on the snout are bony cores. Behind them, the frill extends from the back of the skull. At the front of the jaws, bone supported the beak’s keratin covering.</p>
         <p>Injuries on some Triceratops skulls are consistent with contact from horns. Display and combat are possible roles. Fossil injuries alone leave room for other explanations.</p>
         <a href="https://doi.org/10.1371/journal.pone.0004252">Farke and colleagues · Evidence of combat</a>
       </div>
@@ -53,7 +110,12 @@
     <section id="trike-life">
       <span class="eyebrow">Life &amp; habitat</span>
       <h2>A life on the floodplain</h2>
-      <p class="section-intro">Triceratops was a four-legged plant eater in Ceratopsidae. Its fossils occur in the final part of the Cretaceous in western North America, where rivers crossed lowland habitats.</p>
+      <p class="section-intro"><i>Triceratops horridus</i> was a four-legged plant eater in the ceratopsid family. Its fossils occur in the final part of the Cretaceous in western North America, where rivers crossed lowland habitats.</p>
+      <dl class="trike-facts">
+        <div><dt>Classification</dt><dd>Ceratopsidae · Chasmosaurinae</dd></div>
+        <div><dt>Period</dt><dd>Late Maastrichtian</dd></div>
+        <div><dt>Diet</dt><dd>Herbivore</dd></div>
+      </dl>
       <div class="species-notes">
         <article>
           <h3>Feeding</h3>
@@ -67,16 +129,64 @@
         </article>
         <article>
           <h3>Contemporaries</h3>
-          <p>Triceratops shared Late Cretaceous ecosystems with tyrannosaurs, duck-billed dinosaurs and smaller vertebrates. The Hell Creek Formation preserves fossils of both Triceratops and T. rex.</p>
-          <a href="./#geography">Explore the fossil atlas</a>
+          <p>A fossil census from the Hell Creek Formation recorded Triceratops alongside <i>Tyrannosaurus</i>, the duck-billed <i>Edmontosaurus</i> and the smaller plant eater <i>Thescelosaurus</i>. Their bones occur in river deposits and floodplain sediments.</p>
+          <a href="https://doi.org/10.1371/journal.pone.0016574">Horner and colleagues · Hell Creek dinosaur census</a>
+        </article>
+        <article>
+          <h3>Growth</h3>
+          <p>Baby Triceratops had short brow horns. As the skull grew, the horns changed orientation and the small bones along the frill margin changed shape. Paleontologists compare features across skulls of different sizes to recognize growth stages.</p>
+          <a href="https://doi.org/10.1098/rspb.2006.3643">Horner and Goodwin · Skull growth</a>
+        </article>
+        <article>
+          <h3>Combat and display</h3>
+          <p>Big John preserves a hole in the frill with reactive bone around it. Researchers interpreted it as a healing traumatic injury. Contact with another animal’s horns is plausible. The wound leaves the attacker’s identity uncertain.</p>
+          <a href="https://doi.org/10.1038/s41598-022-08033-2">D’Anastasio and colleagues · Big John’s frill</a>
+        </article>
+        <article>
+          <h3>The Torosaurus debate</h3>
+          <p>Scannella and Horner proposed that Torosaurus, with its long frill pierced by two openings, represents a very mature Triceratops. Longrich and Field found immature Torosaurus specimens and skull features that support keeping the genera separate.</p>
+          <a href="https://doi.org/10.1080/02724634.2010.483632">Growth hypothesis</a> · <a href="https://doi.org/10.1371/journal.pone.0032623">Evidence for separate genera</a>
+        </article>
+        <article>
+          <h3>Discovery and naming</h3>
+          <p>Othniel Charles Marsh initially identified a pair of fossil horn cores as belonging to a giant bison. More complete skull material helped establish <i>Triceratops horridus</i>, which Marsh named in 1889.</p>
+          <a href="https://www.nhm.ac.uk/discover/dino-directory/triceratops.html">Natural History Museum · Naming Triceratops</a>
+        </article>
+        <article>
+          <h3>Life history gaps</h3>
+          <p>Adult and juvenile skulls document growth. Individual lifespan, nesting habits, parental care and the social behavior of <i>T. horridus</i> remain uncertain.</p>
+          <a href="https://doi.org/10.1098/rspb.2006.3643">Horner and Goodwin · Preserved growth stages</a>
+        </article>
+        <article>
+          <h3>Extinction</h3>
+          <p>Triceratops disappears at the end of the Cretaceous, about 66 million years ago. Evidence from Chicxulub and sediments around the world ties the asteroid impact to the mass extinction that ended the age of non-avian dinosaurs.</p>
+          <a href="https://doi.org/10.1126/science.1177265">Schulte and colleagues · The end-Cretaceous extinction</a>
         </article>
       </div>
+    </section>
+    <section id="trike-geography" class="fossil-atlas">
+      <span class="eyebrow">Fossil geography</span>
+      <h2>Where Triceratops was found</h2>
+      <p class="section-intro">Compare four documented fossil discoveries on a modern map. Each marker identifies the region reported in the public record.</p>
+      <div class="interactive-exhibit">
+        <div>
+          <div class="exhibit-visual map-visual">
+            <img src="assets/fossil-map.svg" alt="Modern western North America with United States and Canadian boundaries" width="660" height="440" loading="lazy">
+            <svg id="map-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="map-markers" aria-hidden="true"></div>
+          </div>
+          <div id="map-controls" class="exhibit-controls" role="group" aria-label="Triceratops fossil discovery regions"></div>
+          <p class="visual-credit">Modern boundaries from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>. Markers show approximate regions.</p>
+        </div>
+        <article id="map-detail" class="exhibit-detail" aria-live="polite"></article>
+      </div>
+      <p><a href="./#geography">See ancient coastlines and the T. rex fossil atlas</a></p>
     </section>
     <section id="trike-scale" class="species-scale-feature">
       <div>
         <span class="eyebrow">Shared scale</span>
         <h2>Stand beside a T. rex</h2>
-        <p>The comparison uses an 8 m Triceratops and a 12 m T. rex as reference animals. Museum estimates and the size of individual animals vary.</p>
+        <p>The comparison uses an 8 m Triceratops and a 12 m T. rex as reference animals. The Natural History Museum lists a genus-level weight estimate of 10 tonnes. Individual length and mass varied, and mass is estimated from the skeleton.</p>
         <a class="cta" href="./?compare=triceratops#exhibit">Compare the silhouettes <span aria-hidden="true">↗</span></a>
       </div>
       <div class="species-scale-outline"><img src="assets/triceratops-scale.svg" alt="Black side-profile silhouette of Triceratops horridus" loading="lazy"></div>
@@ -96,5 +206,7 @@
   </main>
   <footer>Prehistoric World · Triceratops horridus · Independent educational project</footer>
   <script src="navigation.js?v=0.7.0" defer></script>
+  <script src="skeleton-tour.js?v=0.10.2" type="module"></script>
+  <script src="triceratops.js?v=0.10.2" type="module"></script>
 </body>
 </html>

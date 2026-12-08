@@ -1,12 +1,12 @@
 # Prehistoric World
 
-An independent digital museum of prehistoric life, hosted on GitHub Pages. The first flagship exhibit covers *Tyrannosaurus rex*. The site uses static HTML, CSS and JavaScript with no production dependencies or paid services.
+An independent digital museum of prehistoric life, hosted on GitHub Pages. The collection features *Tyrannosaurus rex* and *Triceratops horridus*. The site uses static HTML, CSS and JavaScript with no paid services.
 
 ## Local development
 
 Run `python3 -m http.server 3000` from the repository root and open http://localhost:3000/. An HTTP server is required for the browser’s JavaScript modules.
 
-The catalog lives in `data/creatures.js`. Anatomy, documented fossil localities and research notes live in `data/trex-exhibit.js`. Part-specific fossil examples and photo credits live in `data/trex-fossils.js`. The anatomy and map controls share a renderer in `exhibit.js`.
+The catalog lives in `data/creatures.js`. T. rex anatomy and localities live in `data/trex-exhibit.js`, with part-specific fossil examples in `data/trex-fossils.js`. The Triceratops localities live in `triceratops.js`. Both exhibits use `specimen-map.js` for map controls, `skeleton-tour.js` for the full-screen tour, and `fossil-evidence.js` for evidence captions and credits.
 
 ## Browser checks
 
@@ -36,16 +36,22 @@ The locally bundled [model-viewer 4.0.0](https://www.npmjs.com/package/@google/m
 
 ### Full skeleton tour
 
-The homepage and the skeleton chapter open the same full-screen exhibit. The model, selectable regions, and anatomy notes stay together while the camera moves. Close the exhibit or press Escape to return to the page.
+Each species page opens its own full-screen exhibit. The model, selectable regions, and anatomy notes stay together while the camera moves. Close the exhibit or press Escape to return to the page.
 
 The full-body scan is [Thomas Flynn’s photogrammetry of the AMNH 5027 mount](https://sketchfab.com/3d-models/tyrannosaurus-rex-amnh-quick-scan-135a235bd3d743fbad55ab0919df23db), used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The mount includes restorations and its display base. The downloadable source is mirrored in [Objaverse](https://huggingface.co/datasets/allenai/objaverse). The site uses a texture-optimized GLB and a rendered preview of that same model. Use `gltfpack -i SOURCE.glb -o assets/models/amnh-5027.glb -tw -tl 2048 -tq 9` with gltfpack 1.3 to reproduce the web mesh. Recheck the point positions in `data/amnh-5027.js` if the model changes.
 
-Run `node scripts/skeleton-tour-smoke.cjs` against the local server to test the camera, touch hotspots, reduced motion, and the static fallback.
+Hatcher (USNM PAL500000) is [the Smithsonian’s scan of its composite Triceratops horridus mount](https://3d.si.edu/object/3d/triceratops-horridus-marsh-1889:d8c623be-4ebc-11ea-b77f-2e728ce88125), released [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The mount uses casts and 3D prints based on bones from several individuals. The poster and four close-ups come from the same web mesh. To reproduce the web mesh from the Smithsonian’s 150k GLB, run `gltfpack -i SOURCE.glb -o assets/models/hatcher.glb -tw -tl 1600 -tq 8`. Recheck the surface positions and normals in `data/hatcher.js` with a raycast from the whole-mount view if the mesh changes. The frill evidence image is [panel c of D’Anastasio et al.’s research figure](https://commons.wikimedia.org/wiki/File:Injured_Triceratops.jpg), cropped and distributed under CC BY-SA 4.0.
+
+Run `node scripts/skeleton-tour-smoke.cjs` against the local server to test camera moves, touch hotspots, reduced motion, the static fallback and Triceratops fossil evidence.
 
 ### Cretaceous collection and atlas
 
 - The collection links to the T. rex and Triceratops exhibits defined in `data/creatures.js`. The scale chart uses 50 SVG units per metre for both animals and the human reference.
-- The Triceratops page uses original generated entrance artwork, a licensed fossil photograph, and a public-domain outline adapted from Slate Weasel. The exhibit credits the original sources.
+- The Triceratops page uses original generated entrance artwork, licensed fossil photographs, and a public-domain outline adapted from Slate Weasel. Its map pins use the precision published by each institution, ranging from country subdivision to county. The exhibit credits the original sources.
 - The fossil atlas uses modern regional markers with published specimen references. The optional rock layer is a generalized crop of the [USGS State Geologic Map Compilation](https://doi.org/10.5066/F7WH2N65), restricted to units named exactly Hell Creek Formation or Lance Formation. Rebuild it with the countries, borders, and SGMC GeoJSON files as the three arguments to `scripts/build-map.py`.
 - The Late Cretaceous views use regional crops of `Data/png_equirect/equirectangular_80.png` and `equirectangular_70.png` from [Kocsis and Scotese’s PaleoCoastlines v7.1](https://doi.org/10.5281/zenodo.4297693) under CC BY 4.0. Both use the same crop (1200 × 792 at +650+135) so the reconstructions can be compared.
 - Anatomy and the 3D tour share fossil photo metadata and attribution in `data/trex-fossils.js` and `fossil-evidence.js`. In the 3D viewer, AMNH 5027 remains the scanned mount and the evidence panel names its separately photographed specimens.
+
+### Standard for new species exhibits
+
+Use the T. rex and Triceratops pages as references for a sourced account of classification, anatomy, size, feeding, habitat, growth, fossil discoveries and open scientific questions. Distinguish photographs of fossils from reconstructions, estimates and hypotheses. Where a documented, reusable 3D model exists, give it anatomy stops paired with specimen evidence and a labeled static fallback. Test the page and interactive features at desktop and phone widths.

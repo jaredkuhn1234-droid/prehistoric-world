@@ -144,6 +144,7 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 .fossil-photo { margin: 0; max-width: 680px }
 .fossil-photo h4 { color: var(--gold); margin: 0 0 8px; font-size: 14px; font-weight: 650 }
 .fossil-photo img { display: block; max-width: 100%; width: auto; max-height: 440px; height: auto }
+.fossil-photo img[hidden] { display: none }
 .fossil-photo figcaption { margin-top: 10px }
 .fossil-specimen { display: block; margin-top: 4px }
 .fossil-caption { margin-block: 8px }
@@ -582,4 +583,22 @@ html[data-species-turn="reveal"]::after { animation: species-turn-reveal 430ms c
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-species-turn]::after { display: none }
+}
+
+.triceratops-page .skeleton-tour-stage {
+  background: radial-gradient(ellipse at 48% 46%, #73523a 0%, #382b22 43%, #241d19 82%);
+}
+.triceratops-page .skeleton-tour-dock { background: #29241d }
+.trike-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--rule);
+  margin: 24px 0 32px;
+}
+.trike-facts div { padding: 12px 14px 12px 0 }
+.trike-facts dt { color: var(--gold); font-size: 12px }
+.trike-facts dd { margin: 4px 0 0; line-height: 1.35 }
+@media (max-width: 460px) {
+  .trike-facts { grid-template-columns: minmax(0, 1fr) }
+  .trike-facts div + div { border-top: 1px solid var(--rule) }
 }

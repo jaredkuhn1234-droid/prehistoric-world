@@ -1,9 +1,24 @@
-import { skeletonRegions } from "./data/amnh-5027.js?v=0.9.2";
+import { skeletonRegions as rexRegions } from "./data/amnh-5027.js?v=0.9.2";
+import { hatcherTour } from "./data/hatcher.js";
 
 import { fossilExamples, skullDetails } from "./data/trex-fossils.js?v=0.10.0";
-import { renderFossil } from "./fossil-evidence.js";
+import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 
 const inspector = document.querySelector("#skeleton-inspector");
+const rexTour = {
+  file: "amnh-5027.glb",
+  alt: "Interactive scan of the full mounted T. rex skeleton AMNH 5027.",
+  yaw: 180,
+  pitch: 81,
+  frameRatio: 124,
+  overviewEvidence: "Skeleton",
+  photos: fossilExamples,
+  regions: rexRegions,
+  aliases: { "Rib cage": "Torso" },
+  skullOptions: ["Skull", "Jaws", "Teeth", "Eyes"],
+  skullDetails,
+};
+const tour = inspector.dataset.specimen === "hatcher" ? hatcherTour : rexTour;
 const stage = inspector.querySelector(".skeleton-tour-stage");
 const poster = stage.querySelector(".skeleton-tour-poster");
 const actions = inspector.querySelector(".skeleton-tour-actions");
@@ -19,8 +34,7 @@ const evidence = inspector.querySelector(".skeleton-tour-fossils");
 const evidenceOptions = evidence.querySelector("#tour-fossil-options");
 const evidencePlate = evidence.querySelector(".tour-evidence-plate");
 const evidencePhoto = evidence.querySelector(".fossil-photo");
-const skullOptions = ["Skull", "Jaws", "Teeth", "Eyes"];
-const evidenceRegions = ["Skull", "Forelimbs", "Torso", "Hindlimbs", "Tail"];
+const skullOptions = tour.skullOptions || [];
 const overview = { title: detail.querySelector("h3").textContent, detail: detail.querySelector("p").textContent };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const compact = matchMedia("(max-width: 700px)");
@@ -46,9 +60,9 @@ function motionAllowed() {
 }
 
 function showEvidence(region) {
-  renderFossil(evidencePhoto, fossilExamples[region]);
-  const plate = skullDetails[region === "Eyes" ? "Skull" : region];
-  evidencePlate.hidden = !plate;
+  renderFossil(evidencePhoto, tour.photos[region]);
+  const plate = tour.skullDetails?.[region === "Eyes" ? "Skull" : region];
+  if (evidencePlate) evidencePlate.hidden = !plate;
   if (plate) {
     const image = evidencePlate.querySelector("img");
     image.width = plate.width;
@@ -71,8 +85,9 @@ skullOptions.forEach(region => {
 });
 
 function updateEvidence() {
-  const region = evidenceRegions[selected] || "Skeleton";
-  evidenceOptions.hidden = region !== "Skull";
+  const name = tour.regions[selected]?.title;
+  const region = tour.aliases?.[name] || name || tour.overviewEvidence;
+  evidenceOptions.hidden = !skullOptions.length || region !== "Skull";
   if (evidence.open) showEvidence(region);
 }
 
@@ -81,7 +96,7 @@ evidence.addEventListener("toggle", updateEvidence);
 function updateDetails(index) {
   selected = index;
   updateEvidence();
-  const region = skeletonRegions[index] || overview;
+  const region = tour.regions[index] || overview;
   detail.querySelector("h3").textContent = region.title;
   detail.querySelector("p").textContent = region.detail;
   detail.parentElement.scrollTop = 0;
@@ -96,7 +111,7 @@ function updateDetails(index) {
 
 function updateFraming() {
   if (!stage.clientWidth || !stage.clientHeight) return;
-  const fittedDistance = Math.min(260, Math.max(68, 124 * stage.clientHeight / stage.clientWidth));
+  const fittedDistance = Math.min(260, Math.max(68, tour.frameRatio * stage.clientHeight / stage.clientWidth));
   if (Math.abs(fittedDistance - overviewDistance) < 2) return;
   overviewDistance = fittedDistance;
   if (viewer?.loaded && selected < 0 && !autoOrbit) {
@@ -107,7 +122,7 @@ function updateFraming() {
 }
 
 function wholeView() {
-  return "180deg 81deg " + overviewDistance + "%";
+  return tour.yaw + "deg " + tour.pitch + "deg " + overviewDistance + "%";
 }
 
 function showWholeView() {
@@ -122,7 +137,7 @@ function focusRegion(index) {
   updateDetails(index);
   if (!viewer?.loaded) return;
 
-  const region = skeletonRegions[index];
+  const region = tour.regions[index];
   viewer.cameraTarget = region.position;
   const [yaw, pitch, distance] = region.orbit;
   const fittedDistance = compact.matches ? distance * 1.35 : distance;
@@ -135,7 +150,7 @@ function animateOrbit(now) {
   orbitStart ??= now;
   const seconds = (now - orbitStart) / 1000;
   const yaw = orbitAngle + seconds * 8;
-  const pitch = 81 + 4 * Math.sin(seconds * 0.3);
+  const pitch = tour.pitch + 4 * Math.sin(seconds * 0.3);
   viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + overviewDistance + "%";
   frame = requestAnimationFrame(animateOrbit);
 }
@@ -156,7 +171,7 @@ function setAutoOrbit(enabled) {
   updateOrbit();
 }
 
-skeletonRegions.forEach((region, index) => {
+tour.regions.forEach((region, index) => {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = region.title;
@@ -170,7 +185,7 @@ skeletonRegions.forEach((region, index) => {
 function createViewer() {
   const model = document.createElement("model-viewer");
   for (const [name, value] of Object.entries({
-    alt: "Interactive scan of the full mounted T. rex skeleton AMNH 5027. Drag to rotate, scroll or pinch to zoom.",
+    alt: tour.alt + " Drag to rotate, scroll or pinch to zoom.",
     "camera-controls": "",
     "camera-orbit": wholeView(),
     "field-of-view": fullFieldOfView,
@@ -183,7 +198,7 @@ function createViewer() {
   })) model.setAttribute(name, value);
 
   model.classList.add("tour-loading");
-  skeletonRegions.forEach((region, index) => {
+  tour.regions.forEach((region, index) => {
     const pin = document.createElement("button");
     pin.type = "button";
     pin.className = "skeleton-tour-pin";
@@ -224,7 +239,7 @@ async function loadTour() {
       timeout = setTimeout(reject, 30000);
     });
     stage.prepend(viewer);
-    viewer.src = "assets/models/amnh-5027.glb";
+    viewer.src = "assets/models/" + tour.file;
     await ready;
     viewer.classList.remove("tour-loading");
     poster.hidden = true;
