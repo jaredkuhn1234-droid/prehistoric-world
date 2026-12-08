@@ -36,6 +36,8 @@ The locally bundled [model-viewer 4.0.0](https://www.npmjs.com/package/@google/m
 
 ### Full skeleton tour
 
+The homepage and the skeleton chapter open the same full-screen exhibit. The model, selectable regions, and anatomy notes stay together while the camera moves. Close the exhibit or press Escape to return to the page.
+
 The full-body scan is [Thomas Flynn’s photogrammetry of the AMNH 5027 mount](https://sketchfab.com/3d-models/tyrannosaurus-rex-amnh-quick-scan-135a235bd3d743fbad55ab0919df23db), used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The mount includes restorations and its display base. The downloadable source is mirrored in [Objaverse](https://huggingface.co/datasets/allenai/objaverse). The site uses a texture-optimized GLB and a rendered preview of that same model. Use `gltfpack -i SOURCE.glb -o assets/models/amnh-5027.glb -tw -tl 2048 -tq 9` with gltfpack 1.3 to reproduce the web mesh. Recheck the point positions in `data/amnh-5027.js` if the model changes.
 
 Run `node scripts/skeleton-tour-smoke.cjs` against the local server to test the camera, touch hotspots, reduced motion, and the static fallback.
