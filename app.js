@@ -14,6 +14,7 @@ function updateCollection() {
   results.replaceChildren(...matches.map(creature => {
     const link = document.createElement("a");
     link.href = creature.url;
+    if (!creature.url.startsWith("#")) link.dataset.speciesLink = "forward";
     link.className = "result-card collection-entry";
 
     const thumbnail = document.createElement("img");

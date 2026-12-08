@@ -554,3 +554,32 @@ html.skeleton-inspecting { overflow: hidden }
   .skeleton-tour-fossils .fossil-photo figcaption { margin-top: 0 }
   .skeleton-tour-fossils .fossil-photo img { width: 100%; height: auto; max-height: 158px; object-fit: contain; object-position: left top }
 }
+
+html[data-species-turn]::after {
+  --leaf-side: 1;
+  content: "";
+  position: fixed;
+  z-index: 60;
+  inset: -3vh -6vw;
+  background:
+    repeating-linear-gradient(91deg, #4c351309 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(3deg, #70563511 0 1px, transparent 1px 7px),
+    linear-gradient(90deg, #765838, #c3a674 12%, #e3c995 53%, #c4a477 89%, #755438);
+  box-shadow: 0 0 50px 14px #120b08c9, inset 0 0 65px #64422066;
+  border-inline: 6px double #684b30;
+  transform-origin: center;
+}
+html[data-species-direction="backward"]::after { --leaf-side: -1 }
+html[data-species-turn="cover"]::after { animation: species-turn-cover 320ms cubic-bezier(.52,.06,.31,1) both }
+html[data-species-turn="reveal"]::after { animation: species-turn-reveal 430ms cubic-bezier(.38,.05,.25,1) both }
+@keyframes species-turn-cover {
+  from { transform: perspective(1100px) translateX(calc(110% * var(--leaf-side))) rotateY(calc(-22deg * var(--leaf-side))); }
+  to { transform: none }
+}
+@keyframes species-turn-reveal {
+  from { transform: none }
+  to { transform: perspective(1100px) translateX(calc(-112% * var(--leaf-side))) rotateY(calc(24deg * var(--leaf-side))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-species-turn]::after { display: none }
+}

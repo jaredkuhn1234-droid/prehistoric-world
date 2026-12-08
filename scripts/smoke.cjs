@@ -3,9 +3,10 @@ const { chromium } = require("playwright");
 
 const base = process.env.EXHIBIT_URL || "http://localhost:3000/";
 const browserPath = process.env.CHROMIUM_PATH;
+const ignoreHTTPSErrors = process.env.EXHIBIT_IGNORE_HTTPS === "true";
 
 async function check(browser, name, viewport, reducedMotion) {
-  const page = await browser.newPage({ viewport, reducedMotion, hasTouch: viewport.width <= 700 });
+  const page = await browser.newPage({ viewport, reducedMotion, ignoreHTTPSErrors, hasTouch: viewport.width <= 700 });
   const failures = [];
   page.on("pageerror", error => failures.push(error.message));
   page.on("response", response => {
@@ -157,6 +158,7 @@ async function check(browser, name, viewport, reducedMotion) {
   await page.locator("#search").fill("Triceratops");
   await page.locator("#results a").click();
   await page.waitForURL("**/triceratops.html");
+  await page.locator("html[data-species-turn]").waitFor({ state: "detached" });
   assert.match(await page.locator("h1").textContent(), /Triceratops/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.locator(".triceratops-hero img").evaluate(img => img.decode());
@@ -171,7 +173,7 @@ async function check(browser, name, viewport, reducedMotion) {
 }
 
 async function checkBook(browser) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors });
   await page.goto(base, { waitUntil: "domcontentloaded" });
   const intro = page.locator(".book-intro");
   await intro.waitFor({ state: "visible" });
@@ -186,17 +188,56 @@ async function checkBook(browser) {
   assert.equal(await intro.isHidden(), true);
   await page.close();
 
-  const deepLink = await browser.newPage();
+  const deepLink = await browser.newPage({ ignoreHTTPSErrors });
   await deepLink.goto(new URL("#anatomy", base).href, { waitUntil: "domcontentloaded" });
   assert.equal(await deepLink.locator(".book-intro").isHidden(), true);
   await deepLink.close();
   console.log("book skip, focus, repeat visits and deep links passed");
 }
 
+async function checkSpeciesNavigation(browser) {
+  const triceratops = new URL("triceratops.html", base).href;
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors });
+  await page.addInitScript(() => {
+    window.speciesAnimations = [];
+    document.addEventListener("animationstart", event => {
+      if (event.animationName === "species-turn-reveal") {
+        window.speciesAnimations.push(document.documentElement.dataset.speciesDirection);
+      }
+    });
+  });
+  await page.goto(triceratops);
+  assert.equal(await page.locator("html").getAttribute("data-species-arrival"), null);
+  await page.getByRole("link", { name: "T. rex exhibit", exact: true }).click();
+  await page.waitForURL(base);
+  await page.locator("html[data-species-turn]").waitFor({ state: "detached" });
+  assert.deepEqual(await page.evaluate(() => window.speciesAnimations), ["backward"]);
+  assert.equal(await page.locator(".book-intro").isHidden(), true);
+
+  await page.locator('header a[data-species-link="forward"]').click();
+  await page.waitForURL(triceratops);
+  await page.locator("html[data-species-turn]").waitFor({ state: "detached" });
+  assert.deepEqual(await page.evaluate(() => window.speciesAnimations), ["forward"]);
+  await page.goBack();
+  await page.waitForURL(base);
+  assert.equal(await page.locator("html").getAttribute("data-species-turn"), null);
+  await page.close();
+
+  const reduced = await browser.newPage({ reducedMotion: "reduce", ignoreHTTPSErrors });
+  await reduced.goto(triceratops);
+  await reduced.getByRole("link", { name: "T. rex exhibit", exact: true }).click();
+  await reduced.waitForURL(base);
+  assert.equal(await reduced.locator("html").getAttribute("data-species-turn"), null);
+  assert.equal(await reduced.locator("html").getAttribute("data-species-arrival"), null);
+  await reduced.close();
+  console.log("species page turn in both directions, history, and reduced motion passed");
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: browserPath, args: ["--no-sandbox"] });
   try {
     await checkBook(browser);
+    await checkSpeciesNavigation(browser);
     await check(browser, "desktop", { width: 1440, height: 900 }, "no-preference");
     await check(browser, "mobile", { width: 390, height: 844 }, "reduce");
     await check(browser, "compact-mobile", { width: 320, height: 700 }, "reduce");

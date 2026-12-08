@@ -2,7 +2,8 @@ const intro = document.querySelector(".book-intro");
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 
 function showBook() {
-  if (motionPreference.matches || location.hash || scrollY > 48) return;
+  if (motionPreference.matches || location.hash || scrollY > 48 ||
+      document.documentElement.hasAttribute("data-species-arrival")) return;
   try {
     if (sessionStorage.getItem("pw-book-opened-v2")) return;
     sessionStorage.setItem("pw-book-opened-v2", "true");
