@@ -52,7 +52,9 @@ The T. rex page pairs the AMNH 5027 scan with six scroll stops and SUE fossil ph
 
 The still views in `assets/models/rex-guide-*.webp` were rendered from the same optimized AMNH 5027 GLB and cropped through the camera poses in `data/amnh-5027.js`. They use the model’s CC BY-NC 4.0 license. Evidence reuses the specimen and photo credits in `data/trex-fossils.js`.
 
-Run `node scripts/guided-tour-smoke.cjs` with the local server running to check scroll navigation, manual camera controls, phone layouts, and loading fallback.
+Triceratops uses the same viewer with Hatcher’s eight stops and specimen evidence. Its still images (`assets/models/hatcher-guide-*.webp`) are rendered from the Smithsonian’s CC0 model using the poses in `data/hatcher.js`. Both viewers share the tour catalog in `data/skeleton-tours.js`. The Big John case study connects the frill stop to its South Dakota record on the specimen map.
+
+Run `node scripts/guided-tour-smoke.cjs` with the local server running to check scroll navigation, manual camera controls, phone layouts, loading fallback, and the linked Triceratops evidence.
 
 ### Cretaceous collection and atlas
 

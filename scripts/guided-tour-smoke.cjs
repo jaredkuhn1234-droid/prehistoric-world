@@ -13,11 +13,11 @@ async function expectStop(page, title) {
   await guidedStop(page, title).and(page.locator('[aria-current="location"]')).waitFor();
 }
 
-async function expectTarget(page, x) {
+async function expectTarget(page, x, tolerance = .45) {
   await page.waitForFunction(target => {
     const model = document.querySelector(".guide-view model-viewer");
-    return model?.loaded && Math.abs(model.getCameraTarget().x - target) < 0.45;
-  }, x);
+    return model?.loaded && Math.abs(model.getCameraTarget().x - target.x) < target.tolerance;
+  }, { x, tolerance });
 }
 
 async function snapshot(page, name) {
@@ -180,6 +180,66 @@ async function checkFallback(browser) {
   }
 }
 
+async function checkHatcher(browser, width) {
+  const mobile = width < 760;
+  const page = await browser.newPage({
+    viewport: { width, height: mobile ? 740 : 900 },
+    hasTouch: mobile,
+    reducedMotion: "reduce",
+    ignoreHTTPSErrors,
+  });
+  try {
+    let modelRequests = 0;
+    page.on("request", request => {
+      if (request.url().endsWith("/hatcher.glb")) modelRequests++;
+    });
+    await page.goto(new URL("triceratops.html#hatcher-frill", base).href);
+    const frill = page.locator("#hatcher-frill");
+    const photo = frill.locator(".guide-evidence img");
+    await photo.evaluate(img => img.decode());
+    assert.equal(modelRequests, 0);
+    assert.match(await photo.getAttribute("alt"), /Big John/);
+    const picker = page.getByRole("combobox", { name: "Jump to an anatomy stop" });
+    if (mobile) {
+      assert.equal(await picker.inputValue(), "#hatcher-frill");
+      assert.ok((await page.locator(".guide-stage").boundingBox()).height <= 265);
+    } else {
+      await expectStop(page, "Frill");
+    }
+    await page.getByRole("button", { name: "Start guided 3D" }).click();
+    await page.getByRole("button", { name: "Rotate freely" }).waitFor();
+    await expectTarget(page, 0.2837, .12);
+    assert.equal(modelRequests, 1);
+    await snapshot(page, "hatcher-guide-" + width);
+
+    await frill.getByRole("link", { name: "Follow the evidence from Big John’s injury" }).click();
+    await page.waitForURL("**/triceratops.html#trike-frill-evidence");
+    const story = page.locator("#trike-frill-evidence");
+    await story.locator("img").evaluate(img => img.decode());
+    await snapshot(page, "big-john-story-" + width);
+    await story.getByRole("link", { name: "Locate Big John on the map" }).click();
+    await page.waitForURL("**/triceratops.html#trike-geography");
+    const detail = page.locator("#map-detail");
+    assert.match(await detail.textContent(), /South Dakota.*Big John.*Hell Creek Formation/);
+    assert.equal(await page.locator("#map-controls").getByRole("button", { name: "Big John" }).getAttribute("aria-pressed"), "true");
+    await detail.getByRole("link", { name: "See Big John’s frill fossil" }).click();
+    await story.getByRole("link", { name: "Return to the frill in the tour" }).click();
+    await page.waitForURL("**/triceratops.html#hatcher-frill");
+    await expectTarget(page, 0.2837, .12);
+
+    if (mobile) await picker.selectOption("#hatcher-ribs");
+    else await guidedStop(page, "Ribs").click();
+    await expectTarget(page, 0.7111, .12);
+    const rib = page.locator("#hatcher-ribs .guide-evidence");
+    assert.match(await rib.textContent(), /RGM\.1394097/);
+    await rib.locator("img").evaluate(img => img.decode());
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    console.log("Hatcher’s guided camera, rib fossil and Big John’s tour-to-map route passed at " + width + "px");
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: launchArgs });
   try {
@@ -187,6 +247,8 @@ async function checkFallback(browser) {
     await checkMobile(browser, 390);
     await checkMobile(browser, 320);
     await checkFallback(browser);
+    await checkHatcher(browser, 1440);
+    await checkHatcher(browser, 390);
   } finally {
     await browser.close();
   }

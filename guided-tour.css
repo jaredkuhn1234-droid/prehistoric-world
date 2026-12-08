@@ -1,7 +1,7 @@
 .hero-tour-links { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap }
 .hero-tour-links > :last-child { font-size: 14px; text-underline-offset: 4px }
 
-main > section.rex-guide:not(.hero) {
+main > section.skeleton-guide:not(.hero) {
   --guide-top: 62px;
   width: min(1272px, calc(100% - 48px));
 }
@@ -121,9 +121,37 @@ main > section.rex-guide:not(.hero) {
 }
 .guide-evidence figcaption { color: var(--muted); font-size: 14px }
 .guide-evidence strong { color: var(--ink); font-size: 16px }
+.guide-enlarge { display: block; width: fit-content; margin-top: 6px; font-size: 13px }
+.guide-evidence-portrait {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.guide-evidence-portrait figcaption { margin-top: 0 }
+.guide-evidence-portrait img { width: calc(var(--photo-height) * var(--photo-ratio)); max-width: 95px }
+
+.triceratops-page .guide-view {
+  background: radial-gradient(ellipse at 48% 46%, #654938, #382a22 42%, #241e1a 82%);
+}
+.triceratops-page .guide-stage, .triceratops-page .guide-stop-picker { background: #221c17 }
+.frill-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(30px, 5vw, 72px);
+}
+.frill-feature h2 { margin-bottom: .35em }
+.frill-feature figure { margin: 0 }
+.frill-feature img { display: block; width: 100%; height: auto; border: 1px solid var(--rule) }
+.frill-feature figcaption { margin-top: 10px; color: var(--muted); font-size: 13px }
+.frill-links { display: flex; flex-direction: column; align-items: start; gap: 12px; margin-top: 22px }
+#trike-life article[id] { scroll-margin-top: 76px }
 
 @media (max-width: 760px) {
-  main > section.rex-guide:not(.hero) {
+  main > section.skeleton-guide:not(.hero) {
     --guide-top: 49px;
     --guide-window: clamp(132px, 26svh, 220px);
     --guide-height: calc(var(--guide-window) + 55px);
@@ -162,7 +190,8 @@ main > section.rex-guide:not(.hero) {
   }
   .guide-source { display: inline-block }
   .guide-evidence { --photo-height: min(235px, 32svh) }
+  .frill-feature { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-height: 550px) and (max-width: 760px) {
-  main > section.rex-guide:not(.hero) { --guide-window: 100px }
+  main > section.skeleton-guide:not(.hero) { --guide-window: 100px }
 }

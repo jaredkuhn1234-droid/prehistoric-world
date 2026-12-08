@@ -23,6 +23,13 @@ export function mountSpecimenMap(sites) {
     description.textContent = site.detail;
     [source.textContent, source.href] = site.source;
     detail.replaceChildren(location, title, context, description, source);
+    if (site.related) {
+      const paragraph = document.createElement("p");
+      const link = document.createElement("a");
+      [link.textContent, link.href] = site.related;
+      paragraph.append(link);
+      detail.append(paragraph);
+    }
   }
 
   sites.forEach((site, index) => {
@@ -60,6 +67,11 @@ export function mountSpecimenMap(sites) {
       leader.setAttribute("y2", y);
       leaders.append(leader);
     }
+  });
+
+  document.querySelectorAll("[data-map-site]").forEach(link => {
+    const index = sites.findIndex(site => site.key === link.dataset.mapSite);
+    if (index !== -1) link.addEventListener("click", () => select(index));
   });
 
   select(0);
