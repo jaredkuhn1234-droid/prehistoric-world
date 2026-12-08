@@ -67,6 +67,7 @@ main > section.rex-guide:not(.hero) {
   padding: 7px 12px;
 }
 .guide-controls button { min-height: 44px; font-size: 13px }
+.guide-stop-picker { display: none }
 .guide-status { margin: 0; color: var(--muted); font-size: 13px }
 .guide-status:empty { display: none }
 .guide-controls:not(:has(button:not([hidden]), .guide-status:not(:empty))) { display: none }
@@ -124,8 +125,8 @@ main > section.rex-guide:not(.hero) {
 @media (max-width: 760px) {
   main > section.rex-guide:not(.hero) {
     --guide-top: 49px;
-    --guide-window: clamp(151px, 31svh, 280px);
-    --guide-height: calc(var(--guide-window) + 102px);
+    --guide-window: clamp(132px, 26svh, 220px);
+    --guide-height: calc(var(--guide-window) + 55px);
   }
   .guide-intro { display: block }
   .guide-intro button { margin-top: 16px }
@@ -133,7 +134,26 @@ main > section.rex-guide:not(.hero) {
   .guide-stage { margin-inline: -24px; border-inline: 0 }
   .guide-view { height: var(--guide-window) }
   .guide-view-label { inset: 8px 13px auto; font-size: 10px }
-  .guide-controls { padding-block: 4px }
+  .guide-view-title { display: none }
+  .guide-stage:has(.guide-stop-picker:not([hidden])) .guide-chapters { display: none }
+  .guide-stage:has(.guide-stop-picker:not([hidden])) .guide-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 4px 12px;
+  }
+  .guide-stop-picker:not([hidden]) {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 10px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: #101913;
+    color: var(--gold);
+    font: inherit;
+    font-size: 16px;
+  }
+  .guide-status { grid-column: 1 / -1; order: 1 }
   .guide-stop {
     display: block;
     min-height: auto;
@@ -145,5 +165,4 @@ main > section.rex-guide:not(.hero) {
 }
 @media (max-height: 550px) and (max-width: 760px) {
   main > section.rex-guide:not(.hero) { --guide-window: 100px }
-  .guide-chapters a { min-height: 34px }
 }

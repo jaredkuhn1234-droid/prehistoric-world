@@ -10,6 +10,7 @@ const viewTitle = view.querySelector(".guide-view-title");
 const status = stage.querySelector(".guide-status");
 const startButton = stage.querySelector("#enable-guide-camera");
 const modeButton = stage.querySelector("#guide-camera-mode");
+const stopPicker = stage.querySelector(".guide-stop-picker");
 const links = Array.from(stage.querySelectorAll(".guide-chapters a"));
 const photoTemplate = guide.querySelector("#guided-fossil-photo");
 const compact = matchMedia("(max-width: 760px)");
@@ -18,6 +19,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const stops = links.map(link => {
   const note = document.getElementById(link.hash.slice(1));
   const { region, fossil, poster } = note.dataset;
+  stopPicker.add(new Option(region, link.hash));
   const photo = photoTemplate.content.firstElementChild.cloneNode(true);
   const example = fossilExamples[fossil];
   photo.style.setProperty("--photo-width", example.width + "px");
@@ -40,7 +42,7 @@ function moveCamera() {
   if (camera) {
     const [yaw, pitch, radius] = camera.orbit;
     viewer.cameraTarget = camera.position;
-    viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + radius * (compact.matches ? 1.36 : 1.08) + "%";
+    viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + radius * (compact.matches ? 1.2 : 1.08) + "%";
     viewer.fieldOfView = "34deg";
   } else {
     const distance = Math.min(260, Math.max(68, 124 * view.clientHeight / view.clientWidth));
@@ -65,6 +67,7 @@ function updateStop() {
   active = next;
   const stop = stops[active];
   stop.link.setAttribute("aria-current", "location");
+  stopPicker.value = stop.link.hash;
   poster.src = "assets/models/" + stop.poster;
   poster.alt = stop.region + " in the AMNH 5027 mounted skeleton";
   if (!manual) viewTitle.textContent = stop.region;
@@ -142,6 +145,8 @@ async function enableCamera() {
 }
 
 startButton.hidden = false;
+stopPicker.hidden = false;
+stopPicker.addEventListener("change", () => stops[stopPicker.selectedIndex].link.click());
 startButton.addEventListener("click", enableCamera);
 document.querySelector("#start-guided-tour").addEventListener("click", event => {
   if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) enableCamera();
