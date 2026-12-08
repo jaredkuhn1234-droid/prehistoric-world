@@ -1,15 +1,17 @@
-import { skeletonRegions } from "./data/amnh-5027.js?v=0.9.1";
+import { skeletonRegions } from "./data/amnh-5027.js?v=0.9.2";
 
-const stage = document.querySelector(".skeleton-tour-stage");
+const inspector = document.querySelector("#skeleton-inspector");
+const stage = inspector.querySelector(".skeleton-tour-stage");
 const poster = stage.querySelector(".skeleton-tour-poster");
-const actions = stage.querySelector(".skeleton-tour-actions");
+const actions = inspector.querySelector(".skeleton-tour-actions");
 const status = stage.querySelector(".skeleton-tour-status");
-const loadButton = document.querySelector("#load-skeleton-tour");
+const openButton = document.querySelector("#load-skeleton-tour");
+const closeButton = document.querySelector("#close-skeleton-tour");
+const retryButton = document.querySelector("#retry-skeleton-tour");
 const orbitButton = document.querySelector("#toggle-skeleton-orbit");
 const resetButton = document.querySelector("#reset-skeleton-view");
 const regionList = document.querySelector("#skeleton-tour-regions");
 const detail = document.querySelector("#skeleton-tour-detail");
-const chapterBar = document.querySelector(".chapter-nav");
 const overview = { title: detail.querySelector("h3").textContent, detail: detail.querySelector("p").textContent };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const compact = matchMedia("(max-width: 700px)");
@@ -21,7 +23,7 @@ let viewer;
 let selected = -1;
 let loading = false;
 let autoOrbit = false;
-let visible = false;
+let overviewDistance = 70;
 let frame = 0;
 let orbitStart;
 let orbitAngle;
@@ -30,29 +32,46 @@ function degrees(radians) {
   return radians * 180 / Math.PI;
 }
 
+function motionAllowed() {
+  return !reducedMotion.matches && !document.documentElement.classList.contains("motion-paused");
+}
+
 function updateDetails(index) {
   selected = index;
   const region = skeletonRegions[index] || overview;
   detail.querySelector("h3").textContent = region.title;
   detail.querySelector("p").textContent = region.detail;
+  detail.parentElement.scrollTop = 0;
+  if (inspector.open && motionAllowed()) {
+    detail.getAnimations().forEach(animation => animation.cancel());
+    detail.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+  }
   for (const group of [buttons, pins]) {
     group.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   }
 }
 
-function wholeDistance() {
-  return compact.matches ? 124 : 70;
+function updateFraming() {
+  if (!stage.clientWidth || !stage.clientHeight) return;
+  const fittedDistance = Math.min(260, Math.max(68, 124 * stage.clientHeight / stage.clientWidth));
+  if (Math.abs(fittedDistance - overviewDistance) < 2) return;
+  overviewDistance = fittedDistance;
+  if (viewer?.loaded && selected < 0 && !autoOrbit) {
+    const { theta, phi } = viewer.getCameraOrbit();
+    viewer.cameraOrbit = degrees(theta) + "deg " + degrees(phi) + "deg " + overviewDistance + "%";
+    if (!motionAllowed()) viewer.jumpCameraToGoal();
+  }
 }
 
 function wholeView() {
-  return "180deg 81deg " + wholeDistance() + "%";
+  return "180deg 81deg " + overviewDistance + "%";
 }
 
 function showWholeView() {
   viewer.cameraTarget = "auto auto auto";
   viewer.cameraOrbit = wholeView();
   viewer.fieldOfView = fullFieldOfView;
-  if (reducedMotion.matches) viewer.jumpCameraToGoal();
+  if (!motionAllowed()) viewer.jumpCameraToGoal();
 }
 
 function focusRegion(index) {
@@ -66,22 +85,7 @@ function focusRegion(index) {
   const fittedDistance = compact.matches ? distance * 1.35 : distance;
   viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + fittedDistance + "%";
   viewer.fieldOfView = "32deg";
-  if (reducedMotion.matches) viewer.jumpCameraToGoal();
-}
-
-function selectRegion(index) {
-  focusRegion(index);
-  if (!compact.matches) return;
-
-  // Scroll only far enough to read the note so the close-up stays in view.
-  const note = detail.getBoundingClientRect();
-  const top = Math.max(0, chapterBar.getBoundingClientRect().bottom) + 12;
-  const bottom = innerHeight - 12;
-  const distance = note.top < top ? note.top - top : Math.max(0, note.bottom - bottom);
-  if (distance !== 0) {
-    const motionPaused = document.documentElement.classList.contains("motion-paused");
-    scrollBy({ top: distance, behavior: reducedMotion.matches || motionPaused ? "instant" : "smooth" });
-  }
+  if (!motionAllowed()) viewer.jumpCameraToGoal();
 }
 
 function animateOrbit(now) {
@@ -89,13 +93,13 @@ function animateOrbit(now) {
   const seconds = (now - orbitStart) / 1000;
   const yaw = orbitAngle + seconds * 8;
   const pitch = 81 + 4 * Math.sin(seconds * 0.3);
-  viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + wholeDistance() + "%";
+  viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + overviewDistance + "%";
   frame = requestAnimationFrame(animateOrbit);
 }
 
 function updateOrbit() {
   cancelAnimationFrame(frame);
-  const running = autoOrbit && visible && !document.hidden && !reducedMotion.matches;
+  const running = autoOrbit && inspector.open && !document.hidden && motionAllowed();
   if (!running || !viewer?.loaded) return;
   orbitStart = undefined;
   orbitAngle = degrees(viewer.getCameraOrbit().theta);
@@ -103,7 +107,7 @@ function updateOrbit() {
 }
 
 function setAutoOrbit(enabled) {
-  autoOrbit = enabled && !reducedMotion.matches;
+  autoOrbit = enabled && motionAllowed();
   orbitButton.setAttribute("aria-pressed", String(autoOrbit));
   orbitButton.textContent = autoOrbit ? "Pause orbit" : "Resume orbit";
   updateOrbit();
@@ -115,7 +119,7 @@ skeletonRegions.forEach((region, index) => {
   button.textContent = region.title;
   button.setAttribute("aria-controls", detail.id);
   button.setAttribute("aria-pressed", "false");
-  button.addEventListener("click", () => selectRegion(index));
+  button.addEventListener("click", () => focusRegion(index));
   buttons.push(button);
   regionList.append(button);
 });
@@ -128,9 +132,10 @@ function createViewer() {
     "camera-orbit": wholeView(),
     "field-of-view": fullFieldOfView,
     "min-camera-orbit": "auto 15deg 13%",
+    "max-camera-orbit": "auto 165deg 290%",
     "interpolation-decay": "170",
     "interaction-prompt": "none",
-    "touch-action": "pan-y",
+    "touch-action": "none",
     loading: "eager",
   })) model.setAttribute(name, value);
 
@@ -150,7 +155,7 @@ function createViewer() {
     pin.setAttribute("aria-label", region.title);
     pin.setAttribute("aria-controls", detail.id);
     pin.setAttribute("aria-pressed", String(index === selected));
-    pin.addEventListener("click", () => selectRegion(index));
+    pin.addEventListener("click", () => focusRegion(index));
     pins.push(pin);
     model.append(pin);
   });
@@ -164,8 +169,7 @@ function createViewer() {
 async function loadTour() {
   if (loading || viewer?.loaded) return;
   loading = true;
-  loadButton.disabled = true;
-  loadButton.textContent = "Loading skeleton…";
+  retryButton.hidden = true;
   status.textContent = "Loading the 3D scan…";
   let timeout;
   try {
@@ -180,20 +184,17 @@ async function loadTour() {
     viewer.src = "assets/models/amnh-5027.glb";
     await ready;
     viewer.classList.remove("tour-loading");
-    const hasFocus = document.activeElement === loadButton;
     poster.hidden = true;
     actions.hidden = false;
     orbitButton.hidden = reducedMotion.matches;
     status.textContent = "";
     if (selected >= 0) focusRegion(selected);
     else setAutoOrbit(true);
-    if (hasFocus) resetButton.focus({ preventScroll: true });
   } catch {
     viewer?.remove();
     viewer = undefined;
     pins.length = 0;
-    loadButton.disabled = false;
-    loadButton.textContent = "Retry 3D tour";
+    retryButton.hidden = false;
     status.textContent = "The 3D scan couldn’t load. You can still select a region to read about it.";
   } finally {
     loading = false;
@@ -219,15 +220,29 @@ reducedMotion.addEventListener("change", () => {
   orbitButton.hidden = reducedMotion.matches;
   if (reducedMotion.matches) setAutoOrbit(false);
 });
-new IntersectionObserver(([entry]) => {
-  visible = entry.intersectionRatio >= 0.15;
-  updateOrbit();
-}, { threshold: 0.15 }).observe(stage);
+new ResizeObserver(updateFraming).observe(stage);
 compact.addEventListener("change", () => {
-  if (!viewer?.loaded) return;
-  if (selected >= 0) focusRegion(selected);
-  else showWholeView();
+  if (viewer?.loaded && selected >= 0) focusRegion(selected);
 });
 document.addEventListener("visibilitychange", updateOrbit);
-loadButton.addEventListener("click", loadTour);
-document.querySelector("#open-skeleton-tour").addEventListener("click", loadTour);
+
+function openInspector() {
+  inspector.showModal();
+  document.documentElement.classList.add("skeleton-inspecting");
+  updateFraming();
+  if (viewer?.loaded) updateOrbit();
+  else loadTour();
+}
+
+openButton.addEventListener("click", openInspector);
+document.querySelector("#open-skeleton-tour").addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openInspector();
+});
+retryButton.addEventListener("click", loadTour);
+closeButton.addEventListener("click", () => inspector.close());
+inspector.addEventListener("close", () => {
+  document.documentElement.classList.remove("skeleton-inspecting");
+  updateOrbit();
+});
