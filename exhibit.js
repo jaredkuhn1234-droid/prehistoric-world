@@ -1,6 +1,7 @@
 import { anatomy, localities, research } from "./data/trex-exhibit.js?v=0.10.0";
 import { fossilExamples, skullDetails } from "./data/trex-fossils.js?v=0.10.0";
-import { renderFossil } from "./fossil-evidence.js";
+import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
+import { mountSpecimenMap } from "./specimen-map.js";
 
 function add(parent, tag, content, className) {
   const element = document.createElement(tag);
@@ -47,11 +48,10 @@ function bringIntoView(element) {
   element.scrollIntoView({ block: "start", behavior: reduceMotion || motionPaused ? "instant" : "smooth" });
 }
 
-function mountExhibit(prefix, entries) {
-  const controls = document.getElementById(prefix + "-controls");
-  const markers = document.getElementById(prefix + "-markers");
-  const detail = document.getElementById(prefix + "-detail");
-  const isAnatomy = prefix === "anatomy";
+function mountAnatomy(entries) {
+  const controls = document.querySelector("#anatomy-controls");
+  const markers = document.querySelector("#anatomy-markers");
+  const detail = document.querySelector("#anatomy-detail");
   const buttons = [];
   const dots = [];
 
@@ -59,74 +59,49 @@ function mountExhibit(prefix, entries) {
     const entry = entries[index];
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
     dots.forEach((marker, i) => marker.classList.toggle("selected", i === index));
-    if (isAnatomy) showAnatomyPlate(entry);
+    showAnatomyPlate(entry);
     detail.replaceChildren();
     add(detail, "span", entry.label, "eyebrow");
     const heading = add(detail, "h3", entry.title);
-    if (entry.formation) add(detail, "p", entry.formation, "formation");
     add(detail, "p", entry.detail);
     sourceLink(detail, entry.source);
-    if (isAnatomy && entry.title === "Hindlimbs") {
+    if (entry.title === "Hindlimbs") {
       add(add(detail, "p"), "a", "Explore Peter’s tibia in 3D").href = "#fossil-3d";
     }
-    if (isAnatomy && userInitiated && compactAnatomy.matches) {
+    if (userInitiated && compactAnatomy.matches) {
       heading.tabIndex = -1;
       bringIntoView(heading);
     }
   }
 
   entries.forEach((entry, index) => {
-    const button = add(controls, "button", entry.control || entry.title);
+    const button = add(controls, "button", entry.title);
     button.type = "button";
     button.setAttribute("aria-controls", detail.id);
     button.addEventListener("click", () => select(index, true));
     buttons.push(button);
 
-    const marker = add(markers, "span", prefix === "map" ? String(index + 1) : "", "exhibit-marker");
+    const marker = add(markers, "span", "", "exhibit-marker");
     marker.style.left = entry.x + "%";
     marker.style.top = entry.y + "%";
     marker.title = entry.title;
-    if (!isAnatomy && entry.anchor) {
-      const leader = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      leader.setAttribute("x1", entry.anchor[0]);
-      leader.setAttribute("y1", entry.anchor[1]);
-      leader.setAttribute("x2", entry.x);
-      leader.setAttribute("y2", entry.y);
-      document.querySelector("#map-leaders").append(leader);
-    }
     marker.addEventListener("click", () => {
       select(index, true);
-      if (!isAnatomy || !compactAnatomy.matches) button.focus({ preventScroll: true });
+      if (!compactAnatomy.matches) button.focus({ preventScroll: true });
     });
     dots.push(marker);
   });
-  if (isAnatomy) {
-    document.querySelector(".anatomy-back").addEventListener("click", () => {
-      bringIntoView(controls.querySelector('[aria-pressed="true"]'));
-    });
-  }
+  document.querySelector(".anatomy-back").addEventListener("click", () => {
+    bringIntoView(controls.querySelector('[aria-pressed="true"]'));
+  });
   select(0);
 }
 
-mountExhibit("anatomy", anatomy.map(([title, x, y, label, detail, source]) => (
+mountAnatomy(anatomy.map(([title, x, y, label, detail, source]) => (
   { title, x, y, label, detail, source }
 )));
 
-mountExhibit("map", localities.map(site => {
-  const anchor = [(site.point[0] + 130) * 100 / 45, (59 - site.point[1]) * 100 / 30];
-  const [dx, dy] = site.offset || [0, 0];
-  return {
-    title: site.specimen,
-    control: site.short,
-    label: site.place,
-    formation: site.formation,
-    detail: site.detail,
-    source: site.source,
-    x: anchor[0] + dx,
-    y: anchor[1] + dy,
-    anchor: site.offset ? anchor : null,
-  };
-}));
+mountSpecimenMap(localities);
 
 const atlasButtons = Array.from(document.querySelectorAll("[data-map-view]"));
 const ageButtons = Array.from(document.querySelectorAll("[data-ancient-age]"));
