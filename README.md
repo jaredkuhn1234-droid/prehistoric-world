@@ -41,3 +41,11 @@ The homepage and the skeleton chapter open the same full-screen exhibit. The mod
 The full-body scan is [Thomas Flynn’s photogrammetry of the AMNH 5027 mount](https://sketchfab.com/3d-models/tyrannosaurus-rex-amnh-quick-scan-135a235bd3d743fbad55ab0919df23db), used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The mount includes restorations and its display base. The downloadable source is mirrored in [Objaverse](https://huggingface.co/datasets/allenai/objaverse). The site uses a texture-optimized GLB and a rendered preview of that same model. Use `gltfpack -i SOURCE.glb -o assets/models/amnh-5027.glb -tw -tl 2048 -tq 9` with gltfpack 1.3 to reproduce the web mesh. Recheck the point positions in `data/amnh-5027.js` if the model changes.
 
 Run `node scripts/skeleton-tour-smoke.cjs` against the local server to test the camera, touch hotspots, reduced motion, and the static fallback.
+
+### Cretaceous collection and atlas
+
+- The collection links to the T. rex and Triceratops exhibits defined in `data/creatures.js`. The scale chart uses 50 SVG units per metre for both animals and the human reference.
+- The Triceratops page uses original generated entrance artwork, a licensed fossil photograph, and a public-domain outline adapted from Slate Weasel. The exhibit credits the original sources.
+- The fossil atlas uses modern regional markers with published specimen references. The optional rock layer is a generalized crop of the [USGS State Geologic Map Compilation](https://doi.org/10.5066/F7WH2N65), restricted to units named exactly Hell Creek Formation or Lance Formation. Rebuild it with the countries, borders, and SGMC GeoJSON files as the three arguments to `scripts/build-map.py`.
+- The Late Cretaceous views use regional crops of `Data/png_equirect/equirectangular_80.png` and `equirectangular_70.png` from [Kocsis and Scotese’s PaleoCoastlines v7.1](https://doi.org/10.5281/zenodo.4297693) under CC BY 4.0. Both use the same crop (1200 × 792 at +650+135) so the reconstructions can be compared.
+- Anatomy and the 3D tour share fossil photo metadata and attribution in `data/trex-fossils.js` and `fossil-evidence.js`. In the 3D viewer, AMNH 5027 remains the scanned mount and the evidence panel names its separately photographed specimens.

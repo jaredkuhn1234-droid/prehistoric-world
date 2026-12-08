@@ -18,9 +18,29 @@ export const anatomy = [
 ];
 
 export const localities = [
-  { place: "Eastern Montana, USA", specimen: "Type specimen · CM 9380", formation: "Hell Creek Formation", point: [-106.4, 47.4], detail: "Barnum Brown collected the type specimen in 1902. Henry Fairfield Osborn used it when naming Tyrannosaurus rex in 1905.", source: amnh },
-  { place: "Northwestern South Dakota, USA", specimen: "SUE · FMNH PR 2081", formation: "Hell Creek Formation", point: [-102.0, 45.0], detail: "Sue Hendrickson discovered the skeleton near Faith in 1990. It is now held at the Field Museum in Chicago.", source: sue },
-  { place: "Southwestern Saskatchewan, Canada", specimen: "Scotty · RSM P2523.8", formation: "Frenchman Formation", point: [-108.9, 49.6], detail: "Found in the Frenchman River Valley in 1991, Scotty is among the largest described T. rex individuals by estimated mass.", source: scotty },
+  { place: "Eastern Montana, USA", short: "Type specimen", specimen: "Type specimen · CM 9380", formation: "Hell Creek Formation", point: [-106.4, 47.4], detail: "Barnum Brown collected the type specimen in 1902. Henry Fairfield Osborn used it when naming Tyrannosaurus rex in 1905.", source: amnh },
+  { place: "Northwestern South Dakota, USA", short: "SUE", specimen: "SUE · FMNH PR 2081", formation: "Hell Creek Formation", point: [-102.0, 45.0], detail: "Sue Hendrickson discovered the skeleton near Faith in 1990. It is now held at the Field Museum in Chicago.", source: sue },
+  { place: "Southwestern Saskatchewan, Canada", short: "Scotty", specimen: "Scotty · RSM P2523.8", formation: "Frenchman Formation", point: [-108.9, 49.6], detail: "Found in the Frenchman River Valley in 1991, Scotty is among the largest described T. rex individuals by estimated mass.", source: scotty },
+  {
+    place: "Big Dry Creek region, Montana, USA",
+    short: "AMNH 5027",
+    specimen: "AMNH 5027",
+    formation: "Hell Creek Formation",
+    point: [-106.6, 47.3],
+    offset: [-9, 7],
+    detail: "Barnum Brown collected this skeleton near Big Dry Creek in 1908. Its mounted skeleton is the specimen in the 3D tour.",
+    source: ["American Museum of Natural History · Mounted specimen", "https://www.amnh.org/exhibitions/permanent/saurischian-dinosaurs/tyrannosaurus-rex"],
+  },
+  {
+    place: "Fort Peck Reservoir region, Montana, USA",
+    short: "Wankel rex",
+    specimen: "Wankel rex · MOR 555",
+    formation: "Hell Creek Formation",
+    point: [-106.4, 47.9],
+    offset: [9, -8],
+    detail: "Kathy Wankel found the first bone near Fort Peck Reservoir in 1988. The skeleton is displayed as the Nation’s T. rex at the Smithsonian.",
+    source: ["Smithsonian · Nation’s T. rex", "https://naturalhistory.si.edu/explore/dinosaurs-fossils/nations-t-rex"],
+  },
 ];
 
 export const research = [

@@ -42,15 +42,15 @@ async function check(browser, name, viewport, reducedMotion) {
     "fossils/neck.webp", "fossils/forelimbs.webp", "fossils/hindlimbs.webp",
     "fossils/torso.webp", "fossils/tail.webp", "fossils/skeleton.webp",
   ];
-  const fossilPhoto = page.locator(".fossil-photo img");
+  const fossilPhoto = page.locator("#anatomy .fossil-photo img");
   for (const [index, region] of (await regions.all()).entries()) {
     await region.focus();
     await page.keyboard.press("Enter");
     assert.equal(await region.getAttribute("aria-pressed"), "true");
     assert.equal(await page.locator("#anatomy-detail h3").textContent(), await region.textContent());
     assert.equal(await fossilPhoto.getAttribute("src"), "assets/" + fossilFiles[index]);
-    assert.match(await page.locator(".fossil-source").getAttribute("href"), /^https:\/\/commons\.wikimedia\.org/);
-    assert.match(await page.locator(".fossil-license").textContent(), /CC BY-SA/);
+    assert.match(await page.locator("#anatomy .fossil-source").getAttribute("href"), /^https:\/\/commons\.wikimedia\.org/);
+    assert.match(await page.locator("#anatomy .fossil-license").textContent(), /CC BY-SA/);
     await fossilPhoto.scrollIntoViewIfNeeded();
     await fossilPhoto.evaluate(img => img.decode());
   }
@@ -82,22 +82,39 @@ async function check(browser, name, viewport, reducedMotion) {
     assert.equal(await fossilPhoto.isVisible(), true);
   } else {
     const plateBounds = await page.locator(".skull-detail").boundingBox();
-    const photoBounds = await page.locator(".fossil-photo").boundingBox();
+    const photoBounds = await page.locator("#anatomy .fossil-photo").boundingBox();
     assert.ok(photoBounds.x >= plateBounds.x + plateBounds.width);
     assert.ok(Math.abs(photoBounds.y - plateBounds.y) < 2);
   }
-  await page.locator(".fossil-photo img").scrollIntoViewIfNeeded();
-  await page.locator(".fossil-photo img").evaluate(img => img.decode());
+  await page.locator("#anatomy .fossil-photo img").scrollIntoViewIfNeeded();
+  await page.locator("#anatomy .fossil-photo img").evaluate(img => img.decode());
 
   const sites = page.locator("#map-controls button");
-  assert.equal(await sites.count(), 3);
+  assert.equal(await sites.count(), 5);
   for (const site of await sites.all()) {
     await site.click();
     assert.equal(await site.getAttribute("aria-pressed"), "true");
   }
+  assert.match(await page.locator("#map-detail").textContent(), /Wankel.*Hell Creek Formation/s);
+  await page.locator("#map-controls").getByRole("button", { name: "Scotty", exact: true }).click();
   assert.match(await page.locator("#map-detail").textContent(), /Scotty.*Frenchman Formation/s);
   await page.locator("#map-markers .exhibit-marker").nth(1).click();
   assert.match(await page.locator("#map-detail").textContent(), /SUE.*Hell Creek Formation/s);
+
+  await page.getByRole("button", { name: "Rock formations", exact: true }).click();
+  assert.equal(await page.locator("#map-outcrops").isVisible(), true);
+  await page.locator("#map-outcrops").evaluate(img => img.decode());
+  await page.locator("[data-map-view=ancient]").click();
+  assert.equal(await page.locator("#map-markers").isHidden(), true);
+  assert.match(await page.locator("#ancient-map").getAttribute("src"), /70/);
+  await page.getByRole("button", { name: "80 million years ago" }).click();
+  await page.locator("#ancient-map").evaluate(img => img.decode());
+  assert.match(await page.locator("#ancient-title").textContent(), /divided/);
+  if (process.env.EXHIBIT_SCREENSHOTS) {
+    await page.locator("#geography").screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/" + name + "-ancient.png" });
+  }
+  await page.getByRole("button", { name: "Fossil sites", exact: true }).click();
+  assert.match(await page.locator("#map-detail").textContent(), /SUE/);
 
   const silhouette = page.locator('.scale-board image');
   assert.equal(await silhouette.getAttribute("href"), "assets/trex-sue-scale.svg");
@@ -113,10 +130,19 @@ async function check(browser, name, viewport, reducedMotion) {
   assert.equal(await page.locator("#units").evaluate(button => button === document.activeElement), true);
   await page.locator("#units").click();
   assert.match(await page.locator(".scale-board").textContent(), /1\.75 m/);
+  await page.locator("#compare-species").click();
+  assert.equal(await page.locator("#compare-species").getAttribute("aria-pressed"), "true");
+  const trikeScale = page.locator('image[href="assets/triceratops-scale.svg"]');
+  assert.equal(await trikeScale.getAttribute("width"), "400");
+  await page.locator("#units").click();
+  assert.match(await page.locator(".scale-board").textContent(), /Triceratops · 26\.2 ft/);
   await page.locator("[data-period=triassic]").click();
   assert.match(await page.locator("#period-detail").textContent(), /earliest dinosaurs/);
   await page.locator("#search").fill("tyrannosaurus");
   assert.equal(await page.locator("#results a").count(), 1);
+  await page.locator("#search").fill("herbivore");
+  assert.equal(await page.locator("#results a").count(), 1);
+  assert.equal(await page.locator("#results a").getAttribute("href"), "triceratops.html");
   await page.locator("#search").fill("impossible search");
   assert.equal(await page.locator("#results a").count(), 0);
 
@@ -128,6 +154,17 @@ async function check(browser, name, viewport, reducedMotion) {
       });
     }
   }
+  await page.locator("#search").fill("Triceratops");
+  await page.locator("#results a").click();
+  await page.waitForURL("**/triceratops.html");
+  assert.match(await page.locator("h1").textContent(), /Triceratops/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.locator(".triceratops-hero img").evaluate(img => img.decode());
+  if (process.env.EXHIBIT_SCREENSHOTS) {
+    await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/" + name + "-triceratops.png", animations: "disabled" });
+  }
+  await page.getByRole("link", { name: "Compare the silhouettes" }).click();
+  assert.equal(await page.locator("#compare-species").getAttribute("aria-pressed"), "true");
   assert.deepEqual(failures, []);
   console.log(name + " passed");
   await page.close();

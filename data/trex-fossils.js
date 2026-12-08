@@ -99,3 +99,9 @@ export const fossilExamples = {
     caption: "Green highlights identify the original fossil material in this mount. The original skull is displayed separately at the Field Museum.",
   },
 };
+
+export const skullDetails = {
+  Skull: { file: "skull", width: 377, height: 263, x: 55, y: 22, structure: "Eye socket (orbit)" },
+  Jaws: { file: "jaw", width: 338, height: 128, x: 38, y: 76, structure: "Lower jaw (mandible)" },
+  Teeth: { file: "teeth", width: 155, height: 95, x: 40, y: 78, structure: "Exposed tooth crown" },
+};
