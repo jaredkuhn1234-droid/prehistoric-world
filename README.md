@@ -46,6 +46,14 @@ The rib, humerus and femur photographs are [from de Rooij et al. (2024)](https:/
 
 Run `node scripts/skeleton-tour-smoke.cjs` against the local server to test camera moves, touch hotspots, reduced motion, the static fallback and Triceratops fossil evidence.
 
+### Guided skeleton tour
+
+The T. rex page pairs the AMNH 5027 scan with six scroll stops and SUE fossil photographs. The inline stage follows the current stop. Visitors can rotate freely, then resume the guided camera at the stop they are reading. The scan loads when a visitor starts the guided 3D tour. Reduced motion uses camera cuts, and a failed model load keeps the still views and specimen evidence available.
+
+The still views in `assets/models/rex-guide-*.webp` were rendered from the same optimized AMNH 5027 GLB and cropped through the camera poses in `data/amnh-5027.js`. They use the model’s CC BY-NC 4.0 license. Evidence reuses the specimen and photo credits in `data/trex-fossils.js`.
+
+Run `node scripts/guided-tour-smoke.cjs` with the local server running to check scroll navigation, manual camera controls, phone layouts, and loading fallback.
+
 ### Cretaceous collection and atlas
 
 - The collection links to the T. rex and Triceratops exhibits defined in `data/creatures.js`. The scale chart uses 50 SVG units per metre for both animals and the human reference.

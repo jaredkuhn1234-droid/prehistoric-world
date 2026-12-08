@@ -112,7 +112,7 @@ async function checkMobile(browser, width) {
   });
   try {
     await page.goto(url);
-    await page.getByRole("button", { name: "Start 3D tour" }).tap();
+    await page.getByRole("button", { name: "Open free 3D viewer" }).tap();
     const inspector = page.getByRole("dialog");
     const stage = inspector.locator(".skeleton-tour-stage");
     const viewer = stage.locator("model-viewer");
@@ -190,7 +190,7 @@ async function checkFallback(browser) {
   try {
     await page.route("**/amnh-5027.glb", route => route.abort());
     await page.goto(url);
-    await page.getByRole("button", { name: "Start 3D tour" }).click();
+    await page.getByRole("button", { name: "Open free 3D viewer" }).click();
     await page.getByRole("button", { name: "Retry 3D scan" }).waitFor();
     await page.locator("#skeleton-tour-regions").getByRole("button", { name: "Forelimbs" }).click();
     assert.equal(await page.locator("#skeleton-tour-detail h3").textContent(), "Forelimbs");

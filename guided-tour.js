@@ -1,0 +1,165 @@
+import { skeletonRegions } from "./data/amnh-5027.js?v=0.9.2";
+import { fossilExamples } from "./data/trex-fossils.js?v=0.10.0";
+import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
+
+const guide = document.querySelector(".rex-guide");
+const stage = guide.querySelector(".guide-stage");
+const view = stage.querySelector(".guide-view");
+const poster = view.querySelector(".guide-poster");
+const viewTitle = view.querySelector(".guide-view-title");
+const status = stage.querySelector(".guide-status");
+const startButton = stage.querySelector("#enable-guide-camera");
+const modeButton = stage.querySelector("#guide-camera-mode");
+const links = Array.from(stage.querySelectorAll(".guide-chapters a"));
+const photoTemplate = guide.querySelector("#guided-fossil-photo");
+const compact = matchMedia("(max-width: 760px)");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+const stops = links.map(link => {
+  const note = document.getElementById(link.hash.slice(1));
+  const { region, fossil, poster } = note.dataset;
+  const photo = photoTemplate.content.firstElementChild.cloneNode(true);
+  const example = fossilExamples[fossil];
+  photo.style.setProperty("--photo-width", example.width + "px");
+  photo.style.setProperty("--photo-ratio", example.width / example.height);
+  renderFossil(photo, example);
+  note.append(photo);
+  return { note, link, region, poster, camera: skeletonRegions.find(pose => pose.title === region) };
+});
+
+let viewer;
+let active = 0;
+let manual = false;
+let loading = false;
+let failedLoads = 0;
+let scrollFrame = 0;
+
+function moveCamera() {
+  if (!viewer?.loaded || manual) return;
+  const camera = stops[active].camera;
+  if (camera) {
+    const [yaw, pitch, radius] = camera.orbit;
+    viewer.cameraTarget = camera.position;
+    viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + radius * (compact.matches ? 1.36 : 1.08) + "%";
+    viewer.fieldOfView = "34deg";
+  } else {
+    const distance = Math.min(260, Math.max(68, 124 * view.clientHeight / view.clientWidth));
+    viewer.cameraTarget = "auto auto auto";
+    viewer.cameraOrbit = "180deg 81deg " + distance + "%";
+    viewer.fieldOfView = "30deg";
+  }
+  if (reduceMotion.matches || document.documentElement.classList.contains("motion-paused")) {
+    viewer.jumpCameraToGoal();
+  }
+}
+
+function updateStop() {
+  scrollFrame = 0;
+  const top = parseFloat(getComputedStyle(stage).top);
+  const line = compact.matches ? top + stage.offsetHeight + 62 : top + view.offsetHeight * .38;
+  const index = stops.findLastIndex(stop => stop.note.getBoundingClientRect().top <= line);
+  const next = Math.max(0, index);
+  if (next === active) return;
+
+  stops[active].link.removeAttribute("aria-current");
+  active = next;
+  const stop = stops[active];
+  stop.link.setAttribute("aria-current", "location");
+  poster.src = "assets/models/" + stop.poster;
+  poster.alt = stop.region + " in the AMNH 5027 mounted skeleton";
+  if (!manual) viewTitle.textContent = stop.region;
+  moveCamera();
+}
+
+function queueStop() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateStop);
+}
+
+new ResizeObserver(() => {
+  guide.style.setProperty("--guide-height", stage.offsetHeight + "px");
+  moveCamera();
+  queueStop();
+}).observe(stage);
+addEventListener("scroll", queueStop, { passive: true });
+addEventListener("pageshow", queueStop);
+reduceMotion.addEventListener("change", moveCamera);
+
+async function enableCamera() {
+  if (loading || viewer?.loaded) return;
+  loading = true;
+  const startedAtButton = document.activeElement === startButton;
+  startButton.disabled = true;
+  status.textContent = "Loading the 3D skeleton…";
+  let timeout;
+
+  try {
+    await import("./assets/vendor/model-viewer-4.0.0.min.js");
+    viewer = document.createElement("model-viewer");
+    viewer.setAttribute("data-loading", "");
+    const ready = new Promise((resolve, reject) => {
+      viewer.addEventListener("load", resolve, { once: true });
+      viewer.addEventListener("error", reject, { once: true });
+      timeout = setTimeout(reject, 30000);
+    });
+    for (const [name, value] of Object.entries({
+      alt: "Digital scan of the AMNH 5027 T. rex mount",
+      "camera-orbit": "180deg 81deg 90%",
+      "min-camera-orbit": "auto 15deg 13%",
+      "max-camera-orbit": "auto 165deg 290%",
+      "field-of-view": "30deg",
+      "interpolation-decay": "235",
+      "touch-action": "pan-y",
+      "interaction-prompt": "none",
+      loading: "eager",
+    })) viewer.setAttribute(name, value);
+    view.prepend(viewer);
+    const modelUrl = new URL("assets/models/amnh-5027.glb", document.baseURI);
+    // The model-viewer cache retains empty models after failed loads.
+    if (failedLoads) modelUrl.searchParams.set("retry", failedLoads);
+    viewer.src = modelUrl.href;
+    await ready;
+    moveCamera();
+    viewer.jumpCameraToGoal();
+    viewer.removeAttribute("data-loading");
+    const restoreFocus = startedAtButton &&
+      (document.activeElement === startButton || document.activeElement === document.body);
+    modeButton.hidden = false;
+    startButton.hidden = true;
+    poster.hidden = true;
+    status.textContent = "";
+    if (restoreFocus) modeButton.focus({ preventScroll: true });
+  } catch {
+    failedLoads++;
+    viewer?.remove();
+    viewer = undefined;
+    startButton.textContent = "Retry 3D";
+    status.textContent = "The model couldn’t load. Scroll to continue with still images.";
+  } finally {
+    clearTimeout(timeout);
+    loading = false;
+    startButton.disabled = false;
+  }
+}
+
+startButton.hidden = false;
+startButton.addEventListener("click", enableCamera);
+document.querySelector("#start-guided-tour").addEventListener("click", event => {
+  if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) enableCamera();
+});
+modeButton.addEventListener("click", () => {
+  manual = !manual;
+  viewer.toggleAttribute("camera-controls", manual);
+  viewTitle.textContent = manual ? "Free rotation" : stops[active].region;
+  modeButton.textContent = manual ? "Follow scroll" : "Rotate freely";
+  moveCamera();
+});
+const openingStop = stops.find(stop => stop.link.hash === location.hash);
+if (openingStop && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  // The evidence figures are inserted after the document's initial anchor jump.
+  addEventListener("load", () => {
+    if (location.hash !== openingStop.link.hash) return;
+    openingStop.note.scrollIntoView({ block: "start", behavior: "instant" });
+    queueStop();
+  }, { once: true });
+}
+queueStop();
