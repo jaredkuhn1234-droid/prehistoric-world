@@ -237,6 +237,8 @@ async function checkHatcher(browser, width) {
     }
 
     const open = page.getByRole("button", { name: "Open free 3D viewer" });
+    await page.getByRole("navigation", { name: "Triceratops chapters" }).getByRole("link", { name: "3D skeleton", exact: true }).click();
+    await page.waitForURL("**/triceratops.html#trike-tour");
     await open.click();
     const inspector = page.getByRole("dialog");
     const viewer = inspector.locator("model-viewer");
