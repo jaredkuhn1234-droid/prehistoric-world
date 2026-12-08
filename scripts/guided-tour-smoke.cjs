@@ -153,7 +153,7 @@ async function checkFallback(browser) {
   const page = await browser.newPage({ reducedMotion: "reduce", ignoreHTTPSErrors });
   try {
     let attempts = 0;
-    await page.route("**/amnh-5027.glb", route => {
+    await page.route(url => url.pathname.endsWith("/amnh-5027.glb"), route => {
       attempts++;
       return attempts === 1 ? route.abort() : route.continue();
     });

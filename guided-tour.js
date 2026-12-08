@@ -31,6 +31,7 @@ let viewer;
 let active = 0;
 let manual = false;
 let loading = false;
+let failedLoads = 0;
 let scrollFrame = 0;
 
 function moveCamera() {
@@ -112,7 +113,10 @@ async function enableCamera() {
       loading: "eager",
     })) viewer.setAttribute(name, value);
     view.prepend(viewer);
-    viewer.src = "assets/models/amnh-5027.glb";
+    const modelUrl = new URL("assets/models/amnh-5027.glb", document.baseURI);
+    // The model-viewer cache retains empty models after failed loads.
+    if (failedLoads) modelUrl.searchParams.set("retry", failedLoads);
+    viewer.src = modelUrl.href;
     await ready;
     moveCamera();
     viewer.jumpCameraToGoal();
@@ -125,6 +129,7 @@ async function enableCamera() {
     status.textContent = "";
     if (restoreFocus) modeButton.focus({ preventScroll: true });
   } catch {
+    failedLoads++;
     viewer?.remove();
     viewer = undefined;
     startButton.textContent = "Retry 3D";
