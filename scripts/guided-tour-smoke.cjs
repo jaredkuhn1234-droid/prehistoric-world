@@ -111,7 +111,8 @@ async function checkMobile(browser, width) {
     const viewer = stage.locator("model-viewer");
     const heading = page.locator("#rex-tour-skull h3");
     const stageBox = await stage.boundingBox();
-    assert.ok((await heading.boundingBox()).y >= stageBox.y + stageBox.height - 3);
+    const headingGap = (await heading.boundingBox()).y - stageBox.y - stageBox.height;
+    assert.ok(headingGap >= -3 && headingGap < 70, "The linked heading should sit just below the pinned stage");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     await page.getByRole("button", { name: "Start guided 3D" }).tap();

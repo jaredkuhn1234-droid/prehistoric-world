@@ -108,11 +108,14 @@ main > section.rex-guide:not(.hero) {
 }
 .guide-stop > p { margin: 0; max-width: 50ch }
 .guide-source { align-self: start; margin-top: 10px; font-size: 14px }
-.guide-evidence { margin: 22px 0 0 }
+.guide-evidence {
+  --photo-height: clamp(130px, 25svh, 255px);
+  margin: 22px 0 0;
+}
 .guide-evidence img {
-  width: auto;
-  max-width: 100%;
-  max-height: clamp(130px, 25svh, 255px);
+  width: min(100%, var(--photo-width), calc(var(--photo-height) * var(--photo-ratio)));
+  aspect-ratio: var(--photo-ratio);
+  max-height: none;
   border: 1px solid var(--rule);
 }
 .guide-evidence figcaption { color: var(--muted); font-size: 14px }
@@ -138,7 +141,7 @@ main > section.rex-guide:not(.hero) {
     scroll-margin-top: calc(var(--guide-top) + var(--guide-height) + 4px);
   }
   .guide-source { display: inline-block }
-  .guide-evidence img { max-height: min(235px, 32svh) }
+  .guide-evidence { --photo-height: min(235px, 32svh) }
 }
 @media (max-height: 550px) and (max-width: 760px) {
   main > section.rex-guide:not(.hero) { --guide-window: 100px }

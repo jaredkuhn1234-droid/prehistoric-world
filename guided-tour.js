@@ -19,7 +19,10 @@ const stops = links.map(link => {
   const note = document.getElementById(link.hash.slice(1));
   const { region, fossil, poster } = note.dataset;
   const photo = photoTemplate.content.firstElementChild.cloneNode(true);
-  renderFossil(photo, fossilExamples[fossil]);
+  const example = fossilExamples[fossil];
+  photo.style.setProperty("--photo-width", example.width + "px");
+  photo.style.setProperty("--photo-ratio", example.width / example.height);
+  renderFossil(photo, example);
   note.append(photo);
   return { note, link, region, poster, camera: skeletonRegions.find(pose => pose.title === region) };
 });
@@ -145,4 +148,13 @@ modeButton.addEventListener("click", () => {
   modeButton.textContent = manual ? "Follow scroll" : "Rotate freely";
   moveCamera();
 });
+const openingStop = stops.find(stop => stop.link.hash === location.hash);
+if (openingStop && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  // The evidence figures are inserted after the document's initial anchor jump.
+  addEventListener("load", () => {
+    if (location.hash !== openingStop.link.hash) return;
+    openingStop.note.scrollIntoView({ block: "start", behavior: "instant" });
+    queueStop();
+  }, { once: true });
+}
 queueStop();
