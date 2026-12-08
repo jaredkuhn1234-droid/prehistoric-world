@@ -1,0 +1,146 @@
+.hero-tour-links { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap }
+.hero-tour-links > :last-child { font-size: 14px; text-underline-offset: 4px }
+
+main > section.rex-guide:not(.hero) {
+  --guide-top: 62px;
+  width: min(1272px, calc(100% - 48px));
+}
+
+.guide-intro {
+  align-items: end;
+  gap: 12px 28px;
+  background: none;
+  padding: 0 0 24px;
+}
+.guide-intro .section-intro { margin: 0 }
+.guide-intro button { min-height: 44px }
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: clamp(22px, 4.2vw, 65px);
+  align-items: start;
+}
+.guide-stage {
+  position: sticky;
+  top: var(--guide-top);
+  z-index: 2;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: #101913;
+}
+.guide-view {
+  position: relative;
+  isolation: isolate;
+  height: clamp(260px, 59svh, 535px);
+  background: radial-gradient(ellipse at 48% 46%, #364840, #27352e 42%, #151e18 82%);
+}
+.guide-view model-viewer, .guide-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.guide-view model-viewer { --poster-color: transparent; background: transparent }
+.guide-view model-viewer[data-loading] { opacity: 0 }
+.guide-poster { object-fit: contain }
+.guide-view-label {
+  position: absolute;
+  inset: 15px 17px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+  pointer-events: none;
+  color: #efe5ce;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.guide-view-title { color: #e8d1a3 }
+.guide-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  border-top: 1px solid var(--rule);
+  padding: 7px 12px;
+}
+.guide-controls button { min-height: 44px; font-size: 13px }
+.guide-status { margin: 0; color: var(--muted); font-size: 13px }
+.guide-status:empty { display: none }
+.guide-controls:not(:has(button:not([hidden]), .guide-status:not(:empty))) { display: none }
+.guide-chapters {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--rule);
+}
+.guide-chapters a {
+  display: grid;
+  place-items: center;
+  flex: 1 0 auto;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.guide-chapters a[aria-current] {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.guide-chapters a:focus-visible { outline-offset: -4px }
+
+.guide-stop {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(480px, 70svh, 670px);
+  padding-block: 33px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--guide-top) + 20px);
+}
+.guide-stop h3 {
+  font-size: clamp(30px, 3.25vw, 51px);
+  letter-spacing: -.028em;
+  margin: 0 0 12px;
+}
+.guide-stop > p { margin: 0; max-width: 50ch }
+.guide-source { align-self: start; margin-top: 10px; font-size: 14px }
+.guide-evidence { margin: 22px 0 0 }
+.guide-evidence img {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(130px, 25svh, 255px);
+  border: 1px solid var(--rule);
+}
+.guide-evidence figcaption { color: var(--muted); font-size: 14px }
+.guide-evidence strong { color: var(--ink); font-size: 16px }
+
+@media (max-width: 760px) {
+  main > section.rex-guide:not(.hero) {
+    --guide-top: 49px;
+    --guide-window: clamp(151px, 31svh, 280px);
+    --guide-height: calc(var(--guide-window) + 102px);
+  }
+  .guide-intro { display: block }
+  .guide-intro button { margin-top: 16px }
+  .guide-layout { display: block }
+  .guide-stage { margin-inline: -24px; border-inline: 0 }
+  .guide-view { height: var(--guide-window) }
+  .guide-view-label { inset: 8px 13px auto; font-size: 10px }
+  .guide-controls { padding-block: 4px }
+  .guide-stop {
+    display: block;
+    min-height: auto;
+    padding-block: 28px 38px;
+    scroll-margin-top: calc(var(--guide-top) + var(--guide-height) + 4px);
+  }
+  .guide-source { display: inline-block }
+  .guide-evidence img { max-height: min(235px, 32svh) }
+}
+@media (max-height: 550px) and (max-width: 760px) {
+  main > section.rex-guide:not(.hero) { --guide-window: 100px }
+  .guide-chapters a { min-height: 34px }
+}
