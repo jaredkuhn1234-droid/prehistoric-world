@@ -1,5 +1,5 @@
 <!doctype html><html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.9.2">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.10.0">
 </head>
 <body><a class="skip-link" href="#anatomy">Skip to the exhibit</a><div class="read-progress" aria-hidden="true"></div>
 <header><strong>PREHISTORIC WORLD <small> / DIGITAL MUSEUM</small></strong><nav><a href="#collection">Encyclopedia</a><a href="#geography">Fossil map</a><a href="#timeline">Timeline</a><a href="#sources">Sources</a></nav></header>
@@ -43,10 +43,29 @@
       </div>
     </div>
     <aside class="skeleton-tour-dock" aria-label="Selected anatomy">
+      <div class="skeleton-tour-reading">
       <article id="skeleton-tour-detail" aria-live="polite" aria-atomic="true">
         <h3>Whole skeleton</h3>
         <p>This scan shows the assembled museum mount, including restored areas. Drag to rotate, use the wheel or pinch to zoom, and select a bone to focus on it.</p>
       </article>
+        <details class="skeleton-tour-fossils">
+          <summary>See fossil evidence</summary>
+          <div class="exhibit-controls" id="tour-fossil-options" role="group" aria-label="Skull evidence" hidden></div>
+          <figure class="fossil-photo">
+            <img alt="" loading="lazy">
+            <figcaption>
+              <strong></strong>
+              <small class="fossil-specimen"></small>
+              <p class="fossil-caption"></p>
+              <small class="visual-credit"><a class="fossil-source"></a> · <span class="fossil-edit"></span> · <a class="fossil-license"></a></small>
+            </figcaption>
+          </figure>
+          <figure class="tour-evidence-plate" hidden>
+            <img alt="" loading="lazy">
+            <figcaption><span></span> · <a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Sue_skeletal_reconstruction.png">SUE reconstruction by Scott A. Hartman</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+          </figure>
+        </details>
+      </div>
     </aside>
     <div class="skeleton-tour-toolbar">
       <div class="skeleton-tour-actions" hidden>
@@ -120,17 +139,52 @@
 
 <section id="exhibit"></section>
 
-<section id="geography">
-  <span class="eyebrow">Fossil geography</span>
-  <h2>Where the fossils were found</h2>
-  <p class="section-intro">Select a documented discovery region. Markers are approximate and omit excavation coordinates. The full species range remains uncertain.</p>
-  <div class="interactive-exhibit">
+<section id="geography" class="fossil-atlas">
+  <span class="eyebrow">Fossil atlas</span>
+  <h2>Find T. rex in time and place</h2>
+  <p class="section-intro">Trace five documented finds across modern North America, turn on mapped rock formations, or compare ancient coastlines.</p>
+  <div class="exhibit-controls atlas-modes" role="group" aria-label="Fossil atlas view">
+    <button type="button" data-map-view="sites" aria-pressed="true">Fossil sites</button>
+    <button type="button" data-map-view="formations" aria-pressed="false">Rock formations</button>
+    <button type="button" data-map-view="ancient" aria-pressed="false">Late Cretaceous</button>
+  </div>
+  <div class="interactive-exhibit atlas-present" id="atlas-present">
     <div>
-      <div class="exhibit-visual map-visual"><img src="assets/fossil-map.svg" alt="Modern western North America, showing the United States and Canada" width="660" height="440"><div id="map-markers" aria-hidden="true"></div></div>
+      <div class="exhibit-visual map-visual">
+        <img src="assets/fossil-map.svg" alt="Modern western North America with United States and Canadian boundaries" width="660" height="440">
+        <img id="map-outcrops" src="assets/fossil-outcrops.svg" alt="Mapped Hell Creek and Lance Formation polygons" width="660" height="440" loading="lazy" hidden>
+        <svg id="map-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="map-markers" aria-hidden="true"></div>
+      </div>
       <div id="map-controls" class="exhibit-controls" role="group" aria-label="Fossil discovery regions"></div>
-      <p class="visual-credit">Modern boundaries from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a></p>
+      <p class="visual-credit">Modern boundaries by <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>. Markers identify approximate discovery regions. The full species range remains uncertain.</p>
+      <div id="map-outcrop-legend" hidden>
+        <ul class="atlas-legend">
+          <li><i class="legend-hell-creek"></i> Hell Creek Formation</li>
+          <li><i class="legend-lance"></i> Lance Formation</li>
+        </ul>
+        <p class="visual-credit">Selected mapped surface units in the United States from the <a href="https://doi.org/10.5066/F7WH2N65">USGS State Geologic Map Compilation</a>. The overlay excludes Canadian units and combined formations.</p>
+      </div>
     </div>
     <article id="map-detail" class="exhibit-detail" aria-live="polite"></article>
+  </div>
+  <div class="interactive-exhibit atlas-ancient" id="atlas-ancient" hidden>
+    <div>
+      <figure class="atlas-reconstruction">
+        <img id="ancient-map" alt="Reconstructed coastlines of North America during the Late Cretaceous" width="1000" height="660" loading="lazy">
+        <figcaption>Regional crop from Kocsis and Scotese’s <a href="https://doi.org/10.5281/zenodo.4297693">PaleoCoastlines</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+      <div class="exhibit-controls" role="group" aria-label="Reconstruction age">
+        <button type="button" data-ancient-age="80" aria-pressed="false">80 million years ago</button>
+        <button type="button" data-ancient-age="70" aria-pressed="true">70 million years ago</button>
+      </div>
+    </div>
+    <article class="exhibit-detail" aria-live="polite">
+      <span class="eyebrow">Reconstructed geography</span>
+      <h3 id="ancient-title"></h3>
+      <p id="ancient-description"></p>
+      <p class="visual-credit">These coastline models show selected snapshots. Modern discovery markers and any inferred species range are omitted.</p>
+    </article>
   </div>
 </section>
 
@@ -138,11 +192,11 @@
 <section id="timeline" class="panel"><span class="eyebrow">Deep time</span><h2>The age of dinosaurs</h2><div class="timeline" aria-label="Mesozoic timeline; highlighted end marks T. rex range"><i></i></div><div class="periods"><button data-period="triassic">Triassic</button><button data-period="jurassic">Jurassic</button><button data-period="cretaceous" aria-pressed="true">Cretaceous</button></div><p id="period-detail" aria-live="polite"></p></section>
 <section id="collection"><h2>Creature encyclopedia</h2><label for="search">Search the collection</label><input id="search" type="search" placeholder="Species, period, diet…"><p id="count" aria-live="polite"></p><div id="results"></div></section>
 <section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol></section></main>
-<footer>Prehistoric World · Prototype 0.9.2 · Independent educational project</footer>
-<script src="app.js?v=0.7.1" type="module"></script>
+<footer>Prehistoric World · Prototype 0.10.0 · Independent educational project</footer>
+<script src="app.js?v=0.10.0" type="module"></script>
 <script src="navigation.js?v=0.7.0" defer></script>
-<script src="exhibit.js?v=0.8.0" type="module"></script>
+<script src="exhibit.js?v=0.10.0" type="module"></script>
 <script src="entrance.js?v=0.7.5" defer></script>
 <script src="fossil-viewer.js?v=0.8.0" type="module"></script>
-<script src="skeleton-tour.js?v=0.9.2" type="module"></script>
+<script src="skeleton-tour.js?v=0.10.0" type="module"></script>
 </body></html>

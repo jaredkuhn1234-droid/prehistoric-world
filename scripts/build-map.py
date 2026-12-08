@@ -1,6 +1,7 @@
 """Build the static locator map from Natural Earth GeoJSON.
 
-Pass the 110m admin-0 countries and 50m admin-1 boundary lines, in that order.
+Pass the 110m admin-0 countries, 50m admin-1 boundary lines and optionally
+USGS SGMC GeoJSON for the Hell Creek and Lance Formation polygons.
 """
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ def path(coords, close=False):
     return f"M{pairs}" + ("Z" if close else "")
 
 
-countries, borders = [json.loads(Path(p).read_text())["features"] for p in sys.argv[1:]]
+countries, borders = [json.loads(Path(p).read_text())["features"] for p in sys.argv[1:3]]
 land = []
 for feature in countries:
     if feature["properties"]["ADMIN"] not in {"Canada", "United States of America", "Mexico"}:
@@ -59,3 +60,24 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 440">
 </svg>
 """
 (Path(__file__).resolve().parents[1] / "assets/fossil-map.svg").write_text(svg)
+
+if len(sys.argv) == 4:
+    formations = json.loads(Path(sys.argv[3]).read_text())["features"]
+    colors = {"Hell Creek Formation": "#e9ad66", "Lance Formation": "#77d5c6"}
+    patches = []
+    for feature in formations:
+        geometry = feature["geometry"]
+        if not geometry:
+            continue
+        polygons = geometry["coordinates"]
+        if geometry["type"] == "Polygon":
+            polygons = [polygons]
+        color = colors[feature["properties"]["UNIT_NAME"]]
+        for polygon in polygons:
+            rings = "".join(path(ring, True) for ring in polygon)
+            patches.append(f'<path fill="{color}" d="{rings}"/>')
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 440">\n'
+        '<g fill-rule="evenodd" opacity=".85">\n' + "\n".join(patches) + '\n</g>\n</svg>\n'
+    )
+    (Path(__file__).resolve().parents[1] / "assets/fossil-outcrops.svg").write_text(svg)

@@ -1,1 +1,31 @@
-export const creatures=[{id:"trex",name:"Tyrannosaurus rex",alias:"T. rex",period:"Late Cretaceous",diet:"Carnivore",region:"Western North America",age:"68–66 Ma",length:12,overview:"A large, two-legged theropod with a massive skull, powerful jaws and a long balancing tail.",sources:[["Natural History Museum","https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html"],["American Museum of Natural History","https://www.amnh.org/dinosaurs/tyrannosaurus-rex"],["Smithsonian","https://naturalhistory.si.edu/explore/dinosaurs-fossils/nations-t-rex"]]}];
+export const creatures = [
+  {
+    id: "trex",
+    name: "Tyrannosaurus rex",
+    alias: "T. rex",
+    period: "Late Cretaceous",
+    age: "68–66 Ma",
+    diet: "Carnivore",
+    region: "Western North America",
+    length: 12,
+    overview: "A large, two-legged theropod with a massive skull, powerful jaws and a long balancing tail.",
+    url: "#exhibit",
+    thumbnail: "assets/hell-creek-dawn-mobile.webp",
+    sources: [
+      ["Natural History Museum", "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html"],
+      ["American Museum of Natural History", "https://www.amnh.org/dinosaurs/tyrannosaurus-rex"],
+      ["Smithsonian", "https://naturalhistory.si.edu/explore/dinosaurs-fossils/nations-t-rex"],
+    ],
+  },
+  {
+    id: "triceratops",
+    name: "Triceratops horridus",
+    alias: "Triceratops",
+    period: "Late Cretaceous",
+    diet: "Herbivore",
+    region: "Western North America",
+    length: 8,
+    url: "triceratops.html",
+    thumbnail: "assets/triceratops-floodplain-mobile.webp",
+  },
+];

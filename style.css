@@ -472,3 +472,85 @@ html.skeleton-inspecting { overflow: hidden }
     pointer-events: none;
   }
 }
+
+.skeleton-tour-reading { width: 100% }
+.skeleton-tour-fossils { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--rule) }
+.skeleton-tour-fossils summary { cursor: pointer; color: var(--gold); font-weight: 650 }
+.skeleton-tour-fossils figure { margin: 12px 0 0 }
+.skeleton-tour-fossils img { max-height: 235px }
+.skeleton-tour-fossils .fossil-caption { font-size: 14px }
+#tour-fossil-options[hidden] { display: none }
+#tour-fossil-options button { font-size: 13px }
+.tour-evidence-plate img { display: block; max-width: 100%; width: auto; height: auto }
+.tour-evidence-plate figcaption { color: var(--muted); font-size: 12px }
+.skeleton-tour-dock:has(.skeleton-tour-fossils[open]) { align-items: start }
+@media (max-width: 700px) {
+  .skeleton-tour-dock:has(.skeleton-tour-fossils[open]) { max-height: 45dvh }
+  .skeleton-tour-fossils img { max-height: 158px }
+}
+
+.collection-entry { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); text-decoration: none }
+.collection-entry img { display: block; width: clamp(100px, 22vw, 240px); height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 65% 45% }
+.collection-entry strong { display: block; font: clamp(19px, 3vw, 30px)/1.05 Georgia, serif }
+.collection-entry small { display: block; margin-top: 8px }
+.collection-entry:hover strong { text-decoration: underline }
+.scale-actions { margin-bottom: 14px }
+
+.fossil-atlas { border-block: 1px solid var(--rule); padding-block: clamp(22px, 5vw, 58px) }
+.fossil-atlas h2 { max-width: 16ch }
+.atlas-present[hidden], .atlas-ancient[hidden], #map-outcrops[hidden] { display: none }
+.atlas-present .map-visual { overflow: hidden }
+#map-outcrops, #map-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+#map-leaders line { stroke: var(--gold); stroke-width: 1; vector-effect: non-scaling-stroke }
+.atlas-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; font-size: 13px }
+.atlas-legend i { display: inline-block; height: .85em; width: .85em; margin-right: 5px; border-radius: 2px }
+.legend-hell-creek { background: #e9ad66 }
+.legend-lance { background: #77d5c6 }
+.atlas-reconstruction { margin: 0 }
+.atlas-reconstruction img { display: block; width: 100%; height: auto; border: 1px solid var(--rule) }
+.atlas-reconstruction figcaption { color: var(--muted); font-size: 12px; margin-top: 8px }
+
+.triceratops-page { background: #151a18; --gold: #e6bd8d }
+.species-page header strong a { color: var(--ink); text-decoration: none }
+.triceratops-hero { min-height: min(87svh, 850px); background: #222928 }
+.triceratops-hero::after {
+  background: linear-gradient(90deg, #151d1bea, #151d1b70 42%, transparent 71%), linear-gradient(0deg, #151a18, transparent 27%);
+}
+.triceratops-hero .hero-scene img { object-position: 62% 48% }
+.triceratops-hero .hero-copy h1 { font-size: clamp(53px, 9vw, 120px) }
+.species-plate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: clamp(24px, 5vw, 68px) }
+.species-plate h2 { margin-top: .25em }
+.species-plate figure { margin: 0; border-bottom: 1px solid var(--rule) }
+.species-plate img { display: block; width: 100%; height: auto }
+.species-plate figcaption { margin-top: 12px; color: var(--muted); font-size: 14px }
+.species-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 4vw, 52px); margin-top: 24px }
+.species-notes article { border-top: 1px solid var(--rule) }
+.species-scale-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(22px, 4vw, 55px);
+  background: #222a22;
+  border-block: 1px solid var(--rule);
+}
+.species-scale-outline { background: #e8e2d2; padding: 24px }
+.species-scale-outline img { display: block; width: 100%; height: auto }
+.species-sources { padding-left: 20px }
+@media (max-width: 700px) {
+  .triceratops-hero { min-height: 76svh }
+  .triceratops-hero::after { background: linear-gradient(0deg, #151a18, #151a18b0 40%, transparent 72%) }
+  .triceratops-hero .hero-scene img { object-position: 54% top }
+  .species-plate, .species-notes, .species-scale-feature { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 700px) {
+  .skeleton-tour-dock:has(.skeleton-tour-fossils[open]) #skeleton-tour-detail p { display: none }
+  .skeleton-tour-fossils .fossil-photo {
+    display: grid;
+    grid-template-columns: minmax(94px, .8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 10px;
+  }
+  .skeleton-tour-fossils .fossil-photo figcaption { margin-top: 0 }
+  .skeleton-tour-fossils .fossil-photo img { width: 100%; height: auto; max-height: 158px; object-fit: contain; object-position: left top }
+}

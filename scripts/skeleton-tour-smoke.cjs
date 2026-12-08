@@ -62,6 +62,20 @@ async function checkDesktop(browser) {
       return Math.abs(target.x - 19.8196) < 0.4;
     });
     await snapshot(page, "skeleton-skull");
+    await inspector.locator(".skeleton-tour-fossils summary").click();
+    for (const [region, photo] of [
+      ["Jaws", "sue-skull-fossil.webp"],
+      ["Teeth", "fossils/tooth.webp"],
+      ["Eye socket", "fossils/skull.webp"],
+    ]) {
+      await inspector.locator("#tour-fossil-options").getByRole("button", { name: region, exact: true }).click();
+      const image = inspector.locator(".fossil-photo img");
+      assert.equal(await image.getAttribute("src"), "assets/" + photo);
+      await image.evaluate(img => img.decode());
+      assert.equal(await inspector.locator("#skeleton-tour-detail h3").textContent(), "Skull");
+    }
+    await snapshot(page, "skeleton-evidence");
+    await inspector.locator(".skeleton-tour-fossils summary").click();
     await inspector.getByRole("button", { name: "Whole skeleton" }).click();
     assert.equal(await page.locator("#skeleton-tour-detail h3").textContent(), "Whole skeleton");
 
@@ -135,6 +149,14 @@ async function checkMobile(browser, width) {
           note.bottom < innerHeight && regions.top >= note.bottom;
       }, {}, { timeout: 5000 });
       assert.equal(await page.evaluate(() => scrollY), initialScroll);
+      if (name === "Skull") {
+        const evidence = inspector.locator(".skeleton-tour-fossils");
+        await evidence.locator("summary").tap();
+        await evidence.getByRole("button", { name: "Teeth", exact: true }).tap();
+        assert.equal(await evidence.locator(".fossil-photo img").getAttribute("src"), "assets/fossils/tooth.webp");
+        if (process.env.EXHIBIT_SCREENSHOTS) await snapshot(page, "skeleton-evidence-" + width);
+        await evidence.locator("summary").tap();
+      }
       if (name === "Skull" && process.env.EXHIBIT_SCREENSHOTS) {
         await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/skeleton-note-" + width + ".png" });
       }

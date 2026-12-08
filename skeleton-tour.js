@@ -1,5 +1,8 @@
 import { skeletonRegions } from "./data/amnh-5027.js?v=0.9.2";
 
+import { fossilExamples, skullDetails } from "./data/trex-fossils.js?v=0.10.0";
+import { renderFossil } from "./fossil-evidence.js";
+
 const inspector = document.querySelector("#skeleton-inspector");
 const stage = inspector.querySelector(".skeleton-tour-stage");
 const poster = stage.querySelector(".skeleton-tour-poster");
@@ -12,6 +15,12 @@ const orbitButton = document.querySelector("#toggle-skeleton-orbit");
 const resetButton = document.querySelector("#reset-skeleton-view");
 const regionList = document.querySelector("#skeleton-tour-regions");
 const detail = document.querySelector("#skeleton-tour-detail");
+const evidence = inspector.querySelector(".skeleton-tour-fossils");
+const evidenceOptions = evidence.querySelector("#tour-fossil-options");
+const evidencePlate = evidence.querySelector(".tour-evidence-plate");
+const evidencePhoto = evidence.querySelector(".fossil-photo");
+const skullOptions = ["Skull", "Jaws", "Teeth", "Eyes"];
+const evidenceRegions = ["Skull", "Forelimbs", "Torso", "Hindlimbs", "Tail"];
 const overview = { title: detail.querySelector("h3").textContent, detail: detail.querySelector("p").textContent };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const compact = matchMedia("(max-width: 700px)");
@@ -36,8 +45,42 @@ function motionAllowed() {
   return !reducedMotion.matches && !document.documentElement.classList.contains("motion-paused");
 }
 
+function showEvidence(region) {
+  renderFossil(evidencePhoto, fossilExamples[region]);
+  const plate = skullDetails[region === "Eyes" ? "Skull" : region];
+  evidencePlate.hidden = !plate;
+  if (plate) {
+    const image = evidencePlate.querySelector("img");
+    image.width = plate.width;
+    image.height = plate.height;
+    image.src = "assets/sue-" + plate.file + "-detail.webp";
+    image.alt = plate.structure + " in a reconstruction of SUE";
+    evidencePlate.querySelector("figcaption span").textContent = plate.structure;
+  }
+  Array.from(evidenceOptions.children).forEach((button, i) => {
+    button.setAttribute("aria-pressed", String(skullOptions[i] === region));
+  });
+}
+
+skullOptions.forEach(region => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = region === "Eyes" ? "Eye socket" : region;
+  button.addEventListener("click", () => showEvidence(region));
+  evidenceOptions.append(button);
+});
+
+function updateEvidence() {
+  const region = evidenceRegions[selected] || "Skeleton";
+  evidenceOptions.hidden = region !== "Skull";
+  if (evidence.open) showEvidence(region);
+}
+
+evidence.addEventListener("toggle", updateEvidence);
+
 function updateDetails(index) {
   selected = index;
+  updateEvidence();
   const region = skeletonRegions[index] || overview;
   detail.querySelector("h3").textContent = region.title;
   detail.querySelector("p").textContent = region.detail;

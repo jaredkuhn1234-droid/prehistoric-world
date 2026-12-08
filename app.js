@@ -1,2 +1,132 @@
-import { creatures } from "./data/creatures.js";
-const c=creatures[0],q=s=>document.querySelector(s);let metric=true;function search(){const term=q("#search").value.trim().toLowerCase();const matches=creatures.filter(x=>[x.name,x.alias,x.period,x.diet,x.region].join(" ").toLowerCase().includes(term));q("#count").textContent=matches.length+" creature(s) found";q("#results").replaceChildren(...matches.map(x=>{const a=document.createElement("a");a.href="#exhibit";a.className="result-card";a.textContent=x.name+" — "+x.period+" · "+x.diet;return a}));if(!matches.length)q("#results").textContent="No matching creatures yet."}q("#search").addEventListener("input",search);search();function render(){q("#exhibit").innerHTML='<span class="eyebrow">01 / Species dossier</span><h2>'+c.name+'</h2><p>'+c.overview+'</p><div class="stats"><div><strong>'+(metric?'12 m':'39.4 ft')+'</strong>Approximate adult length</div><div><strong>'+(metric?'3.5–4 m':'11.5–13.1 ft')+'</strong>Hip height estimate</div><div><strong>'+c.age+'</strong>Time range</div><div><strong>'+c.diet+'</strong>Diet</div></div><section class="panel"><h2>How big was it?</h2><button id="units">'+(metric?'Switch to imperial':'Switch to metric')+'</button><div class="scale-board"><svg viewBox="0 0 740 300" role="img" aria-label="T. rex length 12 meters compared with a 1.75 meter standing person"><g stroke="#a49b87" stroke-width="1"><path d="M35 245H705 M35 245V253 M185 245V253 M335 245V253 M485 245V253 M635 245V253"/></g><image href="assets/trex-sue-scale.svg" x="35" y="46.29" width="600" height="198.71"/><g fill="#111"><circle cx="679" cy="165" r="7.5"/><path d="M672 176H686L692 204L686 206L685 192L684 216L689 245H681L678 221L674 245H666L671 215L671 192L665 206L659 203Z"/></g><g fill="#191d19" font-size="17" font-family="system-ui"><text x="35" y="23">T. rex · '+(metric?'12 m':'39.4 ft')+'</text><text x="705" y="149" text-anchor="end">'+(metric?'1.75 m':'5 ft 9 in')+'</text><text x="35" y="275">0</text><text x="335" y="275" text-anchor="middle">'+(metric?'6 m':'19.7 ft')+'</text><text x="635" y="275" text-anchor="end">'+(metric?'12 m':'39.4 ft')+'</text></g></svg></div><small>SUE-inspired outline shown at a reference length of 12 m. Both silhouettes share the same scale.</small><p class="visual-credit">SUE silhouette isolated and recolored from <a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_specimens.svg">Tyrannosaurus specimens by KoprX</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></section>';q("#units").onclick=()=>{metric=!metric;render();q("#units").focus()}}render();q("#references").replaceChildren(...c.sources.map(([name,url])=>{const li=document.createElement("li"),a=document.createElement("a");a.href=url;a.textContent=name;li.append(a);return li}));const periods={triassic:"Approximately 252–201 million years ago. The earliest dinosaurs appeared.",jurassic:"Approximately 201–145 million years ago. Dinosaurs diversified.",cretaceous:"Approximately 145–66 million years ago. T. rex lived near its end."};q("#period-detail").textContent=periods.cretaceous;document.querySelectorAll("[data-period]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-period]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));q("#period-detail").textContent=periods[b.dataset.period]});
+import { creatures } from "./data/creatures.js?v=0.10.0";
+
+const [rex, triceratops] = creatures;
+const search = document.querySelector("#search");
+const results = document.querySelector("#results");
+const count = document.querySelector("#count");
+
+function updateCollection() {
+  const term = search.value.trim().toLowerCase();
+  const matches = creatures.filter(creature => (
+    [creature.name, creature.alias, creature.period, creature.diet, creature.region].join(" ").toLowerCase().includes(term)
+  ));
+  count.textContent = matches.length === 1 ? "1 species found" : matches.length + " species found";
+  results.replaceChildren(...matches.map(creature => {
+    const link = document.createElement("a");
+    link.href = creature.url;
+    link.className = "result-card collection-entry";
+
+    const thumbnail = document.createElement("img");
+    thumbnail.src = creature.thumbnail;
+    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+    thumbnail.width = 240;
+    thumbnail.height = 128;
+
+    const label = document.createElement("span");
+    const title = document.createElement("strong");
+    const summary = document.createElement("small");
+    title.textContent = creature.name;
+    summary.textContent = creature.period + " · " + creature.diet;
+    label.append(title, summary);
+    link.append(thumbnail, label);
+    return link;
+  }));
+  if (!matches.length) results.textContent = "No matching species.";
+}
+
+search.addEventListener("input", updateCollection);
+updateCollection();
+
+const exhibit = document.querySelector("#exhibit");
+exhibit.innerHTML = `
+  <span class="eyebrow">Species dossier</span>
+  <h2>${rex.name}</h2>
+  <p>${rex.overview}</p>
+  <div class="stats">
+    <div><strong id="adult-length"></strong>Reference adult length</div>
+    <div><strong id="hip-height"></strong>Hip height estimate</div>
+    <div><strong>${rex.age}</strong>Time range</div>
+    <div><strong>${rex.diet}</strong>Diet</div>
+  </div>
+  <section class="panel">
+    <h2>How big was it?</h2>
+    <div class="exhibit-controls scale-actions">
+      <button type="button" id="units">Switch to imperial</button>
+      <button type="button" id="compare-species" aria-pressed="false">Compare with Triceratops</button>
+    </div>
+    <div class="scale-board"></div>
+    <small>Reference silhouettes use the same scale. Individual sizes varied.</small>
+    <p class="visual-credit">SUE silhouette adapted from <a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_specimens.svg">KoprX</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><span id="comparison-credit" hidden> · Triceratops outline adapted from <a href="https://commons.wikimedia.org/wiki/File:Triceratops_Scale_V1.svg">Slate Weasel</a> (public domain)</span></p>
+  </section>`;
+
+const units = document.querySelector("#units");
+const compare = document.querySelector("#compare-species");
+const scale = document.querySelector(".scale-board");
+let metric = true;
+let comparison = new URLSearchParams(location.search).get("compare") === "triceratops";
+
+function measurement(metres) {
+  return metric ? metres + " m" : (metres * 3.28084).toFixed(1) + " ft";
+}
+
+function updateScale() {
+  const person = metric ? "1.75 m" : "5 ft 9 in";
+  const baseline = comparison ? 490 : 245;
+  const triWidth = triceratops.length * 50;
+  const triHeight = triWidth * 333.092 / 849.01;
+  const triRow = comparison ? `
+    <text x="35" y="284">Triceratops · ${measurement(triceratops.length)}</text>
+    <image href="assets/triceratops-scale.svg" x="35" y="${baseline - triHeight}" width="${triWidth}" height="${triHeight}"/>
+    <path stroke="#a49b87" d="M35 490H705"/>
+    ` : "";
+  const label = "T. rex and a 1.75 metre person" + (comparison ? " compared with Triceratops" : "");
+  scale.innerHTML = `<svg viewBox="0 0 740 ${baseline + 55}" role="img" aria-label="${label}">
+    <g stroke="#a49b87" stroke-width="1">
+      <path d="M35 245H705 M35 ${baseline}v8 M185 ${baseline}v8 M335 ${baseline}v8 M485 ${baseline}v8 M635 ${baseline}v8"/>
+    </g>
+    <image href="assets/trex-sue-scale.svg" x="35" y="46.29" width="600" height="198.71"/>
+    <g fill="#111">
+      <circle cx="679" cy="165" r="7.5"/>
+      <path d="M672 176H686L692 204L686 206L685 192L684 216L689 245H681L678 221L674 245H666L671 215L671 192L665 206L659 203Z"/>
+    </g>
+    <g fill="#191d19" font-size="17" font-family="system-ui">
+      <text x="35" y="23">T. rex · ${measurement(rex.length)}</text>
+      <text x="705" y="149" text-anchor="end">${person}</text>
+      ${triRow}
+      <text x="35" y="${baseline + 30}">0</text>
+      <text x="335" y="${baseline + 30}" text-anchor="middle">${measurement(6)}</text>
+      <text x="635" y="${baseline + 30}" text-anchor="end">${measurement(rex.length)}</text>
+    </g>
+  </svg>`;
+  units.textContent = metric ? "Switch to imperial" : "Switch to metric";
+  compare.setAttribute("aria-pressed", String(comparison));
+  document.querySelector("#comparison-credit").hidden = !comparison;
+  document.querySelector("#adult-length").textContent = measurement(rex.length);
+  document.querySelector("#hip-height").textContent = metric ? "3.5–4 m" : "11.5–13.1 ft";
+}
+units.addEventListener("click", () => { metric = !metric; updateScale(); });
+compare.addEventListener("click", () => { comparison = !comparison; updateScale(); });
+updateScale();
+
+document.querySelector("#references").replaceChildren(...rex.sources.map(([name, url]) => {
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = url;
+  link.textContent = name;
+  item.append(link);
+  return item;
+}));
+
+const periods = {
+  triassic: "Approximately 252–201 million years ago. The earliest dinosaurs appeared.",
+  jurassic: "Approximately 201–145 million years ago. Dinosaurs diversified.",
+  cretaceous: "Approximately 145–66 million years ago. T. rex lived near its end.",
+};
+const periodButtons = Array.from(document.querySelectorAll("[data-period]"));
+const periodDetail = document.querySelector("#period-detail");
+periodDetail.textContent = periods.cretaceous;
+periodButtons.forEach(button => button.addEventListener("click", () => {
+  periodButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+  periodDetail.textContent = periods[button.dataset.period];
+}));
