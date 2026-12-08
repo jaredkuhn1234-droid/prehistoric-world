@@ -277,22 +277,6 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 .fossil-viewer-stage model-viewer.fossil-model-loading { position: absolute; inset: 0; visibility: hidden }
 .fossil-3d-pin[aria-pressed="true"] { box-shadow: 0 0 0 3px #e2c58c66 }
 
-.skeleton-tour-preview {
-  position: relative;
-  margin-top: 24px;
-  background: #13201b;
-  border: 1px solid var(--rule);
-}
-.skeleton-tour-preview img { display: block; width: 100%; height: auto }
-#load-skeleton-tour {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  background: var(--gold);
-  color: #182219;
-  font-weight: 700;
-}
-
 html.skeleton-inspecting { overflow: hidden }
 #skeleton-inspector {
   position: fixed;
