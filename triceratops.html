@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Orbit the Smithsonian’s Triceratops skeleton in 3D and explore fossil evidence, anatomy and where Triceratops horridus lived.">
   <title>Triceratops horridus | Prehistoric World</title>
-  <link rel="stylesheet" href="style.css?v=0.10.2">
+  <link rel="stylesheet" href="style.css?v=0.10.3">
   <script src="species-transition.js?v=0.10.1"></script>
 </head>
 <body class="species-page triceratops-page">
@@ -41,7 +41,7 @@
     <section id="trike-tour">
       <span class="eyebrow">Interactive skeleton</span>
       <h2>Meet Hatcher in 3D</h2>
-      <p class="section-intro">Orbit the Smithsonian’s Triceratops mount and pick a bone for a close-up. The museum built this composite display from casts and 3D prints based on several fossil individuals.</p>
+      <p class="section-intro">Orbit the Smithsonian’s Triceratops mount, pick a bone, and compare it with photographs of original fossils. The museum built Hatcher from casts and 3D prints based on several individuals.</p>
       <div class="skeleton-tour-preview">
         <img src="assets/models/hatcher-poster.webp" alt="Hatcher reconstructed in its fallen display pose" width="1000" height="550" loading="lazy">
         <button type="button" id="load-skeleton-tour" aria-haspopup="dialog">Start 3D tour</button>
@@ -69,7 +69,7 @@
               <p>Hatcher is a composite mount made from casts and 3D prints. The exhibit’s fallen pose shows how the reconstructed bones fit together. Drag to orbit or choose a region.</p>
             </article>
             <details class="skeleton-tour-fossils">
-              <summary>See fossil evidence</summary>
+              <summary>See 3D mount image</summary>
               <div class="exhibit-controls" id="tour-fossil-options" role="group" aria-label="Fossil evidence options" hidden></div>
               <figure class="fossil-photo">
                 <img alt="" loading="lazy" hidden>
@@ -78,6 +78,7 @@
                   <small class="fossil-specimen"></small>
                   <p class="fossil-caption"></p>
                   <small class="visual-credit"><a class="fossil-source"></a> · <span class="fossil-edit"></span> · <a class="fossil-license"></a></small>
+                  <a class="tour-evidence-image" target="_blank" rel="noopener">Open larger image</a>
                 </figcaption>
               </figure>
             </details>
@@ -199,6 +200,7 @@
         <li><a href="https://www.nhm.ac.uk/discover/dino-directory/triceratops.html">Natural History Museum · Triceratops</a></li>
         <li><a href="https://doi.org/10.1073/pnas.1313334111">Scannella et al. · Evolutionary trends from the Hell Creek Formation</a></li>
         <li><a href="https://doi.org/10.1126/sciadv.1500052">Erickson et al. · Wear biomechanics of Triceratops teeth</a></li>
+        <li><a href="https://doi.org/10.1016/j.cretres.2023.105738">de Rooij et al. · Growth and photographs of cataloged bones</a></li>
         <li><a href="https://doi.org/10.1371/journal.pone.0004252">Farke et al. · Evidence of combat in Triceratops</a></li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Triceratops_Scale_V1.svg">Slate Weasel · Triceratops silhouette adapted from a public domain chart</a></li>
       </ul>
@@ -206,7 +208,7 @@
   </main>
   <footer>Prehistoric World · Triceratops horridus · Independent educational project</footer>
   <script src="navigation.js?v=0.7.0" defer></script>
-  <script src="skeleton-tour.js?v=0.10.2" type="module"></script>
+  <script src="skeleton-tour.js?v=0.10.3" type="module"></script>
   <script src="triceratops.js?v=0.10.2" type="module"></script>
 </body>
 </html>

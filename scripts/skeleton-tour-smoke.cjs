@@ -276,15 +276,32 @@ async function checkHatcher(browser, width) {
       assert.equal(await heading.textContent(), name);
     }
     const evidence = inspector.locator(".skeleton-tour-fossils");
-    await evidence.locator("summary").click();
+    const evidenceSummary = evidence.locator("summary");
+    assert.equal(await evidenceSummary.textContent(), "See fossil photograph");
+    await evidenceSummary.click();
     const photo = evidence.locator("img");
     await photo.waitFor();
     assert.equal(await photo.getAttribute("src"), "assets/fossils/triceratops-frill.webp");
     await photo.evaluate(img => img.decode());
     assert.match(await evidence.textContent(), /Big John.*CC BY-SA 4.0/s);
     await snapshot(page, "hatcher-frill-" + width);
-    await regions.getByRole("button", { name: "Forelimbs", exact: true }).click();
-    assert.equal(await photo.getAttribute("src"), "assets/fossils/hatcher-forelimbs.webp");
+    for (const [region, bone, accession] of [
+      ["Rib cage", "rib", "RGM.1394097"],
+      ["Forelimbs", "humerus", "RGM.1394102"],
+      ["Hindlimbs", "femur", "RGM.1394110"],
+    ]) {
+      await regions.getByRole("button", { name: region, exact: true }).click();
+      const imagePath = "assets/fossils/triceratops-" + bone + ".webp";
+      assert.equal(await photo.getAttribute("src"), imagePath);
+      await photo.evaluate(img => img.decode());
+      assert.ok((await evidence.locator(".fossil-specimen").textContent()).includes(accession));
+      assert.equal(await evidence.locator(".fossil-license").textContent(), "CC BY 4.0");
+      assert.equal(await evidence.getByRole("link", { name: "Open larger image" }).getAttribute("href"), imagePath);
+    }
+    await snapshot(page, "hatcher-femur-" + width);
+    await regions.getByRole("button", { name: "Tail", exact: true }).click();
+    assert.equal(await evidenceSummary.textContent(), "See 3D mount image");
+    assert.equal(await photo.getAttribute("src"), "assets/fossils/hatcher-tail.webp");
     await photo.evaluate(img => img.decode());
     assert.match(await evidence.textContent(), /Rendered from the composite mount/);
     await page.keyboard.press("Escape");
