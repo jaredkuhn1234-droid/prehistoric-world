@@ -121,6 +121,9 @@ async function checkMobile(browser, width) {
     await snapshot(page, "guide-skull-" + width);
 
     const before = await page.evaluate(() => scrollY);
+    await page.evaluate(() => {
+      document.addEventListener("scrollend", () => { window.guideScrollEnded = true; }, { once: true });
+    });
     const session = await page.context().newCDPSession(page);
     const x = Math.round(width * .4);
     const y = Math.round((await viewer.boundingBox()).y + 150);
@@ -131,8 +134,10 @@ async function checkMobile(browser, width) {
     await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await session.detach();
     await page.waitForFunction(start => scrollY > start + 30, before);
+    await page.waitForFunction(() => window.guideScrollEnded);
 
     await guidedStop(page, "Legs").tap();
+    await page.waitForURL("**/#rex-tour-legs");
     await expectStop(page, "Legs");
     await expectTarget(page, -6.8418);
     const plate = page.locator("#rex-tour-legs .fossil-photo");
