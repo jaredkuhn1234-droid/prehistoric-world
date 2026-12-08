@@ -236,7 +236,7 @@ async function checkHatcher(browser, width) {
       await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/hatcher-map-" + width + ".png" });
     }
 
-    const open = page.getByRole("button", { name: "Start 3D tour" });
+    const open = page.getByRole("button", { name: "Open free 3D viewer" });
     await open.click();
     const inspector = page.getByRole("dialog");
     const viewer = inspector.locator("model-viewer");

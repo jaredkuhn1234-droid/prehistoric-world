@@ -1,7 +1,8 @@
-import { mountSpecimenMap } from "./specimen-map.js";
+import { mountSpecimenMap } from "./specimen-map.js?v=0.12.0";
 
 mountSpecimenMap([
   {
+    key: "hatcher",
     short: "Hatcher",
     specimen: "Hatcher · USNM PAL500000",
     place: "Niobrara County, Wyoming, USA",
@@ -9,6 +10,7 @@ mountSpecimenMap([
     point: [-104.48, 43.03],
     detail: "The Smithsonian collection record lists John Bell Hatcher as the collector in 1890. Preparators assembled the display from replicas of several individuals’ bones.",
     source: ["Smithsonian · Specimen record", "https://www.si.edu/object/triceratops-horridus-marsh-1889:nmnhpaleobiology_3572783"],
+    related: ["Meet Hatcher in the tour", "#hatcher-mount"],
   },
   {
     short: "Horridus",
@@ -30,6 +32,7 @@ mountSpecimenMap([
     source: ["Wikimedia Commons · Specimen photograph and collection history", "https://commons.wikimedia.org/wiki/File:Triceratops_horridus_1.jpg"],
   },
   {
+    key: "big-john",
     short: "Big John",
     specimen: "Big John · Triceratops horridus",
     place: "South Dakota, USA",
@@ -37,5 +40,6 @@ mountSpecimenMap([
     point: [-100.3, 44.5],
     detail: "A study of the right side of Big John’s frill identified bone healing around a traumatic opening. The marker represents South Dakota, the locality given in the paper.",
     source: ["D’Anastasio and colleagues · The Big John frill injury", "https://doi.org/10.1038/s41598-022-08033-2"],
+    related: ["See Big John’s frill fossil", "#trike-frill-evidence"],
   },
 ]);

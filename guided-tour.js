@@ -1,8 +1,8 @@
-import { skeletonRegions } from "./data/amnh-5027.js?v=0.9.2";
-import { fossilExamples } from "./data/trex-fossils.js?v=0.10.0";
+import { tours } from "./data/skeleton-tours.js?v=0.12.0";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 
-const guide = document.querySelector(".rex-guide");
+const guide = document.querySelector(".skeleton-guide");
+const tour = tours[guide.dataset.specimen];
 const stage = guide.querySelector(".guide-stage");
 const view = stage.querySelector(".guide-view");
 const poster = view.querySelector(".guide-poster");
@@ -21,12 +21,15 @@ const stops = links.map(link => {
   const { region, fossil, poster } = note.dataset;
   stopPicker.add(new Option(region, link.hash));
   const photo = photoTemplate.content.firstElementChild.cloneNode(true);
-  const example = fossilExamples[fossil];
+  const example = tour.photos[fossil];
   photo.style.setProperty("--photo-width", example.width + "px");
   photo.style.setProperty("--photo-ratio", example.width / example.height);
   renderFossil(photo, example);
+  const largerImage = photo.querySelector(".guide-enlarge");
+  if (largerImage) largerImage.href = "assets/" + example.asset;
+  if (example.height > example.width * 1.5) photo.classList.add("guide-evidence-portrait");
   note.append(photo);
-  return { note, link, region, poster, camera: skeletonRegions.find(pose => pose.title === region) };
+  return { note, link, region, poster, camera: tour.regions.find(pose => pose.title === region) };
 });
 
 let viewer;
@@ -45,9 +48,9 @@ function moveCamera() {
     viewer.cameraOrbit = yaw + "deg " + pitch + "deg " + radius * (compact.matches ? 1.2 : 1.08) + "%";
     viewer.fieldOfView = "34deg";
   } else {
-    const distance = Math.min(260, Math.max(68, 124 * view.clientHeight / view.clientWidth));
+    const distance = Math.min(260, Math.max(68, tour.frameRatio * view.clientHeight / view.clientWidth));
     viewer.cameraTarget = "auto auto auto";
-    viewer.cameraOrbit = "180deg 81deg " + distance + "%";
+    viewer.cameraOrbit = tour.yaw + "deg " + tour.pitch + "deg " + distance + "%";
     viewer.fieldOfView = "30deg";
   }
   if (reduceMotion.matches || document.documentElement.classList.contains("motion-paused")) {
@@ -69,7 +72,7 @@ function updateStop() {
   stop.link.setAttribute("aria-current", "location");
   stopPicker.value = stop.link.hash;
   poster.src = "assets/models/" + stop.poster;
-  poster.alt = stop.region + " in the AMNH 5027 mounted skeleton";
+  poster.alt = stop.region + " in the mounted skeleton";
   if (!manual) viewTitle.textContent = stop.region;
   moveCamera();
 }
@@ -105,8 +108,8 @@ async function enableCamera() {
       timeout = setTimeout(reject, 30000);
     });
     for (const [name, value] of Object.entries({
-      alt: "Digital scan of the AMNH 5027 T. rex mount",
-      "camera-orbit": "180deg 81deg 90%",
+      alt: tour.alt,
+      "camera-orbit": tour.yaw + "deg " + tour.pitch + "deg 90%",
       "min-camera-orbit": "auto 15deg 13%",
       "max-camera-orbit": "auto 165deg 290%",
       "field-of-view": "30deg",
@@ -116,7 +119,7 @@ async function enableCamera() {
       loading: "eager",
     })) viewer.setAttribute(name, value);
     view.prepend(viewer);
-    const modelUrl = new URL("assets/models/amnh-5027.glb", document.baseURI);
+    const modelUrl = new URL("assets/models/" + tour.file, document.baseURI);
     // The model-viewer cache retains empty models after failed loads.
     if (failedLoads) modelUrl.searchParams.set("retry", failedLoads);
     viewer.src = modelUrl.href;

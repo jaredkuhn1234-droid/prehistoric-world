@@ -1,24 +1,8 @@
-import { skeletonRegions as rexRegions } from "./data/amnh-5027.js?v=0.9.2";
-import { hatcherTour } from "./data/hatcher.js?v=0.10.3";
-
-import { fossilExamples, skullDetails } from "./data/trex-fossils.js?v=0.10.0";
+import { tours } from "./data/skeleton-tours.js?v=0.12.0";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 
 const inspector = document.querySelector("#skeleton-inspector");
-const rexTour = {
-  file: "amnh-5027.glb",
-  alt: "Interactive scan of the full mounted T. rex skeleton AMNH 5027.",
-  yaw: 180,
-  pitch: 81,
-  frameRatio: 124,
-  overviewEvidence: "Skeleton",
-  photos: fossilExamples,
-  regions: rexRegions,
-  aliases: { "Rib cage": "Torso" },
-  skullOptions: ["Skull", "Jaws", "Teeth", "Eyes"],
-  skullDetails,
-};
-const tour = inspector.dataset.specimen === "hatcher" ? hatcherTour : rexTour;
+const tour = tours[inspector.dataset.specimen || "rex"];
 const stage = inspector.querySelector(".skeleton-tour-stage");
 const poster = stage.querySelector(".skeleton-tour-poster");
 const actions = inspector.querySelector(".skeleton-tour-actions");

@@ -6,6 +6,7 @@
   <meta name="description" content="Orbit the Smithsonian’s Triceratops skeleton in 3D and explore fossil evidence, anatomy and where Triceratops horridus lived.">
   <title>Triceratops horridus | Prehistoric World</title>
   <link rel="stylesheet" href="style.css?v=0.10.3">
+  <link rel="stylesheet" href="guided-tour.css?v=0.12.0">
   <script src="species-transition.js?v=0.10.1"></script>
 </head>
 <body class="species-page triceratops-page">
@@ -25,7 +26,10 @@
         <span class="eyebrow">Late Cretaceous · Western North America</span>
         <h1>Triceratops<br><i>horridus</i></h1>
         <p>Three horns, a broad frill, and teeth that sliced through tough vegetation.</p>
-        <a class="cta" id="open-skeleton-tour" aria-haspopup="dialog" href="#trike-tour">Explore the 3D skeleton <span aria-hidden="true">↓</span></a>
+        <div class="hero-tour-links">
+          <a class="cta" id="start-guided-tour" href="#trike-tour">Take the guided tour <span aria-hidden="true">↓</span></a>
+          <a id="open-skeleton-tour" aria-haspopup="dialog" href="#trike-tour">Explore the 3D skeleton</a>
+        </div>
       </div>
       <a class="scene-credit" href="#trike-sources">Speculative life reconstruction</a>
       <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
@@ -33,19 +37,96 @@
     <nav class="chapter-nav" aria-label="Triceratops chapters">
       <a href="#trike-tour">3D skeleton</a>
       <a href="#trike-fossil">The skull</a>
+      <a href="#trike-frill-evidence">Frill injury</a>
       <a href="#trike-life">Life &amp; habitat</a>
       <a href="#trike-geography">Fossil sites</a>
       <a href="#trike-scale">Size comparison</a>
       <a href="#trike-sources">Research</a>
     </nav>
-    <section id="trike-tour">
-      <span class="eyebrow">Interactive skeleton</span>
-      <h2>Meet Hatcher in 3D</h2>
-      <p class="section-intro">Orbit the Smithsonian’s Triceratops mount, pick a bone, and compare it with photographs of original fossils. The museum built Hatcher from casts and 3D prints based on several individuals.</p>
-      <div class="skeleton-tour-preview">
-        <img src="assets/models/hatcher-poster.webp" alt="Hatcher reconstructed in its fallen display pose" width="1000" height="550" loading="lazy">
-        <button type="button" id="load-skeleton-tour" aria-haspopup="dialog">Start 3D tour</button>
+    <section id="trike-tour" class="skeleton-guide" data-specimen="hatcher">
+      <header class="guide-intro">
+        <div>
+          <span class="eyebrow">Guided skeleton tour</span>
+          <h2>Meet Hatcher in 3D</h2>
+          <p class="section-intro">Scroll from horns to tail on the Smithsonian’s Triceratops mount. Photographs at the stops show what original fossils reveal.</p>
+        </div>
+        <button type="button" id="load-skeleton-tour" aria-haspopup="dialog">Open free 3D viewer</button>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-stage">
+          <div class="guide-view">
+            <img class="guide-poster" src="assets/models/hatcher-poster.webp" alt="Hatcher in its fallen display pose" width="1000" height="550" loading="lazy">
+            <span class="guide-view-label">Hatcher · USNM PAL500000 <span class="guide-view-title">Whole mount</span></span>
+          </div>
+          <div class="guide-controls">
+            <select class="guide-stop-picker" aria-label="Jump to an anatomy stop" hidden></select>
+            <p class="guide-status" role="status"></p>
+            <button type="button" id="enable-guide-camera" hidden>Start guided 3D</button>
+            <button type="button" id="guide-camera-mode" hidden>Rotate freely</button>
+          </div>
+          <nav class="guide-chapters" aria-label="Guided skeleton stops">
+            <a href="#hatcher-mount" aria-current="location">Mount</a>
+            <a href="#hatcher-horns">Horns</a>
+            <a href="#hatcher-frill">Frill</a>
+            <a href="#hatcher-beak">Beak</a>
+            <a href="#hatcher-ribs">Ribs</a>
+            <a href="#hatcher-arms">Forelimbs</a>
+            <a href="#hatcher-legs">Hindlimbs</a>
+            <a href="#hatcher-tail">Tail</a>
+          </nav>
+        </div>
+        <div class="guide-reading">
+          <article id="hatcher-mount" class="guide-stop" data-region="Whole mount" data-fossil="Mount" data-poster="hatcher-poster.webp">
+            <h3>A mount made from many fossils</h3>
+            <p>Hatcher is shown in a fallen pose at the Smithsonian. Museum preparators assembled casts and 3D prints based on bones from several individuals.</p>
+            <a class="guide-source" data-map-site="hatcher" href="#trike-geography">Find Hatcher’s collection site</a>
+          </article>
+          <article id="hatcher-horns" class="guide-stop" data-region="Horns" data-fossil="Horns" data-poster="hatcher-guide-horns.webp">
+            <h3>Three bony horn cores</h3>
+            <p>The longest horns rise over the eyes. The fossil preserves their bone, while the outline of the outer sheaths is reconstructed. Brow horns changed orientation as the skull grew.</p>
+            <a class="guide-source" href="#trike-growth">See how the skull changed with age</a>
+          </article>
+          <article id="hatcher-frill" class="guide-stop" data-region="Frill" data-fossil="Frill" data-poster="hatcher-guide-frill.webp">
+            <h3>What a frill can tell us</h3>
+            <p>The broad frill extends from the back of the skull. Its size and shape changed with age. Injuries on some specimens preserve clues about how the frill might have been used.</p>
+            <a class="guide-source" href="#trike-frill-evidence">Follow the evidence from Big John’s injury</a>
+          </article>
+          <article id="hatcher-beak" class="guide-stop" data-region="Beak" data-fossil="Beak" data-poster="hatcher-guide-beak.webp">
+            <h3>A beak in front, teeth behind</h3>
+            <p>Bone at the tip of the jaws supported a beak that cropped vegetation. Farther back, rows of closely packed teeth sliced plants as the jaws closed.</p>
+            <a class="guide-source" href="#trike-feeding">See how the teeth wore as they cut</a>
+          </article>
+          <article id="hatcher-ribs" class="guide-stop" data-region="Rib cage" data-fossil="Rib cage" data-poster="hatcher-guide-ribs.webp">
+            <h3>Ribs that framed the trunk</h3>
+            <p>Hatcher’s pose exposes the curve of the ribs. The fossil rib pictured here comes from Wyoming’s Lance Formation and was sampled to study growth.</p>
+          </article>
+          <article id="hatcher-arms" class="guide-stop" data-region="Forelimbs" data-fossil="Forelimbs" data-poster="hatcher-guide-arms.webp">
+            <h3>From shoulder to elbow</h3>
+            <p>The humerus joins the shoulder and elbow. To reconstruct Hatcher’s left humerus, preparators mirrored a scan of the right one. The photograph shows an original left humerus from a different individual.</p>
+          </article>
+          <article id="hatcher-legs" class="guide-stop" data-region="Hindlimbs" data-fossil="Hindlimbs" data-poster="hatcher-guide-legs.webp">
+            <h3>A thigh bone over a metre long</h3>
+            <p>The femur connects the hip to the knee. This fossil from the Naturalis collection measures 1.12 metres. Individual size varied.</p>
+            <a class="guide-source" href="#trike-scale">Compare the animals at the same scale</a>
+          </article>
+          <article id="hatcher-tail" class="guide-stop" data-region="Tail" data-fossil="Tail" data-poster="hatcher-guide-tail.webp">
+            <h3>Vertebrae behind the hips</h3>
+            <p>Follow the bones as they become smaller toward the tip. The curve here comes from the pose in which the Smithsonian mounted Hatcher.</p>
+          </article>
+        </div>
       </div>
+      <template id="guided-fossil-photo">
+        <figure class="fossil-photo guide-evidence">
+          <img alt="" loading="lazy">
+          <figcaption>
+            <strong></strong>
+            <small class="fossil-specimen"></small>
+            <p class="fossil-caption"></p>
+            <small class="visual-credit"><a class="fossil-source"></a> · <span class="fossil-edit"></span> · <a class="fossil-license"></a></small>
+            <a class="guide-enlarge" target="_blank" rel="noopener">Open larger image</a>
+          </figcaption>
+        </figure>
+      </template>
       <p class="visual-credit"><a href="https://www.si.edu/object/triceratops-horridus-marsh-1889:nmnhpaleobiology_3572783">USNM PAL500000 specimen record</a> · <a href="https://3d.si.edu/object/3d/triceratops-horridus-marsh-1889:d8c623be-4ebc-11ea-b77f-2e728ce88125">Smithsonian 3D Digitization</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · Textures optimized for the web</p>
     </section>
 
@@ -100,12 +181,28 @@
         <h2>Read the skull</h2>
         <p>The two long horns above the eyes and smaller horn on the snout are bony cores. Behind them, the frill extends from the back of the skull. At the front of the jaws, bone supported the beak’s keratin covering.</p>
         <p>Injuries on some Triceratops skulls are consistent with contact from horns. Display and combat are possible roles. Fossil injuries alone leave room for other explanations.</p>
-        <a href="https://doi.org/10.1371/journal.pone.0004252">Farke and colleagues · Evidence of combat</a>
+        <a href="#trike-frill-evidence">See the injury on Big John’s frill</a>
       </div>
       <figure>
         <img src="assets/triceratops-skull.webp" alt="Side view of the restored Triceratops horridus fossil skull in Paris, with long brow horns, a beak and a broad frill" width="960" height="642" loading="lazy">
         <figcaption><strong>MNHN 1912.20</strong> · Triceratops horridus skull from Wyoming, displayed at the Muséum national d’Histoire naturelle in Paris. The displayed skull includes plaster restoration.</figcaption>
         <p class="visual-credit"><a href="https://commons.wikimedia.org/wiki/File:Triceratops_horridus_1.jpg">Photograph by Dudva</a> · Resized · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+      </figure>
+    </section>
+    <section id="trike-frill-evidence" class="frill-feature">
+      <div class="frill-reading">
+        <span class="eyebrow">Big John · Hell Creek Formation</span>
+        <h2>A hole in the frill</h2>
+        <p>Big John’s right frill preserves an opening with irregular edges. Under the microscope, researchers found new bone forming along the rim, evidence that the animal survived the initial injury.</p>
+        <p>Another Triceratops horn could have caused the wound. The shape of the opening and the healing tissue leave the cause uncertain.</p>
+        <div class="frill-links">
+          <a class="cta" data-map-site="big-john" href="#trike-geography">Locate Big John on the map <span aria-hidden="true">↓</span></a>
+          <a href="#hatcher-frill">Return to the frill in the tour</a>
+        </div>
+      </div>
+      <figure>
+        <a href="assets/fossils/triceratops-frill.webp" target="_blank" rel="noopener"><img src="assets/fossils/triceratops-frill.webp" alt="Big John’s fossil frill with an irregular opening in the right squamosal" width="760" height="515" loading="lazy"></a>
+        <figcaption>The opening in Big John’s frill. <a href="https://doi.org/10.1038/s41598-022-08033-2">D’Anastasio and colleagues</a> · Cropped to panel c · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
       </figure>
     </section>
     <section id="trike-life">
@@ -118,7 +215,7 @@
         <div><dt>Diet</dt><dd>Herbivore</dd></div>
       </dl>
       <div class="species-notes">
-        <article>
+        <article id="trike-feeding">
           <h3>Feeding</h3>
           <p>A beak cropped vegetation, and tightly packed teeth formed rows that sliced it. Different tissues in each tooth wore at different rates, helping maintain a cutting surface.</p>
           <a href="https://doi.org/10.1126/sciadv.1500052">Erickson and colleagues · Triceratops teeth</a>
@@ -133,15 +230,10 @@
           <p>A fossil census from the Hell Creek Formation recorded Triceratops alongside <i>Tyrannosaurus</i>, the duck-billed <i>Edmontosaurus</i> and the smaller plant eater <i>Thescelosaurus</i>. Their bones occur in river deposits and floodplain sediments.</p>
           <a href="https://doi.org/10.1371/journal.pone.0016574">Horner and colleagues · Hell Creek dinosaur census</a>
         </article>
-        <article>
+        <article id="trike-growth">
           <h3>Growth</h3>
           <p>Baby Triceratops had short brow horns. As the skull grew, the horns changed orientation and the small bones along the frill margin changed shape. Paleontologists compare features across skulls of different sizes to recognize growth stages.</p>
           <a href="https://doi.org/10.1098/rspb.2006.3643">Horner and Goodwin · Skull growth</a>
-        </article>
-        <article>
-          <h3>Combat and display</h3>
-          <p>Big John preserves a hole in the frill with reactive bone around it. Researchers interpreted it as a healing traumatic injury. Contact with another animal’s horns is plausible. The wound leaves the attacker’s identity uncertain.</p>
-          <a href="https://doi.org/10.1038/s41598-022-08033-2">D’Anastasio and colleagues · Big John’s frill</a>
         </article>
         <article>
           <h3>The Torosaurus debate</h3>
@@ -208,7 +300,8 @@
   </main>
   <footer>Prehistoric World · Triceratops horridus · Independent educational project</footer>
   <script src="navigation.js?v=0.7.0" defer></script>
-  <script src="skeleton-tour.js?v=0.10.3" type="module"></script>
-  <script src="triceratops.js?v=0.10.2" type="module"></script>
+  <script src="skeleton-tour.js?v=0.12.0" type="module"></script>
+  <script src="guided-tour.js?v=0.12.0" type="module"></script>
+  <script src="triceratops.js?v=0.12.0" type="module"></script>
 </body>
 </html>
