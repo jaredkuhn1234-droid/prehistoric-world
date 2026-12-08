@@ -13,7 +13,7 @@ main > section.skeleton-guide:not(.hero) {
   padding: 0 0 24px;
 }
 .guide-intro .section-intro { margin: 0 }
-.guide-intro button { min-height: 44px }
+.guide-intro button { min-height: 44px; scroll-margin-top: calc(var(--guide-top) + 16px) }
 .guide-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
