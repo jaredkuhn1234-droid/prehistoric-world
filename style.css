@@ -480,6 +480,7 @@ html.skeleton-inspecting { overflow: hidden }
 .skeleton-tour-fossils figure { margin: 12px 0 0 }
 .skeleton-tour-fossils img { max-height: 235px }
 .skeleton-tour-fossils .fossil-caption { font-size: 14px }
+.tour-evidence-image { display: inline-block; margin-top: 10px; font-size: 13px }
 #tour-fossil-options[hidden] { display: none }
 #tour-fossil-options button { font-size: 13px }
 .tour-evidence-plate img { display: block; max-width: 100%; width: auto; height: auto }

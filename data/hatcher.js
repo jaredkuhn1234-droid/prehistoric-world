@@ -1,5 +1,6 @@
 const smithsonian = "https://3d.si.edu/object/3d/triceratops-horridus-marsh-1889:d8c623be-4ebc-11ea-b77f-2e728ce88125";
 const mount = {
+  kind: "mount",
   specimen: "Hatcher · USNM PAL500000",
   artist: "Smithsonian 3D Digitization",
   creditLabel: "Model by ",
@@ -9,6 +10,7 @@ const mount = {
   edit: "Rendered from the composite mount",
 };
 const paris = {
+  kind: "photo",
   specimen: "MNHN 1912.20 · Muséum national d’Histoire naturelle",
   artist: "Dudva",
   source: "https://commons.wikimedia.org/wiki/File:Triceratops_horridus_1.jpg",
@@ -18,6 +20,14 @@ const paris = {
   width: 960,
   height: 642,
   edit: "Resized",
+};
+const growthStudy = {
+  kind: "photo",
+  artist: "J. de Rooij and colleagues",
+  creditLabel: "Research photograph by ",
+  source: "https://doi.org/10.1016/j.cretres.2023.105738",
+  license: "CC BY 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
 };
 
 export const hatcherTour = {
@@ -38,6 +48,7 @@ export const hatcherTour = {
       caption: "The brow and nose horn cores are visible on this restored Wyoming skull.",
     },
     Frill: {
+      kind: "photo",
       specimen: "Big John · Triceratops horridus",
       artist: "D’Anastasio and colleagues",
       creditLabel: "Research figure by ",
@@ -56,19 +67,25 @@ export const hatcherTour = {
       caption: "The front of the Paris skull preserves the bony structure that supported the beak’s outer covering.",
     },
     "Rib cage": {
-      ...mount, asset: "fossils/hatcher-ribs.webp", width: 300, height: 215,
-      title: "The rib cage from above",
-      caption: "In this scan close-up, curved ribs extend from the vertebrae toward the lower side of the trunk.",
+      ...growthStudy, asset: "fossils/triceratops-rib.webp", width: 279, height: 960,
+      specimen: "RGM.1394097 · Naturalis Biodiversity Center",
+      edit: "Cropped from figure 1B",
+      title: "A Triceratops rib",
+      caption: "This rib from Wyoming’s Lance Formation preserves the curve that helped form the chest. The numbered circles mark where researchers took samples to study bone growth.",
     },
     Forelimbs: {
-      ...mount, asset: "fossils/hatcher-forelimbs.webp", width: 245, height: 235,
-      title: "The reconstructed forelimbs",
-      caption: "The Smithsonian mirrored the right humerus digitally to make an appropriately sized replacement for the left.",
+      ...growthStudy, asset: "fossils/triceratops-humerus.webp", width: 366, height: 745,
+      specimen: "RGM.1394102 · Naturalis Biodiversity Center",
+      edit: "Cropped from supplementary figure S3",
+      title: "The upper forelimb bone",
+      caption: "This left humerus is about 76 cm long. The red circle marks where researchers sampled the fossil to study how the bone grew.",
     },
     Hindlimbs: {
-      ...mount, asset: "fossils/hatcher-hindlimbs.webp", width: 255, height: 245,
-      title: "The hindlimb and rear foot",
-      caption: "The current mount uses casts of Triceratops feet. The 1905 mount used duck-billed dinosaur rear feet before Triceratops examples were known.",
+      ...growthStudy, asset: "fossils/triceratops-femur.webp", width: 369, height: 955,
+      specimen: "RGM.1394110 · Naturalis Biodiversity Center",
+      edit: "Cropped from supplementary figure S4",
+      title: "The thigh bone",
+      caption: "This femur measures 1.12 m. The photo shows the broad ends of the bone, which articulated with the hip and knee. The red arrow points toward the sampling site on the reverse side.",
     },
     Tail: {
       ...mount, asset: "fossils/hatcher-tail.webp", width: 230, height: 187,

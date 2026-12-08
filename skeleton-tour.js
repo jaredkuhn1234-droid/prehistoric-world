@@ -1,5 +1,5 @@
 import { skeletonRegions as rexRegions } from "./data/amnh-5027.js?v=0.9.2";
-import { hatcherTour } from "./data/hatcher.js";
+import { hatcherTour } from "./data/hatcher.js?v=0.10.3";
 
 import { fossilExamples, skullDetails } from "./data/trex-fossils.js?v=0.10.0";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
@@ -31,9 +31,11 @@ const resetButton = document.querySelector("#reset-skeleton-view");
 const regionList = document.querySelector("#skeleton-tour-regions");
 const detail = document.querySelector("#skeleton-tour-detail");
 const evidence = inspector.querySelector(".skeleton-tour-fossils");
+const evidenceSummary = evidence.querySelector("summary");
 const evidenceOptions = evidence.querySelector("#tour-fossil-options");
 const evidencePlate = evidence.querySelector(".tour-evidence-plate");
 const evidencePhoto = evidence.querySelector(".fossil-photo");
+const evidenceImageLink = evidence.querySelector(".tour-evidence-image");
 const skullOptions = tour.skullOptions || [];
 const overview = { title: detail.querySelector("h3").textContent, detail: detail.querySelector("p").textContent };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,7 +62,9 @@ function motionAllowed() {
 }
 
 function showEvidence(region) {
-  renderFossil(evidencePhoto, tour.photos[region]);
+  const example = tour.photos[region];
+  renderFossil(evidencePhoto, example);
+  if (evidenceImageLink) evidenceImageLink.href = "assets/" + example.asset;
   const plate = tour.skullDetails?.[region === "Eyes" ? "Skull" : region];
   if (evidencePlate) evidencePlate.hidden = !plate;
   if (plate) {
@@ -88,6 +92,8 @@ function updateEvidence() {
   const name = tour.regions[selected]?.title;
   const region = tour.aliases?.[name] || name || tour.overviewEvidence;
   evidenceOptions.hidden = !skullOptions.length || region !== "Skull";
+  const kind = tour.photos[region].kind;
+  if (kind) evidenceSummary.textContent = kind === "photo" ? "See fossil photograph" : "See 3D mount image";
   if (evidence.open) showEvidence(region);
 }
 
