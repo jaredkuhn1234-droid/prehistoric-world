@@ -36,6 +36,7 @@ async function checkDesktop(browser) {
   });
   try {
     await page.goto(new URL("#skeleton-3d", base).href);
+    assert.equal(await page.getByRole("combobox", { name: "Jump to an anatomy stop", includeHidden: true }).isHidden(), true);
     assert.equal(modelRequests, 0);
     const stage = page.locator(".guide-stage");
     const viewer = stage.locator("model-viewer");
@@ -106,13 +107,17 @@ async function checkMobile(browser, width) {
   });
   try {
     await page.goto(new URL("#rex-tour-skull", base).href);
-    await expectStop(page, "Skull");
+    const picker = page.getByRole("combobox", { name: "Jump to an anatomy stop" });
+    await picker.waitFor();
+    await page.waitForFunction(() => document.querySelector(".guide-stop-picker").value === "#rex-tour-skull");
     const stage = page.locator(".guide-stage");
     const viewer = stage.locator("model-viewer");
     const heading = page.locator("#rex-tour-skull h3");
     const stageBox = await stage.boundingBox();
     const headingGap = (await heading.boundingBox()).y - stageBox.y - stageBox.height;
     assert.ok(headingGap >= -3 && headingGap < 70, "The linked heading should sit just below the pinned stage");
+    assert.ok(stageBox.height <= 265, "The model and controls should leave room for reading");
+    assert.equal(await stage.locator(".guide-chapters").isHidden(), true);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     await page.getByRole("button", { name: "Start guided 3D" }).tap();
@@ -136,10 +141,10 @@ async function checkMobile(browser, width) {
     await page.waitForFunction(start => scrollY > start + 30, before);
     await page.waitForFunction(() => window.guideScrollEnded);
 
-    await guidedStop(page, "Legs").tap();
+    await picker.selectOption("#rex-tour-legs");
     await page.waitForURL("**/#rex-tour-legs");
-    await expectStop(page, "Legs");
     await expectTarget(page, -6.8418);
+    assert.equal(await picker.inputValue(), "#rex-tour-legs");
     const plate = page.locator("#rex-tour-legs .fossil-photo");
     await plate.locator("img").evaluate(img => img.decode());
     assert.match(await plate.textContent(), /SUE’s hindlimb bones/);
