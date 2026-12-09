@@ -1,4 +1,6 @@
 import { tours } from "./data/skeleton-tours.js?v=0.12.0";
+import { narrationTracks } from "./data/tour-cues.js?v=0.15.0";
+import { createTourPlayback } from "./tour-playback.js?v=0.15.0";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 
 const guide = document.querySelector(".skeleton-guide");
@@ -11,8 +13,11 @@ const status = stage.querySelector(".guide-status");
 const startButton = stage.querySelector("#enable-guide-camera");
 const modeButton = stage.querySelector("#guide-camera-mode");
 const narrationButton = stage.querySelector("#guide-narration-button");
+const muteButton = stage.querySelector("#guide-mute-button");
 const narrationStatus = stage.querySelector(".guide-narration-status");
 const narration = stage.querySelector("audio");
+const entry = document.querySelector("#start-guided-tour");
+const inspector = document.querySelector("#skeleton-inspector");
 const stopPicker = stage.querySelector(".guide-stop-picker");
 const links = Array.from(stage.querySelectorAll(".guide-chapters a"));
 const photoTemplate = guide.querySelector("#guided-fossil-photo");
@@ -41,9 +46,9 @@ let manual = false;
 let loading = false;
 let failedLoads = 0;
 let scrollFrame = 0;
-let narrating = false;
-let narratedStop = -1;
-let audioRequest = 0;
+let autoStarted = false;
+let autoTimer = 0;
+let finishedTour = false;
 
 function motionPaused() {
   return reduceMotion.matches || document.documentElement.classList.contains("motion-paused");
@@ -78,20 +83,20 @@ function showStop(next) {
   poster.alt = stop.region + " in the mounted skeleton";
   if (!manual) viewTitle.textContent = stop.region;
   moveCamera();
-  updateNarrationButton();
 }
 
 function updateStop() {
   scrollFrame = 0;
-  if (narrating) {
+  if (playback.playing) {
     const { top, bottom } = guide.getBoundingClientRect();
-    if (top >= innerHeight || bottom <= 0) pauseNarration();
+    if (top >= innerHeight || bottom <= 64) playback.stop();
     return;
   }
   const top = parseFloat(getComputedStyle(stage).top);
   const line = compact.matches ? top + stage.offsetHeight + 62 : top + view.offsetHeight * .38;
   const index = stops.findLastIndex(stop => stop.note.getBoundingClientRect().top <= line);
   showStop(Math.max(0, index));
+  scheduleAutoplay();
 }
 
 function queueStop() {
@@ -130,7 +135,7 @@ async function enableCamera() {
       "min-camera-orbit": "auto 15deg 13%",
       "max-camera-orbit": "auto 165deg 290%",
       "field-of-view": "30deg",
-      "interpolation-decay": "235",
+      "interpolation-decay": "275",
       "touch-action": "pan-y",
       "interaction-prompt": "none",
       loading: "eager",
@@ -172,88 +177,94 @@ function setManual(enabled) {
   moveCamera();
 }
 
-function updateNarrationButton() {
-  if (narrating) narrationButton.textContent = "Pause tour";
-  else if (narratedStop === active && narration.ended && active === stops.length - 1) narrationButton.textContent = "Replay tour";
-  else if (narratedStop === active && narration.currentTime > 0 && !narration.ended) narrationButton.textContent = "Resume tour";
-  else narrationButton.textContent = "Play tour";
-}
-
-function pauseNarration() {
-  if (!narrating) return;
-  narrating = false;
-  audioRequest++;
-  narration.pause();
-  updateNarrationButton();
-  queueStop();
-}
-
-function narrationFailed() {
-  if (!narrating) return;
-  pauseNarration();
-  narratedStop = -1;
-  updateNarrationButton();
-  narrationStatus.textContent = "Narration couldn’t play. The tour text is available below.";
-}
-
-function playStop(index) {
-  const request = ++audioRequest;
-  narrating = true;
-  narrationStatus.textContent = "";
-  if (manual) setManual(false);
-  showStop(index);
-  const { note } = stops[index];
-  note.scrollIntoView({ block: "start", behavior: motionPaused() ? "instant" : "smooth" });
-  if (narratedStop !== index) {
-    narratedStop = index;
-    narration.src = "assets/narration/" + note.id + ".mp3";
-  } else if (narration.ended) {
-    narration.currentTime = 0;
-  }
-  updateNarrationButton();
-  narration.play().catch(() => {
-    if (request === audioRequest) narrationFailed();
-  });
-}
-
-narration.addEventListener("error", narrationFailed);
-narration.addEventListener("ended", () => {
-  if (!narrating) return;
-  if (narratedStop + 1 < stops.length) playStop(narratedStop + 1);
-  else pauseNarration();
+const track = narrationTracks[guide.dataset.specimen];
+const playback = createTourPlayback(narration, track, stops.map(stop => track.cues[stop.note.id]), {
+  onCue(index) {
+    showStop(index);
+    stops[index].note.scrollIntoView({ block: "start", behavior: motionPaused() ? "instant" : "smooth" });
+  },
+  onState({ playing, muted, finished }) {
+    finishedTour = finished;
+    narrationButton.textContent = playing ? "Stop tour" : finished ? "Replay tour" : "Play tour";
+    muteButton.textContent = muted ? "Unmute" : "Mute";
+  },
+  onError(message) {
+    narrationStatus.textContent = message;
+  },
 });
+
+function startTour(index) {
+  autoStarted = true;
+  clearTimeout(autoTimer);
+  if (manual) setManual(false);
+  playback.start(index);
+  enableCamera();
+}
+
+function stageInView() {
+  const { top, bottom } = stage.getBoundingClientRect();
+  return bottom > 105 && top < innerHeight * .72 && !document.hidden && !inspector.open;
+}
+
+function scheduleAutoplay() {
+  clearTimeout(autoTimer);
+  if (autoStarted || !stageInView()) return;
+  autoTimer = setTimeout(() => {
+    if (!autoStarted && stageInView()) startTour(active);
+  }, 900);
+}
+
+function plainClick(event) {
+  return !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+}
+
 narrationButton.addEventListener("click", () => {
-  if (narrating) {
-    pauseNarration();
+  if (playback.playing) {
+    playback.stop();
     return;
   }
-  const finished = narratedStop === active && narration.ended && active === stops.length - 1;
-  playStop(finished ? 0 : active);
-  enableCamera();
+  startTour(finishedTour ? 0 : active);
 });
-for (const event of ["wheel", "touchmove", "hashchange", "pagehide"]) {
-  addEventListener(event, pauseNarration, { passive: true });
+muteButton.addEventListener("click", playback.toggleMute);
+entry.addEventListener("click", event => {
+  if (!plainClick(event)) return;
+  event.preventDefault();
+  history.pushState(null, "", entry.hash);
+  startTour(0);
+});
+stops.forEach(({ link }, index) => {
+  link.addEventListener("click", event => {
+    if (!playback.playing || !plainClick(event)) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    playback.start(index);
+  });
+});
+for (const event of ["hashchange", "pagehide"]) {
+  addEventListener(event, () => playback.stop());
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) pauseNarration();
-});
-document.addEventListener("keydown", event => {
-  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) pauseNarration();
+  if (document.hidden) playback.stop();
+  else queueStop();
 });
 document.addEventListener("click", event => {
-  if (event.target instanceof Element && event.target.closest("a[href], #load-skeleton-tour")) pauseNarration();
+  if (!(event.target instanceof Element)) return;
+  const target = event.target.closest("a[href], #load-skeleton-tour");
+  if (target && target !== entry && !target.closest(".guide-chapters")) playback.stop();
 });
 
 startButton.hidden = false;
 narrationButton.hidden = false;
+muteButton.hidden = false;
 stopPicker.hidden = false;
 stopPicker.addEventListener("change", () => stops[stopPicker.selectedIndex].link.click());
-startButton.addEventListener("click", enableCamera);
-document.querySelector("#start-guided-tour").addEventListener("click", event => {
-  if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) enableCamera();
+startButton.addEventListener("click", () => {
+  autoStarted = true;
+  clearTimeout(autoTimer);
+  enableCamera();
 });
 modeButton.addEventListener("click", () => {
-  pauseNarration();
+  playback.stop();
   setManual(!manual);
 });
 const openingStop = stops.find(stop => stop.link.hash === location.hash);

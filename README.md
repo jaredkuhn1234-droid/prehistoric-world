@@ -56,9 +56,9 @@ Triceratops uses the same viewer with Hatcher’s eight stops and specimen evide
 
 Run `node scripts/guided-tour-smoke.cjs` with the local server running to check scroll navigation, manual camera controls, phone layouts, loading fallback, and the linked Triceratops evidence.
 
-**Play tour** starts optional narration from the current stop. The tour continues to the next stop as each recording finishes. Visitors can pause and resume, scroll independently, or use the manual camera. Reduced-motion mode uses camera cuts. Each recording reads the heading and introductory paragraph visible at that stop.
+The narrated tour starts when visitors enter the guided section. The browser decides whether sound may start on entry. If it blocks sound, the camera follows the same timing silently until the visitor selects **Unmute**. **Stop tour** ends automatic playback for the current visit. Visitors can choose another stop or take over the camera. Reduced-motion mode uses camera cuts.
 
-The narration is synthesized offline with Piper's [John medium model](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/john/medium/MODEL_CARD), trained on a public-domain LibriVox corpus. The site hosts one MP3 per stop and only downloads audio after playback is requested. To regenerate the recordings after a text edit, run `python3 scripts/render-narration.py /path/to/en_US-john-medium.onnx` with Piper TTS 1.9 and FFmpeg installed. Keep the voice's `.onnx.json` beside the model.
+Each tour uses one continuous MP3 generated offline with the [Kokoro v1 model](https://huggingface.co/hexgrad/Kokoro-82M) and its synthetic `af_heart` voice. The cue sheet in `data/tour-cues.js` moves the camera before the narration at each stop. Each recording reads the heading and paragraph visible in the exhibit. To regenerate the audio and cues together, run `python3 scripts/render-narration.py /path/to/kokoro-v1.0.int8.onnx /path/to/voices-v1.0.bin` with `kokoro-onnx` and FFmpeg installed. The static host should support HTTP byte ranges for seeking within the narration.
 
 Run `node scripts/narrated-tour-smoke.cjs` against the local server to check audio and camera handoffs on desktop and phones.
 

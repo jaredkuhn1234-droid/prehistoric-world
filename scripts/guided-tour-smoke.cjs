@@ -37,18 +37,16 @@ async function checkDesktop(browser) {
   try {
     await page.goto(new URL("#skeleton-3d", base).href);
     assert.equal(await page.getByRole("combobox", { name: "Jump to an anatomy stop", includeHidden: true }).isHidden(), true);
-    assert.equal(modelRequests, 0);
+    await page.getByRole("button", { name: "Stop tour" }).click();
     const stage = page.locator(".guide-stage");
     const viewer = stage.locator("model-viewer");
 
     await guidedStop(page, "Skull").click();
     await expectStop(page, "Skull");
-    assert.equal(modelRequests, 0);
     const fossil = page.locator("#rex-tour-skull .fossil-photo");
     await fossil.locator("img").evaluate(img => img.decode());
     assert.match(await fossil.textContent(), /SUE’s original fossil skull.*Field Museum/s);
 
-    await page.getByRole("button", { name: "Start guided 3D" }).click();
     await page.getByRole("button", { name: "Rotate freely" }).waitFor();
     assert.equal(modelRequests, 1);
     await expectTarget(page, 19.8196);
@@ -107,6 +105,7 @@ async function checkMobile(browser, width) {
   });
   try {
     await page.goto(new URL("#rex-tour-skull", base).href);
+    await page.getByRole("button", { name: "Stop tour" }).tap();
     const picker = page.getByRole("combobox", { name: "Jump to an anatomy stop" });
     await picker.waitFor();
     await page.waitForFunction(() => document.querySelector(".guide-stop-picker").value === "#rex-tour-skull");
@@ -120,7 +119,6 @@ async function checkMobile(browser, width) {
     assert.equal(await stage.locator(".guide-chapters").isHidden(), true);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
-    await page.getByRole("button", { name: "Start guided 3D" }).tap();
     await page.getByRole("button", { name: "Rotate freely" }).waitFor();
     await expectTarget(page, 19.8196);
     await snapshot(page, "guide-skull-" + width);
@@ -165,6 +163,7 @@ async function checkFallback(browser) {
     await page.goto(base);
     await page.getByRole("link", { name: "Take the guided tour" }).click();
     await page.getByRole("button", { name: "Retry 3D" }).waitFor();
+    await page.getByRole("button", { name: "Stop tour" }).click();
     await guidedStop(page, "Ribs").click();
     await expectStop(page, "Ribs");
     const poster = page.locator(".guide-poster");
@@ -194,10 +193,10 @@ async function checkHatcher(browser, width) {
       if (request.url().endsWith("/hatcher.glb")) modelRequests++;
     });
     await page.goto(new URL("triceratops.html#hatcher-frill", base).href);
+    await page.getByRole("button", { name: "Stop tour" }).click();
     const frill = page.locator("#hatcher-frill");
     const photo = frill.locator(".guide-evidence img");
     await photo.evaluate(img => img.decode());
-    assert.equal(modelRequests, 0);
     assert.match(await photo.getAttribute("alt"), /Big John/);
     const picker = page.getByRole("combobox", { name: "Jump to an anatomy stop" });
     if (mobile) {
@@ -206,7 +205,6 @@ async function checkHatcher(browser, width) {
     } else {
       await expectStop(page, "Frill");
     }
-    await page.getByRole("button", { name: "Start guided 3D" }).click();
     await page.getByRole("button", { name: "Rotate freely" }).waitFor();
     await expectTarget(page, 0.2837, .12);
     assert.equal(modelRequests, 1);

@@ -169,7 +169,7 @@ main > section.skeleton-guide:not(.hero) {
   .guide-stage:has(.guide-stop-picker:not([hidden])) .guide-chapters { display: none }
   .guide-stage:has(.guide-stop-picker:not([hidden])) .guide-controls {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
     gap: 6px;
     padding: 4px 8px;
   }
