@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Orbit the Smithsonian’s Triceratops skeleton in 3D and explore fossil evidence, anatomy and where Triceratops horridus lived.">
   <title>Triceratops horridus | Prehistoric World</title>
-  <link rel="stylesheet" href="style.css?v=0.19.1">
+  <link rel="stylesheet" href="style.css?v=0.19.2">
   <link rel="stylesheet" href="guided-tour.css?v=0.15.0">
   <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
   <link rel="stylesheet" href="museum.css?v=0.19.0">
-  <script src="species-transition.js?v=0.19.1"></script>
+  <script src="species-transition.js?v=0.19.2"></script>
 </head>
 <body class="species-page triceratops-page">
   <a class="skip-link" href="#trike-tour">Skip to the exhibit</a>
@@ -34,7 +34,7 @@
         </div>
       </div>
       <a class="scene-credit" href="#trike-sources">Speculative life reconstruction</a>
-      <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+      <div class="hero-controls"><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><button class="ambience-toggle" type="button" aria-pressed="false" hidden>Sound <span aria-hidden="true">off</span></button></div>
     </section>
     <nav class="chapter-nav" aria-label="Triceratops chapters">
       <button type="button" class="chapter-toggle" aria-controls="chapter-links" aria-expanded="false" hidden>
@@ -50,7 +50,8 @@
         <a href="#trike-scale" data-next-label="Compare Triceratops and T. rex">Size comparison</a>
         <a href="#trike-sources" data-next-label="Follow the research">Research</a>
       </div>
-    </nav>
+      <button class="ambience-toggle" type="button" aria-pressed="false" hidden>Sound <span aria-hidden="true">off</span></button>
+</nav>
     <section id="trike-tour" class="skeleton-guide" data-specimen="hatcher">
       <header class="guide-intro">
         <div>
@@ -360,15 +361,17 @@
         <li><a href="https://doi.org/10.1371/journal.pone.0004252">Farke et al. · Evidence of combat in Triceratops</a></li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Triceratops_Scale_V1.svg">Slate Weasel · Triceratops silhouette adapted from a public domain chart</a></li>
       </ul>
+      <p class="visual-credit">Jungle ambience uses a modern field recording. <a href="https://commons.wikimedia.org/wiki/File:Jungle_Sound_Thailand_Phuket.flac">Amada44 · Jungle Sound Thailand Phuket</a> · Edited and looped · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
       <a class="chapter-next" href="./" data-species-link="backward"><span>Next exhibit</span><strong>Meet T. rex</strong></a>
     </section>
   </main>
   <footer>Prehistoric World · Triceratops horridus · Independent educational project</footer>
   <script src="skeleton-tour.js?v=0.12.0" type="module"></script>
-  <script src="guided-tour.js?v=0.17.0" type="module"></script>
+  <script src="guided-tour.js?v=0.19.2" type="module"></script>
   <script src="field-exhibit.js?v=0.16.0" type="module"></script>
   <script src="triceratops.js?v=0.12.0" type="module"></script>
   <script src="evidence-views.js?v=0.19.0" type="module"></script>
-  <script src="navigation.js?v=0.19.0" type="module"></script>
+  <script src="exhibit-ambience.js?v=0.19.2" type="module"></script>
+<script src="navigation.js?v=0.19.0" type="module"></script>
 </body>
 </html>

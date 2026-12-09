@@ -57,7 +57,11 @@ h3 { font-size: 28px; margin: .4em 0 }
 .hero-copy p { max-width: 31ch; font-size: clamp(17px, 1.5vw, 21px); margin-bottom: 24px }
 .cta { display: inline-flex; align-items: center; gap: 24px; background: var(--gold); color: #112118; padding: 12px 18px; text-decoration: none; font-size: 14px; font-weight: 700 }
 .scene-credit { position: absolute; bottom: 18px; left: var(--gutter); font-size: 12px; color: var(--muted) }
-.motion-toggle { position: absolute; bottom: 13px; right: var(--gutter); font-size: 12px }
+.hero-controls { position: absolute; bottom: 13px; right: var(--gutter); display: flex; gap: 6px }
+.hero-controls button { min-height: 44px; font-size: 12px }
+.ambience-toggle { background: #122223; color: var(--ink); white-space: nowrap }
+.ambience-toggle span { margin-inline-start: 3px; color: var(--muted) }
+.ambience-toggle[aria-pressed="true"] span { color: inherit }
 .ambient { z-index: -1 }
 .ambient i { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: #eed7a0; box-shadow: 0 0 8px #f6de9c; animation: mote 12s var(--delay) ease-in-out infinite }
 @keyframes arrive { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
@@ -68,11 +72,15 @@ h3 { font-size: 28px; margin: .4em 0 }
   position: sticky;
   top: 0;
   z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding-inline: var(--gutter);
   background: #101a14;
   border-block: 1px solid var(--rule);
 }
-.chapter-links:not([hidden]) { display: flex; overflow-x: auto; scrollbar-width: thin }
+.chapter-links:not([hidden]) { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: thin }
+.chapter-nav .ambience-toggle { flex: none; min-height: 44px; margin-inline: 4px; padding-inline: 9px; font-size: 12px }
 .chapter-links a {
   flex: 0 0 auto;
   padding: 13px 12px;
@@ -89,7 +97,8 @@ h3 { font-size: 28px; margin: .4em 0 }
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: 48px;
   padding: 0 16px;
   border: 0;
@@ -104,9 +113,13 @@ h3 { font-size: 28px; margin: .4em 0 }
   margin-inline-start: auto;
   color: var(--muted);
   font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .chapter-toggle::after {
   content: "";
+  flex: none;
   width: 8px;
   height: 8px;
   border: solid currentColor;
@@ -219,6 +232,12 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
   .exhibit-detail { min-height: 220px }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .anatomy-visual .exhibit-marker { width: 12px; height: 12px }
+}
+@media (max-width: 500px) {
+  .hero-controls { display: contents }
+  .hero-controls .motion-toggle { position: absolute; bottom: 13px; right: var(--gutter) }
+  .hero-controls .ambience-toggle { position: absolute; top: 14px; right: var(--gutter) }
+  .chapter-toggle:not([hidden]) { padding-inline: 12px 8px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
@@ -674,6 +693,9 @@ html[data-species-turn="reveal"]:not([data-species-wave])::after { animation: sp
   to { transform: perspective(1100px) translateX(calc(-112% * var(--leaf-side))) rotateY(calc(24deg * var(--leaf-side))); }
 }
 
+@property --crest-x { syntax: "<percentage>"; inherits: false; initial-value: 51%; }
+@property --crest-y { syntax: "<percentage>"; inherits: false; initial-value: 5%; }
+
 /* The wave sits above the viewport at rest so the crest clears even on tall screens. */
 html[data-species-turn][data-species-wave]::before,
 html[data-species-turn][data-species-wave]::after {
@@ -685,50 +707,53 @@ html[data-species-turn][data-species-wave]::after {
   clip-path: polygon(0 16%, 8% 17%, 15% 15%, 22% 12%, 28% 8%, 34% 5%, 39% 4%, 44% 5%, 49% 7%, 54% 10%, 61% 13%, 69% 14%, 78% 12%, 87% 10%, 94% 10%, 100% 12%, 100% 100%, 0 100%);
   clip-path: shape(
     from 0% 16%,
-    curve to 39% 4% with 14% 20% / 30% 3%,
-    curve to 69% 14% with 48% 4% / 57% 15%,
+    curve to var(--crest-x) var(--crest-y) with 14% 20% / calc(var(--crest-x) - 16%) calc(var(--crest-y) - 1%),
+    curve to 74% 15% with calc(var(--crest-x) + 12%) calc(var(--crest-y) - 1%) / 63% 16%,
     curve to 100% 12% with 80% 13% / 90% 7%,
     line to 100% 100%, line to 0% 100%, close
   );
-  will-change: transform, opacity;
+  will-change: transform, opacity, clip-path;
 }
 html[data-species-turn][data-species-wave]::before {
   z-index: 60;
-  top: calc(-27vh - clamp(7px, 1.2vw, 15px));
+  top: calc(-27vh - clamp(7px, 1vw, 12px));
   background:
-    repeating-linear-gradient(112deg, #a8e0e47a 0 2.5%, transparent 4% 7%),
+    url("assets/wave-light.webp") 50% 0 / 100% 60% no-repeat,
     linear-gradient(105deg, #408797, #d4f3f0 35%, #86c6ce 66%, #317288);
+  background-blend-mode: screen, normal;
 }
 html[data-species-turn][data-species-wave]::after {
   z-index: 61;
   background:
-    radial-gradient(ellipse at 41% 8%, #64bbca99, transparent 51%),
-    repeating-linear-gradient(155deg, #a0d9e50a 0 2%, transparent 4% 12%),
-    linear-gradient(172deg, #20748c, #0d3d54 44%, #091b2b 90%);
+    linear-gradient(174deg, #18516733 8%, #123c56a0 29%, #0b273ae8 62%, #081b2a 92%),
+    url("assets/wave-light.webp") 50% 0 / 100% 68% no-repeat,
+    linear-gradient(170deg, #1b687a, #0e354d 53%, #081c2b);
 }
 html[data-species-turn="cover"][data-species-wave]::before,
 html[data-species-turn="cover"][data-species-wave]::after {
-  animation: species-wave-cover 620ms cubic-bezier(.54,.08,.27,1) both;
+  animation: species-wave-cover 700ms cubic-bezier(.43,.05,.29,1) both;
 }
 html[data-species-turn="reveal"][data-species-wave="dive"]::before,
 html[data-species-turn="reveal"][data-species-wave="dive"]::after {
-  animation: species-wave-dive 640ms cubic-bezier(.28,.04,.32,1) both;
+  animation: species-wave-dive 750ms cubic-bezier(.28,.04,.32,1) both;
 }
 html[data-species-turn="reveal"][data-species-wave="surface"]::before,
 html[data-species-turn="reveal"][data-species-wave="surface"]::after {
-  animation: species-wave-surface 700ms cubic-bezier(.47,.05,.31,1) both;
+  animation: species-wave-surface 780ms cubic-bezier(.47,.05,.31,1) both;
 }
 @keyframes species-wave-cover {
-  from { transform: translateY(106%) rotate(-5deg) }
-  to { transform: none }
+  from { --crest-x: 25%; --crest-y: 11%; transform: translateY(103%) rotate(-6deg) }
+  57% { --crest-x: 42%; --crest-y: 2%; transform: translateY(36%) rotate(-1deg) }
+  to { --crest-x: 51%; --crest-y: 5%; transform: none }
 }
 @keyframes species-wave-dive {
-  from { transform: none; opacity: 1 }
-  to { transform: translateY(-12%) scale(1.035); opacity: 0 }
+  from { --crest-x: 51%; --crest-y: 5%; transform: none; opacity: 1 }
+  to { --crest-x: 61%; --crest-y: 9%; transform: translateY(-14%) scale(1.045); opacity: 0 }
 }
 @keyframes species-wave-surface {
-  from { transform: none }
-  to { transform: translateY(106%) rotate(4deg) }
+  from { --crest-x: 51%; --crest-y: 5%; transform: none }
+  56% { --crest-x: 58%; --crest-y: 7%; transform: translateY(66%) rotate(2deg) }
+  to { --crest-x: 61%; --crest-y: 11%; transform: translateY(106%) rotate(4deg) }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-species-turn]::after, html[data-species-wave]::before { display: none }

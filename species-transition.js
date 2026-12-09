@@ -7,8 +7,8 @@
 
   const transitions = {
     page: { cover: ["species-turn-cover", 490], reveal: ["species-turn-reveal", 590] },
-    dive: { cover: ["species-wave-cover", 780], reveal: ["species-wave-dive", 790] },
-    surface: { cover: ["species-wave-cover", 780], reveal: ["species-wave-surface", 850] },
+    dive: { cover: ["species-wave-cover", 860], reveal: ["species-wave-dive", 910] },
+    surface: { cover: ["species-wave-cover", 860], reveal: ["species-wave-surface", 940] },
   };
 
   function motionAllowed() {
@@ -98,6 +98,7 @@
 
     event.preventDefault();
     leaving = true;
+    document.dispatchEvent(new Event("pw:exhibit-leaving"));
     prepareTransition(direction, effect);
     cancelDeparture = afterAnimation(...transitions[effect].cover, () => location.assign(destination.href));
     root.dataset.speciesTurn = "cover";
