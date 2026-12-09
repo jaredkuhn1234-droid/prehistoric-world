@@ -7,6 +7,7 @@
   <title>Triceratops horridus | Prehistoric World</title>
   <link rel="stylesheet" href="style.css?v=0.12.1">
   <link rel="stylesheet" href="guided-tour.css?v=0.12.1">
+  <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
   <script src="species-transition.js?v=0.10.1"></script>
 </head>
 <body class="species-page triceratops-page">
@@ -38,6 +39,7 @@
       <a href="#trike-tour">3D skeleton</a>
       <a href="#trike-fossil">The skull</a>
       <a href="#trike-frill-evidence">Frill injury</a>
+      <a href="#hell-creek">Hell Creek</a>
       <a href="#trike-life">Life &amp; habitat</a>
       <a href="#trike-geography">Fossil sites</a>
       <a href="#trike-scale">Size comparison</a>
@@ -205,6 +207,21 @@
         <figcaption>The opening in Big John’s frill. <a href="https://doi.org/10.1038/s41598-022-08033-2">D’Anastasio and colleagues</a> · Cropped to panel c · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
       </figure>
     </section>
+    <section id="hell-creek" class="field-exhibit" data-field-start="forest">
+      <div class="field-intro">
+        <span class="eyebrow">Hell Creek Formation · Late Cretaceous</span>
+        <h2>Along the river</h2>
+        <p>Explore a floodplain from the last part of the Cretaceous. Choose a landmark to see the fossil and rock evidence behind the scene.</p>
+      </div>
+      <figure class="field-landscape">
+        <div class="field-window">
+          <img class="field-scene" src="assets/hell-creek-river-1440.webp" srcset="assets/hell-creek-river-720.webp 720w, assets/hell-creek-river-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1320px) calc(100vw - 48px), 1272px" alt="Reconstructed river bend with a wooded bank, ferns and exposed sand bars" width="1440" height="960" loading="lazy">
+          <div class="field-hotspots" role="group" aria-label="Hell Creek landmarks" hidden></div>
+        </div>
+        <figcaption>Speculative landscape reconstruction. The landmarks connect evidence from several fossil sites.</figcaption>
+      </figure>
+      <noscript><p>Read the <a href="https://doi.org/10.1371/journal.pone.0016574">published census of Hell Creek dinosaurs</a>.</p></noscript>
+    </section>
     <section id="trike-life">
       <span class="eyebrow">Life &amp; habitat</span>
       <h2>A life on the floodplain</h2>
@@ -221,14 +238,10 @@
           <a href="https://doi.org/10.1126/sciadv.1500052">Erickson and colleagues · Triceratops teeth</a>
         </article>
         <article>
-          <h3>Evolution in the rock record</h3>
-          <p>In a measured Hell Creek Formation sample from Montana, <i>T. horridus</i> occurs lower in the sequence and <i>T. prorsus</i> higher. Intermediate features in some skulls support evolutionary change within the genus.</p>
-          <a href="https://doi.org/10.1073/pnas.1313334111">Scannella and colleagues · Hell Creek skulls</a>
-        </article>
-        <article>
           <h3>Contemporaries</h3>
           <p>A fossil census from the Hell Creek Formation recorded Triceratops alongside <i>Tyrannosaurus</i>, the duck-billed <i>Edmontosaurus</i> and the smaller plant eater <i>Thescelosaurus</i>. Their bones occur in river deposits and floodplain sediments.</p>
           <a href="https://doi.org/10.1371/journal.pone.0016574">Horner and colleagues · Hell Creek dinosaur census</a>
+          <p><a href="#hell-creek">Explore their shared habitat</a></p>
         </article>
         <article id="trike-growth">
           <h3>Growth</h3>
@@ -240,22 +253,32 @@
           <p>Scannella and Horner proposed that Torosaurus, with its long frill pierced by two openings, represents a very mature Triceratops. Longrich and Field found immature Torosaurus specimens and skull features that support keeping the genera separate.</p>
           <a href="https://doi.org/10.1080/02724634.2010.483632">Growth hypothesis</a> · <a href="https://doi.org/10.1371/journal.pone.0032623">Evidence for separate genera</a>
         </article>
-        <article>
-          <h3>Discovery and naming</h3>
-          <p>Othniel Charles Marsh initially identified a pair of fossil horn cores as belonging to a giant bison. More complete skull material helped establish <i>Triceratops horridus</i>, which Marsh named in 1889.</p>
-          <a href="https://www.nhm.ac.uk/discover/dino-directory/triceratops.html">Natural History Museum · Naming Triceratops</a>
-        </article>
-        <article>
-          <h3>Life history gaps</h3>
-          <p>Adult and juvenile skulls document growth. Individual lifespan, nesting habits, parental care and the social behavior of <i>T. horridus</i> remain uncertain.</p>
-          <a href="https://doi.org/10.1098/rspb.2006.3643">Horner and Goodwin · Preserved growth stages</a>
-        </article>
-        <article>
-          <h3>Extinction</h3>
-          <p>Triceratops disappears at the end of the Cretaceous, about 66 million years ago. Evidence from Chicxulub and sediments around the world ties the asteroid impact to the mass extinction that ended the age of non-avian dinosaurs.</p>
-          <a href="https://doi.org/10.1126/science.1177265">Schulte and colleagues · The end-Cretaceous extinction</a>
-        </article>
       </div>
+      <details class="life-research">
+        <summary>Read more about Triceratops</summary>
+        <div class="species-notes">
+          <article>
+            <h3>Evolution in the rock record</h3>
+            <p>In a measured Hell Creek Formation sample from Montana, <i>T. horridus</i> occurs lower in the sequence and <i>T. prorsus</i> higher. Intermediate features in some skulls support evolutionary change within the genus.</p>
+            <a href="https://doi.org/10.1073/pnas.1313334111">Scannella and colleagues · Hell Creek skulls</a>
+          </article>
+          <article>
+            <h3>Discovery and naming</h3>
+            <p>Othniel Charles Marsh initially identified a pair of fossil horn cores as belonging to a giant bison. More complete skull material helped establish <i>Triceratops horridus</i>, which Marsh named in 1889.</p>
+            <a href="https://www.nhm.ac.uk/discover/dino-directory/triceratops.html">Natural History Museum · Naming Triceratops</a>
+          </article>
+          <article>
+            <h3>Life history gaps</h3>
+            <p>Adult and juvenile skulls document growth. Individual lifespan, nesting habits, parental care and the social behavior of <i>T. horridus</i> remain uncertain.</p>
+            <a href="https://doi.org/10.1098/rspb.2006.3643">Horner and Goodwin · Preserved growth stages</a>
+          </article>
+          <article>
+            <h3>Extinction</h3>
+            <p>Triceratops disappears at the end of the Cretaceous, about 66 million years ago. Evidence from Chicxulub and sediments around the world ties the asteroid impact to the mass extinction that ended the age of non-avian dinosaurs.</p>
+            <a href="https://doi.org/10.1126/science.1177265">Schulte and colleagues · The end-Cretaceous extinction</a>
+          </article>
+        </div>
+      </details>
     </section>
     <section id="trike-geography" class="fossil-atlas">
       <span class="eyebrow">Fossil geography</span>
@@ -302,6 +325,7 @@
   <script src="navigation.js?v=0.7.0" defer></script>
   <script src="skeleton-tour.js?v=0.12.0" type="module"></script>
   <script src="guided-tour.js?v=0.12.0" type="module"></script>
+  <script src="field-exhibit.js?v=0.13.0" type="module"></script>
   <script src="triceratops.js?v=0.12.0" type="module"></script>
 </body>
 </html>

@@ -58,6 +58,10 @@ Run `node scripts/guided-tour-smoke.cjs` with the local server running to check 
 
 ### Cretaceous collection and atlas
 
+- The Hell Creek field exhibit uses the same four interactive landmarks on both species pages. The scene is an original speculative reconstruction. Each landmark cites a published study and identifies the fossil photograph separately.
+- The leaf photograph is [Liriodendrites bradacii (HC166) by TyRex Paleobotany](https://commons.wikimedia.org/wiki/File:Liriodendrites_bradacii_(HC166).jpg), resized under CC BY-SA 4.0. The turtle shell photograph is [from Figure 2 of Joyce and Lyson](https://pmc.ncbi.nlm.nih.gov/articles/PMC5733369/#fig-2), cropped to the photographs and reused under CC BY 4.0. SUE's skull and the isolated T. rex tooth reuse the existing credited anatomy photographs.
+- Run `node scripts/field-exhibit-smoke.cjs` against the local server to check the landmarks, evidence, and expandable research on phones and desktop.
+
 - The collection links to the T. rex and Triceratops exhibits defined in `data/creatures.js`. The scale chart uses 50 SVG units per metre for both animals and the human reference.
 - The Triceratops page uses original generated entrance artwork, licensed fossil photographs, and a public-domain outline adapted from Slate Weasel. Its map pins use the precision published by each institution, ranging from country subdivision to county. The exhibit credits the original sources.
 - The fossil atlas uses modern regional markers with published specimen references. The optional rock layer is a generalized crop of the [USGS State Geologic Map Compilation](https://doi.org/10.5066/F7WH2N65), restricted to units named exactly Hell Creek Formation or Lance Formation. Rebuild it with the countries, borders, and SGMC GeoJSON files as the three arguments to `scripts/build-map.py`.
