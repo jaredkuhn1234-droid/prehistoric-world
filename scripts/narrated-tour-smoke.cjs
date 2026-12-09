@@ -45,7 +45,7 @@ async function checkDesktop(browser) {
     await page.goto(base);
     const audio = page.locator(".guide-stage audio");
     assert.equal(files.size, 0);
-    await page.getByRole("link", { name: "Take the guided tour" }).click();
+    await page.getByRole("link", { name: "Start the narrated tour" }).click();
     await page.waitForFunction(() => {
       const audio = document.querySelector(".guide-stage audio");
       return audio.currentTime > .1 && !audio.paused && !audio.muted;
@@ -137,13 +137,15 @@ async function checkAudioError(browser) {
   try {
     await page.route("**/assets/narration/*.mp3", route => route.abort());
     await page.goto(base);
-    await page.getByRole("link", { name: "Take the guided tour" }).click();
+    await page.getByRole("link", { name: "Start the narrated tour" }).click();
     await page.getByText("Audio is unavailable. The tour is continuing silently.").waitFor();
     await page.getByRole("button", { name: "Stop tour", exact: true }).waitFor();
     await page.locator(".guide-chapters").getByRole("link", { name: "Skull", exact: true }).click();
     await expectStop(page, "rex-tour-skull");
     await page.locator("#rex-tour-skull .fossil-photo img").evaluate(img => img.decode());
-    console.log("Silent movement and the evidence remain usable after an audio failure");
+    await page.getByRole("button", { name: "Stop tour", exact: true }).click();
+    await page.getByText("Audio is unavailable. The tour is continuing silently.").waitFor({ state: "hidden" });
+    console.log("The silent tour and fossil evidence work after an audio failure. Stopping clears the notice.");
   } finally {
     await page.close();
   }

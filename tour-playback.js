@@ -37,6 +37,7 @@ export function createTourPlayback(audio, track, cues, { onCue, onState, onError
     request++;
     clearClock();
     audio.pause();
+    onError("");
     report(finished);
   }
 

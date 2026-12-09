@@ -28,7 +28,7 @@ async function checkDesktop(browser) {
     await page.goto(base);
     await page.locator(".book-intro").waitFor({ state: "hidden" });
     assert.equal(requests, 0);
-    const entrance = page.getByRole("link", { name: "Explore the skeleton" });
+    const entrance = page.getByRole("link", { name: "Rotate the skeleton yourself" });
     await entrance.click();
     const inspector = page.getByRole("dialog");
     const stage = inspector.locator(".skeleton-tour-stage");
@@ -112,7 +112,7 @@ async function checkMobile(browser, width) {
   });
   try {
     await page.goto(url);
-    await page.getByRole("button", { name: "Open free 3D viewer" }).tap();
+    await page.getByRole("button", { name: "Open interactive 3D viewer" }).tap();
     const inspector = page.getByRole("dialog");
     const stage = inspector.locator(".skeleton-tour-stage");
     const viewer = stage.locator("model-viewer");
@@ -190,7 +190,7 @@ async function checkFallback(browser) {
   try {
     await page.route("**/amnh-5027.glb", route => route.abort());
     await page.goto(url);
-    await page.getByRole("button", { name: "Open free 3D viewer" }).click();
+    await page.getByRole("button", { name: "Open interactive 3D viewer" }).click();
     await page.getByRole("button", { name: "Retry 3D scan" }).waitFor();
     await page.locator("#skeleton-tour-regions").getByRole("button", { name: "Forelimbs" }).click();
     assert.equal(await page.locator("#skeleton-tour-detail h3").textContent(), "Forelimbs");
@@ -236,7 +236,7 @@ async function checkHatcher(browser, width) {
       await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/hatcher-map-" + width + ".png" });
     }
 
-    const open = page.getByRole("button", { name: "Open free 3D viewer" });
+    const open = page.getByRole("button", { name: "Open interactive 3D viewer" });
     await page.getByRole("navigation", { name: "Triceratops chapters" }).getByRole("link", { name: "3D skeleton", exact: true }).click();
     await page.waitForURL("**/triceratops.html#trike-tour");
     await open.click();
