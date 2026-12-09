@@ -1,5 +1,5 @@
 <!doctype html><html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.12.1"><link rel="stylesheet" href="guided-tour.css?v=0.14.0">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.12.1"><link rel="stylesheet" href="guided-tour.css?v=0.15.0">
 <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
 <script src="species-transition.js?v=0.10.1"></script>
 </head>
@@ -25,7 +25,7 @@
     <div>
       <span class="eyebrow">Guided skeleton tour</span>
       <h2>From skull to tail</h2>
-      <p class="section-intro">Scroll to follow the camera along the mounted skeleton. At each stop, compare the mount with a fossil photograph. Choose <strong>Play tour</strong> for narration.</p>
+      <p class="section-intro">Scroll to follow the camera along the mounted skeleton. At each stop, compare the mount with a fossil photograph. The tour starts as you enter. Use <strong>Mute</strong> or <strong>Stop tour</strong> at any point.</p>
     </div>
     <button type="button" id="load-skeleton-tour" aria-haspopup="dialog">Open free 3D viewer</button>
   </header>
@@ -38,9 +38,10 @@
       <div class="guide-controls">
         <select class="guide-stop-picker" aria-label="Jump to an anatomy stop" hidden></select>
         <p class="guide-status" role="status"></p>
-        <button type="button" id="enable-guide-camera" hidden>Start guided 3D</button>
-        <button type="button" id="guide-camera-mode" hidden>Rotate freely</button>
+        <button type="button" id="enable-guide-camera" hidden>Start 3D</button>
+        <button type="button" id="guide-camera-mode" aria-label="Rotate freely" hidden><span class="guide-mode-label">Rotate freely</span><span class="guide-mode-short" aria-hidden="true">Rotate</span></button>
         <button type="button" id="guide-narration-button" hidden>Play tour</button>
+        <button type="button" id="guide-mute-button" hidden>Mute</button>
         <audio preload="none" hidden></audio>
         <p class="guide-narration-status" role="status"></p>
       </div>
@@ -275,13 +276,13 @@
 <section id="timeline" class="panel"><span class="eyebrow">Deep time</span><h2>The age of dinosaurs</h2><div class="timeline" aria-label="Mesozoic timeline; highlighted end marks T. rex range"><i></i></div><div class="periods"><button data-period="triassic">Triassic</button><button data-period="jurassic">Jurassic</button><button data-period="cretaceous" aria-pressed="true">Cretaceous</button></div><p id="period-detail" aria-live="polite"></p></section>
 <section id="collection"><h2>Creature encyclopedia</h2><label for="search">Search the collection</label><input id="search" type="search" placeholder="Species, period, diet…"><p id="count" aria-live="polite"></p><div id="results"></div></section>
 <section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol></section></main>
-<footer>Prehistoric World · Prototype 0.14.0 · Independent educational project</footer>
+<footer>Prehistoric World · Prototype 0.15.0 · Independent educational project</footer>
 <script src="app.js?v=0.10.1" type="module"></script>
 <script src="navigation.js?v=0.7.0" defer></script>
 <script src="exhibit.js?v=0.10.2" type="module"></script>
 <script src="entrance.js?v=0.10.1" defer></script>
 <script src="fossil-viewer.js?v=0.8.0" type="module"></script>
 <script src="skeleton-tour.js?v=0.12.0" type="module"></script>
-<script src="guided-tour.js?v=0.14.0" type="module"></script>
+<script src="guided-tour.js?v=0.15.0" type="module"></script>
 <script src="field-exhibit.js?v=0.13.0" type="module"></script>
 </body></html>

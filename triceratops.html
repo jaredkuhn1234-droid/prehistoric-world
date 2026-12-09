@@ -6,7 +6,7 @@
   <meta name="description" content="Orbit the Smithsonian’s Triceratops skeleton in 3D and explore fossil evidence, anatomy and where Triceratops horridus lived.">
   <title>Triceratops horridus | Prehistoric World</title>
   <link rel="stylesheet" href="style.css?v=0.12.1">
-  <link rel="stylesheet" href="guided-tour.css?v=0.14.0">
+  <link rel="stylesheet" href="guided-tour.css?v=0.15.0">
   <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
   <script src="species-transition.js?v=0.10.1"></script>
 </head>
@@ -50,7 +50,7 @@
         <div>
           <span class="eyebrow">Guided skeleton tour</span>
           <h2>Meet Hatcher in 3D</h2>
-          <p class="section-intro">Scroll from horns to tail on the Smithsonian’s Triceratops mount. Photographs at the stops show what original fossils reveal. Choose <strong>Play tour</strong> for narration.</p>
+          <p class="section-intro">Scroll from horns to tail on the Smithsonian’s Triceratops mount. Photographs at the stops show what original fossils reveal. The tour starts as you enter. Use <strong>Mute</strong> or <strong>Stop tour</strong> at any point.</p>
         </div>
         <button type="button" id="load-skeleton-tour" aria-haspopup="dialog">Open free 3D viewer</button>
       </header>
@@ -63,9 +63,10 @@
           <div class="guide-controls">
             <select class="guide-stop-picker" aria-label="Jump to an anatomy stop" hidden></select>
             <p class="guide-status" role="status"></p>
-            <button type="button" id="enable-guide-camera" hidden>Start guided 3D</button>
-            <button type="button" id="guide-camera-mode" hidden>Rotate freely</button>
+            <button type="button" id="enable-guide-camera" hidden>Start 3D</button>
+            <button type="button" id="guide-camera-mode" aria-label="Rotate freely" hidden><span class="guide-mode-label">Rotate freely</span><span class="guide-mode-short" aria-hidden="true">Rotate</span></button>
             <button type="button" id="guide-narration-button" hidden>Play tour</button>
+            <button type="button" id="guide-mute-button" hidden>Mute</button>
             <audio preload="none" hidden></audio>
             <p class="guide-narration-status" role="status"></p>
           </div>
@@ -75,8 +76,8 @@
             <a href="#hatcher-frill">Frill</a>
             <a href="#hatcher-beak">Beak</a>
             <a href="#hatcher-ribs">Ribs</a>
-            <a href="#hatcher-arms">Forelimbs</a>
-            <a href="#hatcher-legs">Hindlimbs</a>
+            <a href="#hatcher-arms">Arms</a>
+            <a href="#hatcher-legs">Legs</a>
             <a href="#hatcher-tail">Tail</a>
           </nav>
         </div>
@@ -327,7 +328,7 @@
   <footer>Prehistoric World · Triceratops horridus · Independent educational project</footer>
   <script src="navigation.js?v=0.7.0" defer></script>
   <script src="skeleton-tour.js?v=0.12.0" type="module"></script>
-  <script src="guided-tour.js?v=0.14.0" type="module"></script>
+  <script src="guided-tour.js?v=0.15.0" type="module"></script>
   <script src="field-exhibit.js?v=0.13.0" type="module"></script>
   <script src="triceratops.js?v=0.12.0" type="module"></script>
 </body>
