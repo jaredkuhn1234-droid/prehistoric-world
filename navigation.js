@@ -2,12 +2,12 @@ const motionButton = document.querySelector(".motion-toggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const hero = document.querySelector(".hero");
 const progress = document.querySelector(".read-progress");
-const chapters = Array.from(document.querySelectorAll("main > section[id]"));
 const chapterNav = document.querySelector(".chapter-nav");
 const chapterToggle = chapterNav.querySelector(".chapter-toggle");
 const chapterList = chapterNav.querySelector(".chapter-links");
 const chapterCurrent = chapterToggle.querySelector(".chapter-current");
 const chapterLinks = Array.from(chapterList.querySelectorAll("a"));
+const chapters = chapterLinks.map(link => document.getElementById(link.hash.slice(1)));
 const compactChapters = matchMedia("(max-width: 1000px)");
 let queued = false;
 let activeChapter;
@@ -70,7 +70,7 @@ function connectChapterLink(link, chapter) {
 }
 
 chapterLinks.forEach((link, index) => {
-  const chapter = document.getElementById(link.hash.slice(1));
+  const chapter = chapters[index];
   connectChapterLink(link, chapter);
   if (index === 0) return;
 
@@ -82,7 +82,7 @@ chapterLinks.forEach((link, index) => {
   label.textContent = "Next chapter";
   title.textContent = link.dataset.nextLabel || link.textContent;
   next.append(label, title);
-  document.getElementById(chapterLinks[index - 1].hash.slice(1)).append(next);
+  chapters[index - 1].append(next);
   connectChapterLink(next, chapter);
 });
 

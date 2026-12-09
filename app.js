@@ -1,4 +1,4 @@
-import { creatures } from "./data/creatures.js?v=0.10.0";
+import { creatures } from "./data/creatures.js?v=0.19.0";
 
 const [rex, triceratops] = creatures;
 const search = document.querySelector("#search");

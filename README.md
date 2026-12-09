@@ -1,12 +1,12 @@
 # Prehistoric World
 
-An independent digital museum of prehistoric life, hosted on GitHub Pages. The collection features *Tyrannosaurus rex* and *Triceratops horridus*. The site uses static HTML, CSS and JavaScript with no paid services.
+An independent digital museum of prehistoric life, hosted on GitHub Pages. The collection features *Tyrannosaurus rex*, *Triceratops horridus*, and *Mosasaurus*. The site uses static HTML, CSS and JavaScript with no paid services.
 
 ## Local development
 
 Run `python3 -m http.server 3000` from the repository root and open http://localhost:3000/. An HTTP server is required for the browser’s JavaScript modules.
 
-The catalog lives in `data/creatures.js`. T. rex anatomy and localities live in `data/trex-exhibit.js`, with part-specific fossil examples in `data/trex-fossils.js`. The Triceratops localities live in `triceratops.js`. Both exhibits use `specimen-map.js` for map controls, `skeleton-tour.js` for the full-screen tour, and `fossil-evidence.js` for evidence captions and credits.
+The catalog lives in `data/creatures.js`. T. rex anatomy and localities live in `data/trex-exhibit.js`, with part-specific fossil examples in `data/trex-fossils.js`. The Triceratops localities live in `triceratops.js`. Both land exhibits use `specimen-map.js` for map controls, `skeleton-tour.js` for the full-screen tour, and `fossil-evidence.js` for evidence captions and credits.
 
 ## Browser checks
 
@@ -88,3 +88,13 @@ Both exhibit pages use the same chapter navigation. On narrow screens, the **Cha
 ### Standard for new species exhibits
 
 Use the T. rex and Triceratops pages as references for a sourced account of classification, anatomy, size, feeding, habitat, growth, fossil discoveries and open scientific questions. Distinguish photographs of fossils from reconstructions, estimates and hypotheses. Where a documented, reusable 3D model exists, give it anatomy stops paired with specimen evidence and a labeled static fallback. Test the page and interactive features at desktop and phone widths.
+
+## Land and marine exhibits
+
+The entrance links to the T. rex and Triceratops exhibits and opens the existing shared scale comparison. The **Marine exhibits** link leads to `mosasaurus.html`, which links back to the land exhibits. The catalog search includes Mosasaurus.
+
+Big John’s investigation pairs the existing opening photograph with [D’Anastasio et al., Figure 3b](https://www.nature.com/articles/s41598-022-08033-2/figures/3), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site displays panel b of the resized composite, with its arrows and scale bar. The intact comparison uses [Chris Woodrich’s photograph of a Royal Tyrrell Museum skull cast](https://commons.wikimedia.org/wiki/File:Triceratops_horridus_(TMP_1982.006.0001,_skull),_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg), resized under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The exhibit distinguishes the healing evidence from the proposed horn strike.
+
+The marine entrance is an original speculative reconstruction. The locally hosted tooth is [EDDyLab’s scan of ULg PA 25119a_020](https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8), available under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The GLB comes from [Objaverse](https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-091/1df3db41a81449838334070de82fafc8.glb). The site keeps the scan geometry and converts its legacy material to glTF metallic-roughness using the source diffuse color and inverted glossiness. The still preview is from the same scan and uses the same license. Ghedoghedo’s [jaw photograph](https://commons.wikimedia.org/wiki/File:Mosasaurus_hoffmannii_-_jaw.jpg) is resized under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The [historic Maastricht engraving](https://commons.wikimedia.org/wiki/File:Mosasaurus_Paris_-_Faujas_de_Saint-Fond.png) is in the public domain.
+
+Run `node scripts/land-and-sea-smoke.cjs` against the local server to test the exhibit entrance, both directions of the land and marine links, the frill evidence and map handoff, and the local tooth viewer at desktop and phone widths.

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dive into a Late Cretaceous sea and rotate a real Mosasaurus hoffmannii tooth fossil in 3D.">
+  <title>Mosasaurus | Prehistoric World</title>
+  <link rel="stylesheet" href="style.css?v=0.17.0">
+  <link rel="stylesheet" href="museum.css?v=0.19.0">
+  <link rel="stylesheet" href="mosasaurus.css?v=0.19.0">
+  <script src="species-transition.js?v=0.10.1"></script>
+</head>
+<body class="species-page marine-page">
+  <a class="skip-link" href="#marine-fossil">Skip to the exhibit</a>
+  <div class="read-progress" aria-hidden="true"></div>
+  <header>
+    <strong><a href="./">PREHISTORIC WORLD</a> <small> / DIGITAL MUSEUM</small></strong>
+    <nav aria-label="Museum">
+      <a class="marine-switch" href="./#explore-exhibits" data-species-link="backward">Land exhibits</a>
+      <a href="./" data-species-link="backward">T. rex</a>
+      <a href="triceratops.html" data-species-link="backward">Triceratops</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero marine-hero">
+      <picture class="hero-scene" aria-hidden="true">
+        <source media="(max-width: 700px)" srcset="assets/mosasaurus-current-mobile.webp">
+        <img src="assets/mosasaurus-current.webp" width="1672" height="941" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero-copy">
+        <span class="eyebrow">Marine exhibits · Late Cretaceous</span>
+        <h1><i>Mosasaurus</i></h1>
+        <p>An air-breathing reptile that hunted in the seas while dinosaurs walked on land.</p>
+        <a class="cta" href="#marine-fossil">Examine a fossil tooth <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="scene-credit" href="#marine-sources">Speculative life reconstruction</a>
+      <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+    </section>
+    <nav class="chapter-nav" aria-label="Marine chapters">
+      <button type="button" class="chapter-toggle" aria-controls="chapter-links" aria-expanded="false" hidden>
+        <span>Chapters</span><span class="chapter-current"></span>
+      </button>
+      <div class="chapter-links" id="chapter-links">
+        <a href="#marine-fossil">Fossil tooth</a>
+        <a href="#marine-life" data-next-label="See how mosasaurs moved and fed">Life at sea</a>
+        <a href="#marine-discovery" data-next-label="Follow the fossils to Europe">Fossil discoveries</a>
+        <a href="#marine-sources" data-next-label="Follow the research">Research</a>
+      </div>
+    </nav>
+
+    <section id="marine-fossil">
+      <span class="eyebrow">Fossil evidence · Université de Liège</span>
+      <h2>A tooth built to grip</h2>
+      <div class="marine-columns">
+        <div>
+          <div id="marine-tooth-stage" class="fossil-viewer-stage marine-tooth-stage">
+            <div class="fossil-viewer-poster">
+              <img src="assets/models/mosasaurus-tooth-poster.webp" width="1120" height="630" loading="lazy" alt="Digital scan of a curved Mosasaurus hoffmannii tooth crown, tapering to a pointed tip">
+              <button type="button" id="load-marine-tooth" hidden>Rotate the tooth in 3D</button>
+            </div>
+            <button type="button" class="fossil-reset" hidden>Reset view</button>
+          </div>
+          <p id="marine-tooth-status" class="marine-tooth-status" role="status"></p>
+          <p class="visual-credit"><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Scan and preview by EDDyLab, Université de Liège</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+        </div>
+        <div>
+          <span class="eyebrow">ULg PA 25119a_020 · Tooth crown</span>
+          <h3><i>Mosasaurus hoffmannii</i></h3>
+          <p>This pointed, slightly curved crown comes from a large mosasaur that lived in seas near what is now eastern Belgium. Look at its pointed tip and broad base. The crown is the exposed part of the tooth. The scan represents this fossil as preserved.</p>
+          <p>The tip and cutting edges help explain how mosasaurs could seize prey. A single tooth leaves the identity of that animal’s last meal unknown.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="marine-life" class="panel">
+      <span class="eyebrow">Life at sea</span>
+      <h2>Built for the water</h2>
+      <div class="marine-columns">
+        <figure class="marine-figure">
+          <img src="assets/fossils/mosasaurus-maastricht-jaw.webp" width="1000" height="606" loading="lazy" alt="A row of pointed Mosasaurus hoffmannii teeth preserved in a fossil jaw on display in Maastricht">
+          <figcaption><i>Mosasaurus hoffmannii</i> jaw from the Natural History Museum Maastricht display. <a href="https://commons.wikimedia.org/wiki/File:Mosasaurus_hoffmannii_-_jaw.jpg">Ghedoghedo</a> · Resized · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+        </figure>
+        <div>
+          <h3>Jaws full of pointed teeth</h3>
+          <p>Rows of pointed teeth line the jaw. Skull and jaw bones preserve the shape of this feeding equipment. <a href="https://doi.org/10.1017/S0016756816000236">Street and Caldwell · Skull anatomy</a></p>
+          <h3>A swimmer that surfaced for air</h3>
+          <p>Mosasaurs were squamates, part of the reptile group that includes living lizards and snakes. Four limbs became paddles, and a powerful tail drove swimming. A fossil of the related mosasaur <i>Prognathodon</i> preserves the outline of a two-lobed tail fin. That specimen informs reconstructions of large mosasaurs. <a href="https://doi.org/10.1038/ncomms3423">Lindgren and colleagues · Fossil tail evidence</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="marine-discovery" class="panel">
+      <span class="eyebrow">Fossil discoveries</span>
+      <h2>From sea to stone</h2>
+      <div class="marine-columns">
+        <figure class="marine-figure historic-figure">
+          <img src="assets/fossils/mosasaurus-historic-engraving.webp" width="670" height="495" loading="lazy" alt="Historic engraving of the famous Maastricht Mosasaurus fossil with teeth and jaw bones in a block of stone">
+          <figcaption>The Maastricht skull illustrated by Faujas de Saint-Fond and collaborators. <a href="https://commons.wikimedia.org/wiki/File:Mosasaurus_Paris_-_Faujas_de_Saint-Fond.png">Historic engraving · Public domain</a></figcaption>
+        </figure>
+        <div>
+          <h3>Maastricht, Netherlands</h3>
+          <p>A skull discovered near Maastricht in the late 1700s helped establish the identity of <i>Mosasaurus hoffmannii</i>. The specimen, MNHN AC 9648, is held at the Muséum national d’Histoire naturelle in Paris. <a href="https://doi.org/10.1017/S0016756816000236">Street and Caldwell · Specimen history</a></p>
+          <h3>Liège region, Belgium</h3>
+          <p>The tooth in the 3D exhibit comes from the region around modern Liège. The museum dates the animal to more than 67 million years ago, when marine reptiles lived in the seas covering the area. <a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Université de Liège · Tooth record</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="marine-sources">
+      <h2>Research and credits</h2>
+      <ul class="species-sources">
+        <li><a href="https://doi.org/10.1017/S0016756816000236">Street and Caldwell · Redescription of Mosasaurus hoffmannii</a></li>
+        <li><a href="https://doi.org/10.1038/ncomms3423">Lindgren and colleagues · A fossil tail fin in a related mosasaur</a></li>
+        <li><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Université de Liège · Specimen and source model</a></li>
+      </ul>
+      <p>The underwater entrance is an original speculative life reconstruction. Coloration, soft tissues, and the scene are interpretive.</p>
+      <a class="chapter-next" href="./#explore-exhibits" data-species-link="backward"><span>Explore more</span><strong>Return to land exhibits</strong></a>
+    </section>
+  </main>
+  <footer>Prehistoric World · Marine exhibits · Independent educational project</footer>
+  <script src="marine-tooth.js?v=0.19.0" type="module"></script>
+  <script src="navigation.js?v=0.19.0" type="module"></script>
+</body>
+</html>
