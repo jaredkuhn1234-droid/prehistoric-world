@@ -28,4 +28,14 @@ export const creatures = [
     url: "triceratops.html",
     thumbnail: "assets/triceratops-floodplain-mobile.webp",
   },
+  {
+    id: "mosasaurus",
+    name: "Mosasaurus",
+    alias: "Mosasaurus hoffmannii mosasaur marine reptile aquatic",
+    period: "Late Cretaceous",
+    diet: "Carnivore",
+    region: "Marine",
+    url: "mosasaurus.html",
+    thumbnail: "assets/mosasaurus-current-mobile.webp",
+  },
 ];

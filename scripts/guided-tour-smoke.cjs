@@ -213,7 +213,7 @@ async function checkHatcher(browser, width) {
     await frill.getByRole("link", { name: "Follow the evidence from Big John’s injury" }).click();
     await page.waitForURL("**/triceratops.html#trike-frill-evidence");
     const story = page.locator("#trike-frill-evidence");
-    await story.locator("img").evaluate(img => img.decode());
+    await story.locator("[data-evidence-view=opening] img").evaluate(img => img.decode());
     await snapshot(page, "big-john-story-" + width);
     await story.getByRole("link", { name: "Locate Big John on the map" }).click();
     await page.waitForURL("**/triceratops.html#trike-geography");

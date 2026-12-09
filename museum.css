@@ -1,0 +1,62 @@
+.marine-switch { color: #a1dbe0; font-weight: 650 }
+.marine-switch:hover { color: #d9fbff }
+.museum-explore {
+  padding-block: clamp(16px, 4vw, 35px);
+  border-block: 1px solid var(--rule);
+}
+main > .museum-explore:not(.hero) { margin-block: clamp(22px, 4vw, 50px) }
+.museum-explore-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 12px }
+.museum-explore-heading h2 { margin: 0; font-size: clamp(29px, 4.4vw, 48px) }
+.museum-explore-heading a { text-underline-offset: 4px }
+.land-exhibits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px }
+.land-exhibits a {
+  display: grid;
+  grid-template-columns: clamp(72px, 15vw, 152px) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.land-exhibits a:hover strong { text-decoration: underline; text-underline-offset: 4px }
+.land-exhibits img { display: block; width: 100%; height: auto; aspect-ratio: 1.4; object-fit: cover; object-position: 50% 35% }
+.land-exhibits a:first-child img { object-position: 50% 20% }
+.land-exhibits strong { display: block; font: clamp(21px, 3vw, 31px)/1.1 Georgia, serif }
+.land-exhibits small { display: block; margin-top: 4px; font-size: 13px }
+.museum-compare { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; text-underline-offset: 4px }
+
+.frill-investigation {
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(24px, 5vw, 55px);
+}
+.frill-investigation h2 { max-width: 780px }
+.evidence-controls { margin-block: 18px }
+.evidence-controls button { min-height: 44px }
+.evidence-view:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 42px);
+  align-items: start;
+}
+.evidence-view + .evidence-view:not([hidden]) { margin-top: 22px }
+.evidence-view[hidden] + .evidence-view:not([hidden]) { margin-top: 0 }
+.evidence-view figure { margin: 0 }
+.evidence-view h3 { margin: 0 0 8px }
+.evidence-view p { margin: 0 0 12px }
+.evidence-image { display: grid; place-items: center; aspect-ratio: 1.5; overflow: hidden; background: #151613; border: 1px solid var(--rule) }
+.evidence-image img { display: block; width: 100%; height: 100%; object-fit: contain; min-height: 0 }
+.evidence-view figcaption { color: var(--muted); font-size: 13px; margin-top: 6px }
+/* Show panel b of the published composite with its original arrows and scale bar. */
+.big-john-micrograph { position: relative; aspect-ratio: 685 / 467 }
+.big-john-micrograph img { position: absolute; inset: 0 auto auto 0; height: auto; transform: translateY(-32.76%); }
+.frill-verdict { max-width: 75ch; margin: 24px 0 0; padding-left: 16px; border-left: 2px solid var(--gold) }
+.frill-links { margin-top: 16px; flex-direction: row; flex-wrap: wrap; gap: 8px 20px }
+.frill-links a { display: inline-flex; align-items: center; min-height: 44px }
+@media (max-width: 760px) {
+  .land-exhibits, .evidence-view:not([hidden]) { grid-template-columns: minmax(0, 1fr) }
+  .land-exhibits { gap: 0 }
+  .land-exhibits img { max-width: 88px }
+  .land-exhibits a { grid-template-columns: 88px minmax(0, 1fr) }
+  .evidence-controls { gap: 5px }
+  .evidence-controls button { padding-inline: 7px; font-size: 14px }
+}

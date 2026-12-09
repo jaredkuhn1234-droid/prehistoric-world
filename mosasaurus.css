@@ -1,0 +1,47 @@
+.marine-page {
+  --bg: #0b1820;
+  --ink: #eaf4f4;
+  --muted: #b8ced4;
+  --gold: #a1dde3;
+  --rule: #89bdca60;
+  background: var(--bg);
+}
+.marine-page > header, .marine-page footer { background: #081219 }
+.marine-page > header strong a { color: var(--ink); text-decoration: none }
+.marine-page .chapter-nav, .marine-page .compact-chapters .chapter-links { background: #0d1f28 }
+.marine-page .chapter-links a[aria-current="location"], .marine-page .chapter-next { background: #112831 }
+
+.marine-hero { align-items: flex-end; background: #0b2530 }
+.marine-hero h1 { font-size: clamp(49px, 9.3vw, 120px); letter-spacing: -.055em }
+.marine-hero h1 i { color: var(--ink) }
+.marine-hero::after {
+  background: linear-gradient(90deg, #091820aa, transparent 68%),
+    linear-gradient(0deg, #09141bf7 0%, transparent 66%);
+}
+.marine-hero .hero-scene img { object-position: 58% center }
+
+.marine-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 5vw, 58px);
+}
+.marine-columns h3 { margin-block: 12px 8px }
+.marine-columns p { margin-block: 0 16px }
+.marine-columns .visual-credit { margin-block: 8px 0 }
+.marine-figure { margin: 0 }
+.marine-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule) }
+.marine-figure figcaption { margin-top: 7px; color: var(--muted); font-size: 13px }
+
+.marine-tooth-stage { background: radial-gradient(ellipse at 50% 48%, #284754, #101f28 72%) }
+.marine-tooth-stage .fossil-viewer-poster img { object-fit: contain }
+.marine-tooth-stage button { background: #0c202bf0 }
+.marine-columns .marine-tooth-status { color: var(--muted); margin: 8px 0 0 }
+.marine-tooth-status:empty { display: none }
+
+@media (max-width: 760px) {
+  .marine-columns { grid-template-columns: minmax(0, 1fr) }
+  .marine-hero { min-height: 78svh }
+  .marine-hero .hero-scene img { object-position: 49% 25% }
+  .marine-hero::after { background: linear-gradient(0deg, #09141bf7 0%, #09141b9c 38%, transparent 75%) }
+}

@@ -214,7 +214,7 @@ async function checkSpeciesNavigation(browser) {
   assert.deepEqual(await page.evaluate(() => window.speciesAnimations), ["backward"]);
   assert.equal(await page.locator(".book-intro").isHidden(), true);
 
-  await page.locator('header a[data-species-link="forward"]').click();
+  await page.getByRole("link", { name: "Triceratops", exact: true }).click();
   await page.waitForURL(triceratops);
   await page.locator("html[data-species-turn]").waitFor({ state: "detached" });
   assert.deepEqual(await page.evaluate(() => window.speciesAnimations), ["forward"]);

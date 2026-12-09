@@ -3,10 +3,11 @@
 <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
 <link rel="stylesheet" href="fossil-case.css?v=0.16.0">
 <link rel="stylesheet" href="fossil-growth.css?v=0.18.1">
+<link rel="stylesheet" href="museum.css?v=0.19.0">
 <script src="species-transition.js?v=0.10.1"></script>
 </head>
 <body><a class="skip-link" href="#anatomy">Skip to the exhibit</a><div class="read-progress" aria-hidden="true"></div>
-<header><strong>PREHISTORIC WORLD <small> / DIGITAL MUSEUM</small></strong><nav aria-label="Museum"><a href="#collection">Encyclopedia</a><a href="triceratops.html" data-species-link="forward">Triceratops</a><a class="site-nav-wide" href="#geography">Fossil map</a><a class="site-nav-wide" href="#timeline">Timeline</a><a class="site-nav-wide" href="#sources">Sources</a></nav></header>
+<header><strong>PREHISTORIC WORLD <small> / DIGITAL MUSEUM</small></strong><nav aria-label="Museum"><a href="#explore-exhibits">Exhibits</a><a href="triceratops.html" data-species-link="forward">Triceratops</a><a class="marine-switch" href="mosasaurus.html" data-species-link="forward">Marine exhibits</a><a class="site-nav-wide" href="#geography">Fossil map</a><a class="site-nav-wide" href="#timeline">Timeline</a><a class="site-nav-wide" href="#sources">Sources</a></nav></header>
 <main>
 <section class="hero">
 <div class="book-intro" hidden>
@@ -21,6 +22,23 @@
 </div><div class="ambient" aria-hidden="true"><i style="--x:12%;--y:30%;--delay:-0s"></i><i style="--x:49%;--y:53%;--delay:-1.7s"></i><i style="--x:86%;--y:76%;--delay:-3.4s"></i><i style="--x:26%;--y:10%;--delay:-5.1s"></i><i style="--x:63%;--y:33%;--delay:-6.8s"></i><i style="--x:3%;--y:56%;--delay:-8.5s"></i><i style="--x:40%;--y:79%;--delay:-10.2s"></i><i style="--x:77%;--y:13%;--delay:-11.9s"></i><i style="--x:17%;--y:36%;--delay:-13.6s"></i><i style="--x:54%;--y:59%;--delay:-15.299999999999999s"></i><i style="--x:91%;--y:82%;--delay:-17s"></i><i style="--x:31%;--y:16%;--delay:-18.7s"></i><i style="--x:68%;--y:39%;--delay:-20.4s"></i><i style="--x:8%;--y:62%;--delay:-22.099999999999998s"></i><i style="--x:45%;--y:85%;--delay:-23.8s"></i><i style="--x:82%;--y:19%;--delay:-25.5s"></i></div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><picture class="hero-scene" aria-hidden="true"><source media="(max-width: 700px)" srcset="assets/hell-creek-dawn-mobile.webp"><img src="assets/hell-creek-dawn.webp" alt="" width="1672" height="941" fetchpriority="high"></picture>
 <div class="hero-copy"><span class="eyebrow">Late Cretaceous · Western North America</span><h1>Tyrannosaurus<br><i>rex</i></h1><p>Meet the predator of the Hell Creek floodplains through its anatomy and the fossils it left behind.</p><div class="hero-tour-links"><a class="cta" id="start-guided-tour" href="#skeleton-3d">Start the narrated tour <span aria-hidden="true">↓</span></a><a id="open-skeleton-tour" aria-haspopup="dialog" href="#skeleton-3d">Rotate the skeleton yourself</a></div></div>
 <a class="scene-credit" href="#sources">Speculative life reconstruction</a></section>
+<section id="explore-exhibits" class="museum-explore" aria-labelledby="explore-title">
+  <div class="museum-explore-heading">
+    <h2 id="explore-title">Explore the exhibits</h2>
+    <a class="marine-switch" href="mosasaurus.html" data-species-link="forward">Marine exhibits <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="land-exhibits">
+    <a href="#skeleton-3d">
+      <img src="assets/hell-creek-dawn-mobile.webp" width="480" height="600" loading="lazy" alt="">
+      <span><strong>Tyrannosaurus rex</strong><small>Follow the skeleton tour</small></span>
+    </a>
+    <a href="triceratops.html" data-species-link="forward">
+      <img src="assets/triceratops-floodplain-mobile.webp" width="480" height="600" loading="lazy" alt="">
+      <span><strong>Triceratops horridus</strong><small>Meet Hatcher and Big John</small></span>
+    </a>
+  </div>
+  <a class="museum-compare" href="?compare=triceratops#exhibit">Compare T. rex and Triceratops sizes</a>
+</section>
 <nav class="chapter-nav" aria-label="Exhibit chapters">
   <button type="button" class="chapter-toggle" aria-controls="chapter-links" aria-expanded="false" hidden>
     <span>Chapters</span><span class="chapter-current"></span>
@@ -35,7 +53,7 @@
     <a href="#bite-that-healed" data-next-label="Take a closer look at the healed bite">Healed bite</a>
     <a href="#biology" data-next-label="See what we know about its life">Life history</a>
     <a href="#timeline" data-next-label="Place T. rex on the timeline">Deep time</a>
-    <a href="#collection" data-next-label="Browse the dinosaur collection">Collection</a>
+    <a href="#collection" data-next-label="Browse the prehistoric collection">Collection</a>
     <a href="#sources" data-next-label="Follow the research">Research</a>
   </div>
 </nav>
@@ -418,8 +436,8 @@
 <section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol>
   <a class="chapter-next" href="triceratops.html" data-species-link="forward"><span>Next exhibit</span><strong>Meet Triceratops</strong></a>
 </section></main>
-<footer>Prehistoric World · Prototype 0.18.1 · Independent educational project</footer>
-<script src="app.js?v=0.10.1" type="module"></script>
+<footer>Prehistoric World · Prototype 0.19.0 · Independent educational project</footer>
+<script src="app.js?v=0.19.0" type="module"></script>
 <script src="exhibit.js?v=0.16.0" type="module"></script>
 <script src="entrance.js?v=0.10.1" defer></script>
 <script src="fossil-viewer.js?v=0.8.0" type="module"></script>
@@ -428,5 +446,5 @@
 <script src="field-exhibit.js?v=0.16.0" type="module"></script>
 <script src="fossil-case.js?v=0.16.0" type="module"></script>
 <script src="fossil-growth.js?v=0.18.0" type="module"></script>
-<script src="navigation.js?v=0.17.0" type="module"></script>
+<script src="navigation.js?v=0.19.0" type="module"></script>
 </body></html>

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css?v=0.17.0">
   <link rel="stylesheet" href="guided-tour.css?v=0.15.0">
   <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
+  <link rel="stylesheet" href="museum.css?v=0.19.0">
   <script src="species-transition.js?v=0.10.1"></script>
 </head>
 <body class="species-page triceratops-page">
@@ -15,7 +16,7 @@
   <div class="read-progress" aria-hidden="true"></div>
   <header>
     <strong><a href="./">PREHISTORIC WORLD</a> <small> / DIGITAL MUSEUM</small></strong>
-    <nav aria-label="Museum"><a href="./#collection">Collection</a><a class="site-nav-wide" href="./#geography">Fossil atlas</a><a href="./" data-species-link="backward">T. rex exhibit</a></nav>
+    <nav aria-label="Museum"><a href="./#explore-exhibits">Exhibits</a><a href="./" data-species-link="backward">T. rex exhibit</a><a class="marine-switch" href="mosasaurus.html" data-species-link="forward">Marine exhibits</a></nav>
   </header>
   <main>
     <section class="hero triceratops-hero">
@@ -200,21 +201,52 @@
         <p class="visual-credit"><a href="https://commons.wikimedia.org/wiki/File:Triceratops_horridus_1.jpg">Photograph by Dudva</a> · Resized · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
       </figure>
     </section>
-    <section id="trike-frill-evidence" class="frill-feature">
-      <div class="frill-reading">
-        <span class="eyebrow">Big John · Hell Creek Formation</span>
-        <h2>A hole in the frill</h2>
-        <p>Big John’s right frill preserves an opening with irregular edges. Under the microscope, researchers found new bone forming along the rim, evidence that the animal survived the initial injury.</p>
-        <p>Another Triceratops horn could have caused the wound. The shape of the opening and the healing tissue leave the cause uncertain.</p>
-        <div class="frill-links">
-          <a class="cta" data-map-site="big-john" href="#trike-geography">Locate Big John on the map <span aria-hidden="true">↓</span></a>
-          <a href="#hatcher-frill">Return to the frill in the tour</a>
-        </div>
+    <section id="trike-frill-evidence" class="frill-investigation" data-evidence-views>
+      <span class="eyebrow">Big John · Hell Creek</span>
+      <h2>Did another Triceratops cause this injury?</h2>
+      <p class="section-intro">Big John’s frill preserves an opening that had begun to heal.</p>
+      <div class="exhibit-controls evidence-controls" data-evidence-controls role="group" aria-label="Inspect Big John’s frill evidence" hidden>
+        <button type="button" value="opening" aria-pressed="true" aria-controls="big-john-evidence">Opening</button>
+        <button type="button" value="healing" aria-pressed="false" aria-controls="big-john-evidence">Healing bone</button>
+        <button type="button" value="intact" aria-pressed="false" aria-controls="big-john-evidence">Intact frill</button>
       </div>
-      <figure>
-        <a href="assets/fossils/triceratops-frill.webp" target="_blank" rel="noopener"><img src="assets/fossils/triceratops-frill.webp" alt="Big John’s fossil frill with an irregular opening in the right squamosal" width="760" height="515" loading="lazy"></a>
-        <figcaption>The opening in Big John’s frill. <a href="https://doi.org/10.1038/s41598-022-08033-2">D’Anastasio and colleagues</a> · Cropped to panel c · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
-      </figure>
+      <div id="big-john-evidence" aria-live="polite" aria-atomic="true">
+        <article class="evidence-view" data-evidence-view="opening">
+          <figure>
+            <a class="evidence-image" href="assets/fossils/triceratops-frill.webp"><img src="assets/fossils/triceratops-frill.webp" alt="Big John’s fossil frill with an irregular opening in the right squamosal" width="760" height="515" loading="lazy"></a>
+            <figcaption>The opening in Big John’s frill. <a href="https://commons.wikimedia.org/wiki/File:Injured_Triceratops.jpg">D’Anastasio and colleagues</a> · Cropped to panel c · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <div>
+            <h3>An opening through the bone</h3>
+            <p>The keyhole-shaped gap runs through the right squamosal, one of the bones forming the outer edge of the frill. Use the 1 cm scale bar to see the size of the opening. The researchers sampled bone from its lower edge.</p>
+          </div>
+        </article>
+        <article class="evidence-view" data-evidence-view="healing">
+          <figure>
+            <a class="evidence-image big-john-micrograph" href="https://www.nature.com/articles/s41598-022-08033-2/figures/3"><img src="assets/fossils/big-john-microscopy.webp" alt="Scanning electron micrograph of the wound edge. White arrows point to a thin layer of newly forming bone matrix." width="685" height="1462" loading="lazy"></a>
+            <figcaption><a href="https://www.nature.com/articles/s41598-022-08033-2/figures/3">D’Anastasio and colleagues · Figure 3b</a> · Panel isolated · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+          </figure>
+          <div>
+            <h3>New bone along the wound</h3>
+            <p>The white arrows show new bone matrix that was starting to mineralize at the edge. Big John was alive long enough for the wound to begin healing.</p>
+          </div>
+        </article>
+        <article class="evidence-view" data-evidence-view="intact">
+          <figure>
+            <a class="evidence-image" href="assets/fossils/triceratops-tyrrell-cast.webp"><img src="assets/fossils/triceratops-tyrrell-cast.webp" alt="Royal Tyrrell Museum skull cast showing an intact outer frill, with no matching opening behind the brow horn" width="920" height="748" loading="lazy"></a>
+            <figcaption>Royal Tyrrell Museum cast · TMP 1982.006.0001. <a href="https://commons.wikimedia.org/wiki/File:Triceratops_horridus_(TMP_1982.006.0001,_skull),_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg">Chris Woodrich</a> · Resized · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <div>
+            <h3>The frill without a matching opening</h3>
+            <p>Follow the outer frill from behind the brow horn toward the upper rim. That stretch of bone is continuous in this cast. This is another animal and the views are at different scales.</p>
+          </div>
+        </article>
+      </div>
+      <p class="frill-verdict"><strong>Could it have been a horn?</strong> The researchers proposed that another Triceratops struck the frill with a brow horn. The shape and size make that plausible. The cause of the injury remains uncertain. <a href="https://doi.org/10.1038/s41598-022-08033-2">Read the study</a></p>
+      <div class="frill-links">
+        <a class="cta" data-map-site="big-john" href="#trike-geography">Locate Big John on the map <span aria-hidden="true">↓</span></a>
+        <a href="#hatcher-frill">Return to the frill in the tour</a>
+      </div>
     </section>
     <section id="hell-creek" class="field-exhibit" data-field-start="forest">
       <div class="field-intro">
@@ -336,6 +368,7 @@
   <script src="guided-tour.js?v=0.17.0" type="module"></script>
   <script src="field-exhibit.js?v=0.16.0" type="module"></script>
   <script src="triceratops.js?v=0.12.0" type="module"></script>
-  <script src="navigation.js?v=0.17.0" type="module"></script>
+  <script src="evidence-views.js?v=0.19.0" type="module"></script>
+  <script src="navigation.js?v=0.19.0" type="module"></script>
 </body>
 </html>
