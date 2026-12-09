@@ -1,6 +1,6 @@
 import { tours } from "./data/skeleton-tours.js?v=0.12.0";
 import { narrationTracks } from "./data/tour-cues.js?v=0.15.0";
-import { createTourPlayback } from "./tour-playback.js?v=0.15.0";
+import { createTourPlayback } from "./tour-playback.js?v=0.17.0";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 
 const guide = document.querySelector(".skeleton-guide");
@@ -121,7 +121,8 @@ async function enableCamera() {
   loading = true;
   const startedAtButton = document.activeElement === startButton;
   startButton.disabled = true;
-  status.textContent = "Loading the 3D skeleton…";
+  startButton.textContent = "Loading 3D";
+  status.textContent = "";
   let timeout;
 
   try {

@@ -143,7 +143,9 @@ async function checkAudioError(browser) {
     await page.locator(".guide-chapters").getByRole("link", { name: "Skull", exact: true }).click();
     await expectStop(page, "rex-tour-skull");
     await page.locator("#rex-tour-skull .fossil-photo img").evaluate(img => img.decode());
-    console.log("Silent movement and the evidence remain usable after an audio failure");
+    await page.getByRole("button", { name: "Stop tour", exact: true }).click();
+    await page.getByText("Audio is unavailable. The tour is continuing silently.").waitFor({ state: "hidden" });
+    console.log("The silent tour and fossil evidence work after an audio failure. Stopping clears the notice.");
   } finally {
     await page.close();
   }
