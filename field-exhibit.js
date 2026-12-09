@@ -49,6 +49,7 @@ const stops = [
     title: "A tooth that stayed behind",
     text: "In South Dakota, researchers found a T. rex tooth lodged between two fused hadrosaur tail vertebrae. Bone healed around the injury, showing that the hadrosaur survived the initial bite. The researchers identified it as likely Edmontosaurus.",
     research: ["DePalma and colleagues · The healed bite", "https://doi.org/10.1073/pnas.1216534110"],
+    links: [["Investigate the healed bite", "./#bite-that-healed"]],
     evidence: {
       ...fossilExamples.Teeth,
       caption: "This isolated tooth is from Garfield County, Montana. It is a separate specimen that shows the shape of a T. rex tooth.",

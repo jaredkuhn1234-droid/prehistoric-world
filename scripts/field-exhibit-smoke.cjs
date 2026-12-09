@@ -57,6 +57,10 @@ async function checkExhibit(browser, pageName, width) {
       if (label === "Dinosaur fossils") {
         assert.match(await note.getByRole("link", { name: "Explore Triceratops anatomy" }).getAttribute("href"), /triceratops.html#trike-tour/);
       }
+      if (label === "Bite trace") {
+        const link = note.getByRole("link", { name: "Investigate the healed bite" });
+        assert.equal(await link.getAttribute("href"), "./#bite-that-healed");
+      }
       if (label === "River" && process.env.EXHIBIT_SCREENSHOTS) {
         await exhibit.evaluate(e => e.scrollIntoView({ block: "start", behavior: "instant" }));
         await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/field-" + (pageName ? "trike-" : "rex-") + width + ".png" });

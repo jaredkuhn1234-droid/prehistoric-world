@@ -1,4 +1,4 @@
-import { anatomy, localities, research } from "./data/trex-exhibit.js?v=0.10.0";
+import { anatomy, localities, research } from "./data/trex-exhibit.js?v=0.16.0";
 import { fossilExamples, skullDetails } from "./data/trex-fossils.js?v=0.10.0";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 import { mountSpecimenMap } from "./specimen-map.js";
@@ -125,15 +125,19 @@ function selectAncientAge(age) {
   ageButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.ancientAge === age)));
 }
 
-atlasButtons.forEach(button => button.addEventListener("click", () => {
-  const active = button.dataset.mapView;
-  atlasButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+function selectAtlasView(active) {
+  atlasButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mapView === active)));
   document.querySelector("#atlas-present").hidden = active === "ancient";
   document.querySelector("#atlas-ancient").hidden = active !== "ancient";
   document.querySelector("#map-outcrops").hidden = active !== "formations";
   document.querySelector("#map-outcrop-legend").hidden = active !== "formations";
   if (active === "ancient" && !ancientMap.hasAttribute("src")) selectAncientAge("70");
-}));
+}
+
+atlasButtons.forEach(button => button.addEventListener("click", () => selectAtlasView(button.dataset.mapView)));
+document.querySelectorAll('[data-map-site][href="#geography"]').forEach(link => {
+  link.addEventListener("click", () => selectAtlasView("sites"));
+});
 ageButtons.forEach(button => button.addEventListener("click", () => selectAncientAge(button.dataset.ancientAge)));
 
 const researchNotes = document.getElementById("research-notes");

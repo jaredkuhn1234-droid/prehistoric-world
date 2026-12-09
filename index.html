@@ -1,6 +1,7 @@
 <!doctype html><html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.12.1"><link rel="stylesheet" href="guided-tour.css?v=0.15.0">
 <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
+<link rel="stylesheet" href="fossil-case.css?v=0.16.0">
 <script src="species-transition.js?v=0.10.1"></script>
 </head>
 <body><a class="skip-link" href="#anatomy">Skip to the exhibit</a><div class="read-progress" aria-hidden="true"></div>
@@ -18,7 +19,7 @@
   <button class="book-skip" type="button">Skip intro</button>
 </div><div class="ambient" aria-hidden="true"><i style="--x:12%;--y:30%;--delay:-0s"></i><i style="--x:49%;--y:53%;--delay:-1.7s"></i><i style="--x:86%;--y:76%;--delay:-3.4s"></i><i style="--x:26%;--y:10%;--delay:-5.1s"></i><i style="--x:63%;--y:33%;--delay:-6.8s"></i><i style="--x:3%;--y:56%;--delay:-8.5s"></i><i style="--x:40%;--y:79%;--delay:-10.2s"></i><i style="--x:77%;--y:13%;--delay:-11.9s"></i><i style="--x:17%;--y:36%;--delay:-13.6s"></i><i style="--x:54%;--y:59%;--delay:-15.299999999999999s"></i><i style="--x:91%;--y:82%;--delay:-17s"></i><i style="--x:31%;--y:16%;--delay:-18.7s"></i><i style="--x:68%;--y:39%;--delay:-20.4s"></i><i style="--x:8%;--y:62%;--delay:-22.099999999999998s"></i><i style="--x:45%;--y:85%;--delay:-23.8s"></i><i style="--x:82%;--y:19%;--delay:-25.5s"></i></div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><picture class="hero-scene" aria-hidden="true"><source media="(max-width: 700px)" srcset="assets/hell-creek-dawn-mobile.webp"><img src="assets/hell-creek-dawn.webp" alt="" width="1672" height="941" fetchpriority="high"></picture>
 <div class="hero-copy"><span class="eyebrow">Late Cretaceous · Western North America</span><h1>Tyrannosaurus<br><i>rex</i></h1><p>Meet the predator of the Hell Creek floodplains through its anatomy and the fossils it left behind.</p><div class="hero-tour-links"><a class="cta" id="start-guided-tour" href="#skeleton-3d">Take the guided tour <span aria-hidden="true">↓</span></a><a id="open-skeleton-tour" aria-haspopup="dialog" href="#skeleton-3d">Explore the skeleton</a></div></div>
-<a class="scene-credit" href="#sources">Speculative life reconstruction</a></section><nav class="chapter-nav" aria-label="Exhibit chapters"><a href="#skeleton-3d">3D skeleton</a><a href="#anatomy">Anatomy</a><a href="#fossil-3d">3D fossil</a><a href="#exhibit">Size &amp; overview</a><a href="#geography">Fossil map</a><a href="#hell-creek">Hell Creek</a><a href="#biology">Life history</a><a href="#timeline">Deep time</a><a href="#collection">Collection</a><a href="#sources">Research</a></nav>
+<a class="scene-credit" href="#sources">Speculative life reconstruction</a></section><nav class="chapter-nav" aria-label="Exhibit chapters"><a href="#skeleton-3d">3D skeleton</a><a href="#anatomy">Anatomy</a><a href="#fossil-3d">3D fossil</a><a href="#exhibit">Size &amp; overview</a><a href="#geography">Fossil map</a><a href="#hell-creek">Hell Creek</a><a href="#bite-that-healed">Healed bite</a><a href="#biology">Life history</a><a href="#timeline">Deep time</a><a href="#collection">Collection</a><a href="#sources">Research</a></nav>
 
 <section id="skeleton-3d" class="skeleton-guide" data-specimen="rex">
   <header class="guide-intro">
@@ -63,6 +64,7 @@
         <h3>A skull built for feeding</h3>
         <p>Look behind the eye socket for the openings associated with the jaw muscles. Bone damage and tooth marks provide evidence that <i>T. rex</i> could break bone. Bite force comes from models and experiments.</p>
         <a class="guide-source" href="https://doi.org/10.1038/s41598-017-02161-w">Research on bite force and bone damage</a>
+        <a class="guide-source" href="#bite-that-healed">Investigate the healed bite</a>
       </article>
       <article id="rex-tour-arms" class="guide-stop" data-region="Forelimbs" data-fossil="Forelimbs" data-poster="rex-guide-arms.webp">
         <h3>Two fingers on each hand</h3>
@@ -211,7 +213,7 @@
 <section id="geography" class="fossil-atlas">
   <span class="eyebrow">Fossil atlas</span>
   <h2>Find T. rex in time and place</h2>
-  <p class="section-intro">Trace five documented finds across modern North America, turn on mapped rock formations, or compare ancient coastlines.</p>
+  <p class="section-intro">Explore documented finds across modern North America, turn on mapped rock formations, or compare ancient coastlines.</p>
   <div class="exhibit-controls atlas-modes" role="group" aria-label="Fossil atlas view">
     <button type="button" data-map-view="sites" aria-pressed="true">Fossil sites</button>
     <button type="button" data-map-view="formations" aria-pressed="false">Rock formations</button>
@@ -272,17 +274,62 @@
   </figure>
   <noscript><p>Read the <a href="https://doi.org/10.1371/journal.pone.0016574">published census of Hell Creek dinosaurs</a>.</p></noscript>
 </section>
+<section id="bite-that-healed" class="fossil-case" aria-labelledby="healed-bite-title">
+  <div class="case-intro">
+    <span class="eyebrow">Fossil case study · Hell Creek</span>
+    <h2 id="healed-bite-title">The Bite That Healed</h2>
+    <p>A <i>T. rex</i> tooth broke off in a duck-billed dinosaur’s tail. Bone grew around it, preserving evidence that the dinosaur survived the bite.</p>
+  </div>
+  <div class="case-inspection">
+    <figure class="case-plate">
+      <div class="case-image">
+        <img src="assets/fossils/healed-bite-cutaway.webp" width="1050" height="640" loading="lazy"
+          alt="Simplified cutaway of two tan tail vertebrae, with a green tooth crown partly enclosed by rust-colored bone on their underside">
+        <i class="case-reticle" aria-hidden="true" hidden></i>
+      </div>
+      <figcaption>Schematic · Approximate placement <span>PBMNH.P.09.039</span></figcaption>
+    </figure>
+    <div class="case-reading">
+      <div class="case-controls" role="group" aria-label="Inspect the fossil evidence" hidden>
+        <button type="button" data-case-part="tooth" aria-controls="bite-observation" aria-pressed="true">Tooth</button>
+        <button type="button" data-case-part="vertebrae" aria-controls="bite-observation" aria-pressed="false">Tail bones</button>
+        <button type="button" data-case-part="healing" aria-controls="bite-observation" aria-pressed="false">Healed bone</button>
+      </div>
+      <div id="bite-observation" aria-live="polite" aria-atomic="true">
+        <div data-case-observation="tooth">
+          <h3>A tooth stuck in the tail</h3>
+          <p>A tooth crown lodged low on the left side of the tail. Its shape, proportions and serrations helped researchers identify it as <i>T. rex</i>.</p>
+        </div>
+        <div data-case-observation="vertebrae">
+          <h3>Two vertebrae fused together</h3>
+          <p>The bones came from the middle of an adult hadrosaur’s tail, most likely <i>Edmontosaurus annectens</i>. CT scans showed how the tooth lay between the fused bones.</p>
+        </div>
+        <div data-case-observation="healing">
+          <h3>Bone grew around the tooth</h3>
+          <p>New bone partly surrounded the crown. That growth took place while the hadrosaur was alive. The fossil records a predatory bite and leaves the animal’s eventual fate unknown.</p>
+        </div>
+      </div>
+      <div class="case-links">
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3732924/#fig01">See the fossil photo</a>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3732924/#fig02">View the CT scans</a>
+        <a href="#geography" data-map-site="healed-bite">Locate the discovery</a>
+      </div>
+    </div>
+  </div>
+  <p class="case-source">This fossil documents one attack. How often <i>T. rex</i> hunted or scavenged remains uncertain. <a href="https://doi.org/10.1073/pnas.1216534110">DePalma and colleagues · PNAS, 2013</a></p>
+</section>
 <section id="biology" class="panel"><span class="eyebrow">Life history</span><h2>Understanding the animal</h2><div class="dossier"><article><h3>Classification</h3><p>Dinosauria · Theropoda · Tyrannosauridae · Tyrannosaurus rex. Named by Henry Fairfield Osborn in 1905. <a href="https://www.amnh.org/dinosaurs/tyrannosaurus-rex">AMNH</a></p></article><article><h3>Feeding ecology</h3><p>Its large skull and teeth were adaptations for feeding on other animals. Predation and scavenging are not mutually exclusive behaviors. Potential prey included horned dinosaurs and duck-billed dinosaurs. <a href="https://australian.museum/learn/dinosaurs/fact-sheets/tyrannosaurus-rex/">Australian Museum</a></p></article><article><h3>Ancient habitat</h3><p>Parts of present-day Montana and Wyoming were then lowland environments with rivers and floodplains. Sediment and plant fossils preserve clues to how those settings looked. <a href="#hell-creek">Explore the reconstructed floodplain</a></p></article><article><h3>Growth and aging</h3><p>Growth marks preserved inside fossil bones allow researchers to estimate age and reconstruct growth histories. Such estimates depend on preservation and interpretation. <a href="https://www.amnh.org/dinosaurs/tyrannosaurus-rex">AMNH</a></p></article><article><h3>Discovery history</h3><p>Early partial skeletons were collected in Wyoming and Montana by Barnum Brown in 1900 and 1902, before the formal naming of the species in 1905. <a href="https://australian.museum/learn/dinosaurs/fact-sheets/tyrannosaurus-rex/">Australian Museum</a></p></article><article><h3>What remains uncertain</h3><p>Exact coloration, individual behavior, maximum running speed and precise geographic range cannot be directly observed in fossils. Reconstructions and numerical estimates must be distinguished from preserved evidence.</p></article></div><details class="life-research"><summary>Read the research notes</summary><div class="dossier" id="research-notes"></div></details></section>
 <section id="timeline" class="panel"><span class="eyebrow">Deep time</span><h2>The age of dinosaurs</h2><div class="timeline" aria-label="Mesozoic timeline; highlighted end marks T. rex range"><i></i></div><div class="periods"><button data-period="triassic">Triassic</button><button data-period="jurassic">Jurassic</button><button data-period="cretaceous" aria-pressed="true">Cretaceous</button></div><p id="period-detail" aria-live="polite"></p></section>
 <section id="collection"><h2>Creature encyclopedia</h2><label for="search">Search the collection</label><input id="search" type="search" placeholder="Species, period, diet…"><p id="count" aria-live="polite"></p><div id="results"></div></section>
 <section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol></section></main>
-<footer>Prehistoric World · Prototype 0.15.1 · Independent educational project</footer>
+<footer>Prehistoric World · Prototype 0.16.0 · Independent educational project</footer>
 <script src="app.js?v=0.10.1" type="module"></script>
 <script src="navigation.js?v=0.7.0" defer></script>
-<script src="exhibit.js?v=0.10.2" type="module"></script>
+<script src="exhibit.js?v=0.16.0" type="module"></script>
 <script src="entrance.js?v=0.10.1" defer></script>
 <script src="fossil-viewer.js?v=0.8.0" type="module"></script>
 <script src="skeleton-tour.js?v=0.12.0" type="module"></script>
 <script src="guided-tour.js?v=0.15.1" type="module"></script>
-<script src="field-exhibit.js?v=0.13.0" type="module"></script>
+<script src="field-exhibit.js?v=0.16.0" type="module"></script>
+<script src="fossil-case.js?v=0.16.0" type="module"></script>
 </body></html>

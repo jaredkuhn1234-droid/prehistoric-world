@@ -41,6 +41,18 @@ export const localities = [
     detail: "Kathy Wankel found the first bone near Fort Peck Reservoir in 1988. The skeleton is displayed as the Nation’s T. rex at the Smithsonian.",
     source: ["Smithsonian · Nation’s T. rex", "https://naturalhistory.si.edu/explore/dinosaurs-fossils/nations-t-rex"],
   },
+  {
+    key: "healed-bite",
+    place: "Harding County, South Dakota, USA",
+    short: "Healed bite",
+    specimen: "Healed hadrosaur tail · PBMNH.P.09.039",
+    formation: "Hell Creek Formation",
+    point: [-103.5, 45.6],
+    offset: [9, 14],
+    detail: "A T. rex tooth lodged between two tail vertebrae of a hadrosaur. The animal survived long enough for bone to grow around the tooth. The marker points to the county region.",
+    source: ["DePalma and colleagues · Specimen and CT study", "https://doi.org/10.1073/pnas.1216534110"],
+    related: ["Investigate the healed bite", "#bite-that-healed"],
+  },
 ];
 
 export const research = [
