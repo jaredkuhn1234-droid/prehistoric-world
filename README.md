@@ -56,6 +56,12 @@ Triceratops uses the same viewer with Hatcher’s eight stops and specimen evide
 
 Run `node scripts/guided-tour-smoke.cjs` with the local server running to check scroll navigation, manual camera controls, phone layouts, loading fallback, and the linked Triceratops evidence.
 
+**Play tour** starts optional narration from the current stop. The tour continues to the next stop as each recording finishes. Visitors can pause and resume, scroll independently, or use the manual camera. Reduced-motion mode uses camera cuts. Each recording reads the heading and introductory paragraph visible at that stop.
+
+The narration is synthesized offline with Piper's [John medium model](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/john/medium/MODEL_CARD), trained on a public-domain LibriVox corpus. The site hosts one MP3 per stop and only downloads audio after playback is requested. To regenerate the recordings after a text edit, run `python3 scripts/render-narration.py /path/to/en_US-john-medium.onnx` with Piper TTS 1.9 and FFmpeg installed. Keep the voice's `.onnx.json` beside the model.
+
+Run `node scripts/narrated-tour-smoke.cjs` against the local server to check audio and camera handoffs on desktop and phones.
+
 ### Cretaceous collection and atlas
 
 - The Hell Creek field exhibit uses the same four interactive landmarks on both species pages. The scene is an original speculative reconstruction. Each landmark cites a published study and identifies the fossil photograph separately.

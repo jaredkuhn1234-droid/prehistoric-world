@@ -10,6 +10,9 @@ const viewTitle = view.querySelector(".guide-view-title");
 const status = stage.querySelector(".guide-status");
 const startButton = stage.querySelector("#enable-guide-camera");
 const modeButton = stage.querySelector("#guide-camera-mode");
+const narrationButton = stage.querySelector("#guide-narration-button");
+const narrationStatus = stage.querySelector(".guide-narration-status");
+const narration = stage.querySelector("audio");
 const stopPicker = stage.querySelector(".guide-stop-picker");
 const links = Array.from(stage.querySelectorAll(".guide-chapters a"));
 const photoTemplate = guide.querySelector("#guided-fossil-photo");
@@ -19,7 +22,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const stops = links.map(link => {
   const note = document.getElementById(link.hash.slice(1));
   const { region, fossil, poster } = note.dataset;
-  stopPicker.add(new Option(region, link.hash));
+  stopPicker.add(new Option(link.textContent, link.hash));
   const photo = photoTemplate.content.firstElementChild.cloneNode(true);
   const example = tour.photos[fossil];
   photo.style.setProperty("--photo-width", example.width + "px");
@@ -38,6 +41,13 @@ let manual = false;
 let loading = false;
 let failedLoads = 0;
 let scrollFrame = 0;
+let narrating = false;
+let narratedStop = -1;
+let audioRequest = 0;
+
+function motionPaused() {
+  return reduceMotion.matches || document.documentElement.classList.contains("motion-paused");
+}
 
 function moveCamera() {
   if (!viewer?.loaded || manual) return;
@@ -53,17 +63,10 @@ function moveCamera() {
     viewer.cameraOrbit = tour.yaw + "deg " + tour.pitch + "deg " + distance + "%";
     viewer.fieldOfView = "30deg";
   }
-  if (reduceMotion.matches || document.documentElement.classList.contains("motion-paused")) {
-    viewer.jumpCameraToGoal();
-  }
+  if (motionPaused()) viewer.jumpCameraToGoal();
 }
 
-function updateStop() {
-  scrollFrame = 0;
-  const top = parseFloat(getComputedStyle(stage).top);
-  const line = compact.matches ? top + stage.offsetHeight + 62 : top + view.offsetHeight * .38;
-  const index = stops.findLastIndex(stop => stop.note.getBoundingClientRect().top <= line);
-  const next = Math.max(0, index);
+function showStop(next) {
   if (next === active) return;
 
   stops[active].link.removeAttribute("aria-current");
@@ -75,6 +78,20 @@ function updateStop() {
   poster.alt = stop.region + " in the mounted skeleton";
   if (!manual) viewTitle.textContent = stop.region;
   moveCamera();
+  updateNarrationButton();
+}
+
+function updateStop() {
+  scrollFrame = 0;
+  if (narrating) {
+    const { top, bottom } = guide.getBoundingClientRect();
+    if (top >= innerHeight || bottom <= 0) pauseNarration();
+    return;
+  }
+  const top = parseFloat(getComputedStyle(stage).top);
+  const line = compact.matches ? top + stage.offsetHeight + 62 : top + view.offsetHeight * .38;
+  const index = stops.findLastIndex(stop => stop.note.getBoundingClientRect().top <= line);
+  showStop(Math.max(0, index));
 }
 
 function queueStop() {
@@ -147,7 +164,88 @@ async function enableCamera() {
   }
 }
 
+function setManual(enabled) {
+  manual = enabled;
+  viewer.toggleAttribute("camera-controls", manual);
+  viewTitle.textContent = manual ? "Free rotation" : stops[active].region;
+  modeButton.textContent = manual ? "Follow scroll" : "Rotate freely";
+  moveCamera();
+}
+
+function updateNarrationButton() {
+  if (narrating) narrationButton.textContent = "Pause tour";
+  else if (narratedStop === active && narration.ended && active === stops.length - 1) narrationButton.textContent = "Replay tour";
+  else if (narratedStop === active && narration.currentTime > 0 && !narration.ended) narrationButton.textContent = "Resume tour";
+  else narrationButton.textContent = "Play tour";
+}
+
+function pauseNarration() {
+  if (!narrating) return;
+  narrating = false;
+  audioRequest++;
+  narration.pause();
+  updateNarrationButton();
+  queueStop();
+}
+
+function narrationFailed() {
+  if (!narrating) return;
+  pauseNarration();
+  narratedStop = -1;
+  updateNarrationButton();
+  narrationStatus.textContent = "Narration couldn’t play. The tour text is available below.";
+}
+
+function playStop(index) {
+  const request = ++audioRequest;
+  narrating = true;
+  narrationStatus.textContent = "";
+  if (manual) setManual(false);
+  showStop(index);
+  const { note } = stops[index];
+  note.scrollIntoView({ block: "start", behavior: motionPaused() ? "instant" : "smooth" });
+  if (narratedStop !== index) {
+    narratedStop = index;
+    narration.src = "assets/narration/" + note.id + ".mp3";
+  } else if (narration.ended) {
+    narration.currentTime = 0;
+  }
+  updateNarrationButton();
+  narration.play().catch(() => {
+    if (request === audioRequest) narrationFailed();
+  });
+}
+
+narration.addEventListener("error", narrationFailed);
+narration.addEventListener("ended", () => {
+  if (!narrating) return;
+  if (narratedStop + 1 < stops.length) playStop(narratedStop + 1);
+  else pauseNarration();
+});
+narrationButton.addEventListener("click", () => {
+  if (narrating) {
+    pauseNarration();
+    return;
+  }
+  const finished = narratedStop === active && narration.ended && active === stops.length - 1;
+  playStop(finished ? 0 : active);
+  enableCamera();
+});
+for (const event of ["wheel", "touchmove", "hashchange", "pagehide"]) {
+  addEventListener(event, pauseNarration, { passive: true });
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pauseNarration();
+});
+document.addEventListener("keydown", event => {
+  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) pauseNarration();
+});
+document.addEventListener("click", event => {
+  if (event.target instanceof Element && event.target.closest("a[href], #load-skeleton-tour")) pauseNarration();
+});
+
 startButton.hidden = false;
+narrationButton.hidden = false;
 stopPicker.hidden = false;
 stopPicker.addEventListener("change", () => stops[stopPicker.selectedIndex].link.click());
 startButton.addEventListener("click", enableCamera);
@@ -155,11 +253,8 @@ document.querySelector("#start-guided-tour").addEventListener("click", event => 
   if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) enableCamera();
 });
 modeButton.addEventListener("click", () => {
-  manual = !manual;
-  viewer.toggleAttribute("camera-controls", manual);
-  viewTitle.textContent = manual ? "Free rotation" : stops[active].region;
-  modeButton.textContent = manual ? "Follow scroll" : "Rotate freely";
-  moveCamera();
+  pauseNarration();
+  setManual(!manual);
 });
 const openingStop = stops.find(stop => stop.link.hash === location.hash);
 if (openingStop && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
