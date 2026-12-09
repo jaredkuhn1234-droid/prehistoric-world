@@ -104,6 +104,7 @@ async function checkMobile(browser) {
       elements.map(el => el.getBoundingClientRect().toJSON()));
     assert.equal(boxes.length, 4);
     assert.ok(boxes.every(box => box.height >= 44 && box.right <= 320 && Math.abs(box.y - boxes[0].y) < 3));
+    assert.ok(await toolbar.getByRole("combobox").evaluate(select => select.clientWidth >= 80));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await snapshot(page, 320);
 

@@ -68,6 +68,7 @@ main > section.skeleton-guide:not(.hero) {
   padding: 7px 12px;
 }
 .guide-controls button { min-height: 44px; font-size: 13px }
+.guide-mode-short { display: none }
 #guide-narration-button { margin-inline-start: auto; color: var(--gold); border-color: var(--gold) }
 .guide-stop-picker { display: none }
 .guide-status, .guide-narration-status { margin: 0; color: var(--muted); font-size: 13px }
@@ -186,6 +187,8 @@ main > section.skeleton-guide:not(.hero) {
     font-size: 16px;
   }
   .guide-controls button { padding-inline: 8px; font-size: 12px }
+  .guide-mode-label { display: none }
+  .guide-mode-short { display: inline }
   .guide-status, .guide-narration-status { grid-column: 1 / -1; order: 1 }
   .guide-stop {
     display: block;

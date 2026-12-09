@@ -12,6 +12,8 @@ const viewTitle = view.querySelector(".guide-view-title");
 const status = stage.querySelector(".guide-status");
 const startButton = stage.querySelector("#enable-guide-camera");
 const modeButton = stage.querySelector("#guide-camera-mode");
+const modeLabel = modeButton.querySelector(".guide-mode-label");
+const shortModeLabel = modeButton.querySelector(".guide-mode-short");
 const narrationButton = stage.querySelector("#guide-narration-button");
 const muteButton = stage.querySelector("#guide-mute-button");
 const narrationStatus = stage.querySelector(".guide-narration-status");
@@ -173,7 +175,10 @@ function setManual(enabled) {
   manual = enabled;
   viewer.toggleAttribute("camera-controls", manual);
   viewTitle.textContent = manual ? "Free rotation" : stops[active].region;
-  modeButton.textContent = manual ? "Follow scroll" : "Rotate freely";
+  const label = manual ? "Follow scroll" : "Rotate freely";
+  modeButton.setAttribute("aria-label", label);
+  modeLabel.textContent = label;
+  shortModeLabel.textContent = manual ? "Follow" : "Rotate";
   moveCamera();
 }
 
