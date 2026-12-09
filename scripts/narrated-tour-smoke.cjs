@@ -45,7 +45,7 @@ async function checkDesktop(browser) {
     await page.goto(base);
     const audio = page.locator(".guide-stage audio");
     assert.equal(files.size, 0);
-    await page.getByRole("link", { name: "Take the guided tour" }).click();
+    await page.getByRole("link", { name: "Start the narrated tour" }).click();
     await page.waitForFunction(() => {
       const audio = document.querySelector(".guide-stage audio");
       return audio.currentTime > .1 && !audio.paused && !audio.muted;
@@ -137,7 +137,7 @@ async function checkAudioError(browser) {
   try {
     await page.route("**/assets/narration/*.mp3", route => route.abort());
     await page.goto(base);
-    await page.getByRole("link", { name: "Take the guided tour" }).click();
+    await page.getByRole("link", { name: "Start the narrated tour" }).click();
     await page.getByText("Audio is unavailable. The tour is continuing silently.").waitFor();
     await page.getByRole("button", { name: "Stop tour", exact: true }).waitFor();
     await page.locator(".guide-chapters").getByRole("link", { name: "Skull", exact: true }).click();

@@ -161,7 +161,7 @@ async function checkFallback(browser) {
       return attempts === 1 ? route.abort() : route.continue();
     });
     await page.goto(base);
-    await page.getByRole("link", { name: "Take the guided tour" }).click();
+    await page.getByRole("link", { name: "Start the narrated tour" }).click();
     await page.getByRole("button", { name: "Retry 3D" }).waitFor();
     await page.getByRole("button", { name: "Stop tour" }).click();
     await guidedStop(page, "Ribs").click();

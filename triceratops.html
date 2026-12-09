@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Orbit the Smithsonian’s Triceratops skeleton in 3D and explore fossil evidence, anatomy and where Triceratops horridus lived.">
   <title>Triceratops horridus | Prehistoric World</title>
-  <link rel="stylesheet" href="style.css?v=0.12.1">
+  <link rel="stylesheet" href="style.css?v=0.17.0">
   <link rel="stylesheet" href="guided-tour.css?v=0.15.0">
   <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
   <script src="species-transition.js?v=0.10.1"></script>
@@ -15,7 +15,7 @@
   <div class="read-progress" aria-hidden="true"></div>
   <header>
     <strong><a href="./">PREHISTORIC WORLD</a> <small> / DIGITAL MUSEUM</small></strong>
-    <nav aria-label="Museum"><a href="./#collection">Collection</a><a href="./#geography">Fossil atlas</a><a href="./" data-species-link="backward">T. rex exhibit</a></nav>
+    <nav aria-label="Museum"><a href="./#collection">Collection</a><a class="site-nav-wide" href="./#geography">Fossil atlas</a><a href="./" data-species-link="backward">T. rex exhibit</a></nav>
   </header>
   <main>
     <section class="hero triceratops-hero">
@@ -28,22 +28,27 @@
         <h1>Triceratops<br><i>horridus</i></h1>
         <p>Three horns, a broad frill, and teeth that sliced through tough vegetation.</p>
         <div class="hero-tour-links">
-          <a class="cta" id="start-guided-tour" href="#trike-tour">Take the guided tour <span aria-hidden="true">↓</span></a>
-          <a id="open-skeleton-tour" aria-haspopup="dialog" href="#trike-tour">Explore the 3D skeleton</a>
+          <a class="cta" id="start-guided-tour" href="#trike-tour">Start the narrated tour <span aria-hidden="true">↓</span></a>
+          <a id="open-skeleton-tour" aria-haspopup="dialog" href="#trike-tour">Rotate the skeleton yourself</a>
         </div>
       </div>
       <a class="scene-credit" href="#trike-sources">Speculative life reconstruction</a>
       <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
     </section>
     <nav class="chapter-nav" aria-label="Triceratops chapters">
-      <a href="#trike-tour">3D skeleton</a>
-      <a href="#trike-fossil">The skull</a>
-      <a href="#trike-frill-evidence">Frill injury</a>
-      <a href="#hell-creek">Hell Creek</a>
-      <a href="#trike-life">Life &amp; habitat</a>
-      <a href="#trike-geography">Fossil sites</a>
-      <a href="#trike-scale">Size comparison</a>
-      <a href="#trike-sources">Research</a>
+      <button type="button" class="chapter-toggle" aria-controls="chapter-links" aria-expanded="false" hidden>
+        <span>Chapters</span><span class="chapter-current"></span>
+      </button>
+      <div class="chapter-links" id="chapter-links">
+        <a href="#trike-tour">Guided tour</a>
+        <a href="#trike-fossil" data-next-label="Take a closer look at the skull">The skull</a>
+        <a href="#trike-frill-evidence" data-next-label="Investigate Big John’s healed frill">Frill injury</a>
+        <a href="#hell-creek" data-next-label="Explore the Hell Creek floodplain">Hell Creek</a>
+        <a href="#trike-life" data-next-label="Discover how Triceratops lived">Life &amp; habitat</a>
+        <a href="#trike-geography" data-next-label="Find the fossils on a map">Fossil sites</a>
+        <a href="#trike-scale" data-next-label="Compare Triceratops and T. rex">Size comparison</a>
+        <a href="#trike-sources" data-next-label="Follow the research">Research</a>
+      </div>
     </nav>
     <section id="trike-tour" class="skeleton-guide" data-specimen="hatcher">
       <header class="guide-intro">
@@ -52,7 +57,7 @@
           <h2>Meet Hatcher in 3D</h2>
           <p class="section-intro">Scroll from horns to tail on the Smithsonian’s Triceratops mount. Photographs at the stops show what original fossils reveal. The tour starts as you enter. Use <strong>Mute</strong> or <strong>Stop tour</strong> at any point.</p>
         </div>
-        <button type="button" id="load-skeleton-tour" aria-haspopup="dialog">Open free 3D viewer</button>
+        <button type="button" id="load-skeleton-tour" aria-haspopup="dialog">Open interactive 3D viewer</button>
       </header>
       <div class="guide-layout">
         <div class="guide-stage">
@@ -323,13 +328,14 @@
         <li><a href="https://doi.org/10.1371/journal.pone.0004252">Farke et al. · Evidence of combat in Triceratops</a></li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Triceratops_Scale_V1.svg">Slate Weasel · Triceratops silhouette adapted from a public domain chart</a></li>
       </ul>
+      <a class="chapter-next" href="./" data-species-link="backward"><span>Next exhibit</span><strong>Meet T. rex</strong></a>
     </section>
   </main>
   <footer>Prehistoric World · Triceratops horridus · Independent educational project</footer>
-  <script src="navigation.js?v=0.7.0" defer></script>
   <script src="skeleton-tour.js?v=0.12.0" type="module"></script>
   <script src="guided-tour.js?v=0.15.1" type="module"></script>
   <script src="field-exhibit.js?v=0.16.0" type="module"></script>
   <script src="triceratops.js?v=0.12.0" type="module"></script>
+  <script src="navigation.js?v=0.17.0" type="module"></script>
 </body>
 </html>

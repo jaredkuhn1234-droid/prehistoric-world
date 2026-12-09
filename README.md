@@ -75,6 +75,10 @@ Run `node scripts/narrated-tour-smoke.cjs` against the local server to check aud
 - The Late Cretaceous views use regional crops of `Data/png_equirect/equirectangular_80.png` and `equirectangular_70.png` from [Kocsis and Scotese’s PaleoCoastlines v7.1](https://doi.org/10.5281/zenodo.4297693) under CC BY 4.0. Both use the same crop (1200 × 792 at +650+135) so the reconstructions can be compared.
 - Anatomy and the 3D tour share fossil photo metadata and attribution in `data/trex-fossils.js` and `fossil-evidence.js`. In the 3D viewer, AMNH 5027 remains the scanned mount and the evidence panel names its separately photographed specimens.
 
+### Visitor navigation
+
+Both exhibit pages use the same chapter navigation. On narrow screens, the **Chapters** button opens a list and displays the current chapter when closed. Each chapter offers a next stop. Add new chapters to the page’s chapter navigation in reading order and use `data-next-label` on a destination link to describe what visitors will find. Run `node scripts/chapter-navigation-smoke.cjs` for touch, keyboard and desktop checks.
+
 ### Standard for new species exhibits
 
 Use the T. rex and Triceratops pages as references for a sourced account of classification, anatomy, size, feeding, habitat, growth, fossil discoveries and open scientific questions. Distinguish photographs of fossils from reconstructions, estimates and hypotheses. Where a documented, reusable 3D model exists, give it anatomy stops paired with specimen evidence and a labeled static fallback. Test the page and interactive features at desktop and phone widths.
