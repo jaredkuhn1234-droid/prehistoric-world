@@ -2,7 +2,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.17.0"><link rel="stylesheet" href="guided-tour.css?v=0.15.0">
 <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
 <link rel="stylesheet" href="fossil-case.css?v=0.16.0">
-<link rel="stylesheet" href="fossil-growth.css?v=0.18.0">
+<link rel="stylesheet" href="fossil-growth.css?v=0.18.1">
 <script src="species-transition.js?v=0.10.1"></script>
 </head>
 <body><a class="skip-link" href="#anatomy">Skip to the exhibit</a><div class="read-progress" aria-hidden="true"></div>
@@ -343,7 +343,42 @@
     <div class="growth-intro">
       <span class="eyebrow">Growth and aging</span>
       <h3 id="growth-title">Growing Up <i>T. rex</i></h3>
-      <p>How can you tell how old a dinosaur was? Compare two thigh bones, then look inside a fossil shinbone for the marks left as it grew.</p>
+      <p>How old was this dinosaur? The clues are in its shinbone.</p>
+    </div>
+    <div class="growth-microscope">
+      <div class="growth-zoom" role="group" aria-label="Microscope magnification" hidden>
+        <button type="button" data-growth-zoom="slice" aria-pressed="true" aria-controls="growth-observation">Slice</button>
+        <button type="button" data-growth-zoom="marks" aria-pressed="false" aria-controls="growth-observation">Growth marks</button>
+        <button type="button" data-growth-zoom="split" aria-pressed="false" aria-controls="growth-observation">Split line</button>
+      </div>
+      <div class="growth-grid">
+        <div class="growth-plates">
+          <figure data-growth-panel="slice">
+            <div class="growth-plate">
+              <div class="growth-photo"><img src="assets/fossils/mor-1189-microscope.jpg" width="694" height="564" loading="lazy" alt="Whole cross-section of MOR 1189’s shinbone. A blue box picks out the bone tissue enlarged in the next view. Pale blue shading represents missing bone."></div>
+            </div>
+          </figure>
+          <figure data-growth-panel="marks">
+            <div class="growth-plate">
+              <div class="growth-photo"><img src="assets/fossils/mor-1189-microscope.jpg" width="694" height="564" loading="lazy" alt="Magnified bone tissue from MOR 1189. Blue arrows point to single growth marks. Purple arrows indicate closely grouped marks."></div>
+            </div>
+          </figure>
+          <figure data-growth-panel="split">
+            <div class="growth-plate">
+              <div class="growth-photo"><img src="assets/fossils/mor-1189-microscope.jpg" width="694" height="564" loading="lazy" alt="Closer view of a growth mark that appears as three lines on the right of the image and two on the left. Blue arrows pick out the lines."></div>
+            </div>
+          </figure>
+        </div>
+        <div class="growth-reading">
+          <div id="growth-observation" aria-live="polite" aria-atomic="true">
+            <p data-growth-observation="slice">The dark arcs formed as this bone grew thicker. The blue box shows where to look closer. The pale blue area marks missing bone.</p>
+            <p data-growth-observation="marks">Blue arrows point to single growth marks. Purple arrows point to groups of closely spaced marks. Some marks may record interruptions within a year.</p>
+            <p data-growth-observation="split">Follow the lines across the image. Three become two. Counting each visible line as a separate year could overestimate the animal’s age. Remodeling can also erase earlier marks.</p>
+          </div>
+          <p class="growth-context">A 2026 study estimated that this shinbone’s owner, MOR 1189, lived at least 10 years. Researchers refer the specimen to <i>T. rex</i>.</p>
+        </div>
+        <p class="growth-credit growth-microscope-credit"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12811967/#fig-3">Woodward and colleagues · Figure 3</a> · Cropped panels · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      </div>
     </div>
     <div class="growth-grid growth-comparison">
       <div>
@@ -376,40 +411,6 @@
         </article>
       </div>
     </div>
-    <div class="growth-microscope">
-      <h4>Look inside a fossil bone</h4>
-      <p>In a 2026 study, marks in this shinbone suggested that MOR 1189, a young tyrannosaur referred to <i>T. rex</i>, lived at least 10 years.</p>
-      <div class="growth-zoom" role="group" aria-label="Microscope magnification" hidden>
-        <button type="button" data-growth-zoom="slice" aria-pressed="true" aria-controls="growth-observation">Slice</button>
-        <button type="button" data-growth-zoom="marks" aria-pressed="false" aria-controls="growth-observation">Growth marks</button>
-        <button type="button" data-growth-zoom="split" aria-pressed="false" aria-controls="growth-observation">Split line</button>
-      </div>
-      <div class="growth-grid">
-        <div class="growth-plates">
-          <figure data-growth-panel="slice">
-            <div class="growth-plate">
-              <div class="growth-photo"><img src="assets/fossils/mor-1189-microscope.jpg" width="694" height="564" loading="lazy" alt="Whole cross-section of MOR 1189’s shinbone. A blue box picks out the bone tissue enlarged in the next view. Pale blue shading represents missing bone."></div>
-            </div>
-          </figure>
-          <figure data-growth-panel="marks">
-            <div class="growth-plate">
-              <div class="growth-photo"><img src="assets/fossils/mor-1189-microscope.jpg" width="694" height="564" loading="lazy" alt="Magnified bone tissue from MOR 1189. Blue arrows point to single growth marks. Purple arrows indicate closely grouped marks."></div>
-            </div>
-          </figure>
-          <figure data-growth-panel="split">
-            <div class="growth-plate">
-              <div class="growth-photo"><img src="assets/fossils/mor-1189-microscope.jpg" width="694" height="564" loading="lazy" alt="Closer view of a growth mark that appears as three lines on the right of the image and two on the left. Blue arrows pick out the lines."></div>
-            </div>
-          </figure>
-          <p class="growth-credit"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12811967/#fig-3">Woodward and colleagues · Figure 3</a> · Cropped panels · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        </div>
-        <div id="growth-observation" aria-live="polite" aria-atomic="true">
-          <p data-growth-observation="slice">The dark arcs formed as this bone grew thicker. The blue box shows where to look closer. The pale blue area marks missing bone.</p>
-          <p data-growth-observation="marks">Blue arrows point to single growth marks. Purple arrows point to groups of closely spaced marks. Some marks may record interruptions within a year.</p>
-          <p data-growth-observation="split">Follow the lines across the image. Three become two. Counting each visible line as a separate year could overestimate the animal’s age. Remodeling can also erase earlier marks.</p>
-        </div>
-      </div>
-    </div>
   </section>
 <div class="dossier"><article><h3>Classification</h3><p>Dinosauria · Theropoda · Tyrannosauridae · Tyrannosaurus rex. Named by Henry Fairfield Osborn in 1905. <a href="https://www.amnh.org/dinosaurs/tyrannosaurus-rex">AMNH</a></p></article><article><h3>Feeding ecology</h3><p>Its large skull and teeth were adaptations for feeding on other animals. Predation and scavenging are not mutually exclusive behaviors. Potential prey included horned dinosaurs and duck-billed dinosaurs. <a href="https://australian.museum/learn/dinosaurs/fact-sheets/tyrannosaurus-rex/">Australian Museum</a></p></article><article><h3>Ancient habitat</h3><p>Parts of present-day Montana and Wyoming were then lowland environments with rivers and floodplains. Sediment and plant fossils preserve clues to how those settings looked. <a href="#hell-creek">Explore the reconstructed floodplain</a></p></article><article><h3>Discovery history</h3><p>Early partial skeletons were collected in Wyoming and Montana by Barnum Brown in 1900 and 1902, before the formal naming of the species in 1905. <a href="https://australian.museum/learn/dinosaurs/fact-sheets/tyrannosaurus-rex/">Australian Museum</a></p></article><article><h3>What remains uncertain</h3><p>Exact coloration, individual behavior, maximum running speed and precise geographic range cannot be directly observed in fossils. Reconstructions and numerical estimates must be distinguished from preserved evidence.</p></article></div><details class="life-research"><summary>Read the research notes</summary><div class="dossier" id="research-notes"></div></details></section>
 <section id="timeline" class="panel"><span class="eyebrow">Deep time</span><h2>The age of dinosaurs</h2><div class="timeline" aria-label="Mesozoic timeline; highlighted end marks T. rex range"><i></i></div><div class="periods"><button data-period="triassic">Triassic</button><button data-period="jurassic">Jurassic</button><button data-period="cretaceous" aria-pressed="true">Cretaceous</button></div><p id="period-detail" aria-live="polite"></p></section>
@@ -417,7 +418,7 @@
 <section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol>
   <a class="chapter-next" href="triceratops.html" data-species-link="forward"><span>Next exhibit</span><strong>Meet Triceratops</strong></a>
 </section></main>
-<footer>Prehistoric World · Prototype 0.18.0 · Independent educational project</footer>
+<footer>Prehistoric World · Prototype 0.18.1 · Independent educational project</footer>
 <script src="app.js?v=0.10.1" type="module"></script>
 <script src="exhibit.js?v=0.16.0" type="module"></script>
 <script src="entrance.js?v=0.10.1" defer></script>

@@ -22,7 +22,11 @@
   gap: clamp(20px, 4vw, 42px);
   align-items: start;
 }
-.growth-comparison { padding-bottom: clamp(20px, 4vw, 36px); border-bottom: 1px solid var(--rule) }
+.growth-comparison {
+  margin-top: clamp(20px, 4vw, 36px);
+  padding-top: clamp(20px, 4vw, 36px);
+  border-top: 1px solid var(--rule);
+}
 
 .growth-specimens { display: grid; gap: 6px }
 .growth-specimens button {
@@ -74,10 +78,10 @@
 .growth-age a, .growth-credit { font-size: 13px }
 .growth-credit { margin: 8px 0 0; color: var(--muted) }
 
-.growth-microscope {
-  align-items: start;
-  padding-top: clamp(20px, 4vw, 36px);
-}
+.growth-microscope .growth-grid { row-gap: 10px }
+.growth-microscope-credit { grid-column: 1 / -1; margin: 0 }
+.growth-reading p { margin: 0 }
+.growth-context { padding-top: 8px; font-size: 14px; color: var(--muted) }
 .growth-plates figure { margin: 0 }
 .growth-plates figure + figure:not([hidden]) { margin-top: 10px }
 .growth-plates figure[hidden] + figure:not([hidden]) { margin-top: 0 }
@@ -126,11 +130,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin: 14px 0;
+  margin: 0 0 10px;
 }
 .growth-zoom button { min-height: 44px; padding-inline: 9px; font-size: 14px }
 #growth-observation { color: var(--muted) }
 @media (max-width: 760px) {
+  #trex-growth { scroll-margin-top: 58px }
+  .growth-exhibit { margin-inline: -8px; padding: 14px }
+  .growth-intro { margin-bottom: 12px }
   .growth-grid { grid-template-columns: minmax(0, 1fr) }
   .growth-age { border-inline-start: 0; padding-inline-start: 0 }
   .growth-zoom button { padding-inline: 6px; font-size: 13px }
