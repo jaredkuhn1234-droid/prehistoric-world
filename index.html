@@ -1,13 +1,13 @@
 <!doctype html><html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.17.0"><link rel="stylesheet" href="guided-tour.css?v=0.15.0">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore prehistoric life in an independent digital museum."><title>Prehistoric World | Digital Museum</title><link rel="stylesheet" href="style.css?v=0.19.1"><link rel="stylesheet" href="guided-tour.css?v=0.15.0">
 <link rel="stylesheet" href="field-exhibit.css?v=0.13.0">
 <link rel="stylesheet" href="fossil-case.css?v=0.16.0">
 <link rel="stylesheet" href="fossil-growth.css?v=0.18.1">
 <link rel="stylesheet" href="museum.css?v=0.19.0">
-<script src="species-transition.js?v=0.10.1"></script>
+<script src="species-transition.js?v=0.19.1"></script>
 </head>
 <body><a class="skip-link" href="#anatomy">Skip to the exhibit</a><div class="read-progress" aria-hidden="true"></div>
-<header><strong>PREHISTORIC WORLD <small> / DIGITAL MUSEUM</small></strong><nav aria-label="Museum"><a href="#explore-exhibits">Exhibits</a><a href="triceratops.html" data-species-link="forward">Triceratops</a><a class="marine-switch" href="mosasaurus.html" data-species-link="forward">Marine exhibits</a><a class="site-nav-wide" href="#geography">Fossil map</a><a class="site-nav-wide" href="#timeline">Timeline</a><a class="site-nav-wide" href="#sources">Sources</a></nav></header>
+<header><strong>PREHISTORIC WORLD <small> / DIGITAL MUSEUM</small></strong><nav aria-label="Museum"><a href="#explore-exhibits">Exhibits</a><a href="triceratops.html" data-species-link="forward">Triceratops</a><a class="marine-switch" href="mosasaurus.html" data-species-link="forward" data-exhibit-environment="marine">Marine exhibits</a><a class="site-nav-wide" href="#geography">Fossil map</a><a class="site-nav-wide" href="#timeline">Timeline</a><a class="site-nav-wide" href="#sources">Sources</a></nav></header>
 <main>
 <section class="hero">
 <div class="book-intro" hidden>
@@ -25,7 +25,7 @@
 <section id="explore-exhibits" class="museum-explore" aria-labelledby="explore-title">
   <div class="museum-explore-heading">
     <h2 id="explore-title">Explore the exhibits</h2>
-    <a class="marine-switch" href="mosasaurus.html" data-species-link="forward">Marine exhibits <span aria-hidden="true">→</span></a>
+    <a class="marine-switch" href="mosasaurus.html" data-species-link="forward" data-exhibit-environment="marine">Marine exhibits <span aria-hidden="true">→</span></a>
   </div>
   <div class="land-exhibits">
     <a href="#skeleton-3d">
@@ -436,8 +436,8 @@
 <section id="sources"><h2>Research & sources</h2><p>Measurements are estimates. The size comparison is schematic.</p><p>The entrance artwork is an original generated reconstruction. Color, soft tissues and the scene are interpretive. The anatomy exhibit uses a published skeletal reconstruction of SUE. Reconstructed structures and body contours include interpretation.</p><ol id="references"></ol>
   <a class="chapter-next" href="triceratops.html" data-species-link="forward"><span>Next exhibit</span><strong>Meet Triceratops</strong></a>
 </section></main>
-<footer>Prehistoric World · Prototype 0.19.0 · Independent educational project</footer>
-<script src="app.js?v=0.19.0" type="module"></script>
+<footer>Prehistoric World · Prototype 0.19.1 · Independent educational project</footer>
+<script src="app.js?v=0.19.1" type="module"></script>
 <script src="exhibit.js?v=0.16.0" type="module"></script>
 <script src="entrance.js?v=0.10.1" defer></script>
 <script src="fossil-viewer.js?v=0.8.0" type="module"></script>

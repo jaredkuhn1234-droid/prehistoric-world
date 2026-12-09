@@ -91,7 +91,7 @@ Use the T. rex and Triceratops pages as references for a sourced account of clas
 
 ## Land and marine exhibits
 
-The entrance links to the T. rex and Triceratops exhibits and opens the existing shared scale comparison. The **Marine exhibits** link leads to `mosasaurus.html`, which links back to the land exhibits. The catalog search includes Mosasaurus.
+The entrance links to the T. rex and Triceratops exhibits and opens the existing shared scale comparison. The **Marine exhibits** link leads to `mosasaurus.html`, which links back to the land exhibits. The catalog search includes Mosasaurus. Links tagged with `data-exhibit-environment="marine"` use the wave transition when entering a marine page. Marine pages use the same attribute on the body so their outgoing exhibit links lower the wave when landing. Reduced motion and the page’s **Pause motion** control skip the animation. Run `node scripts/species-wave-smoke.cjs` to verify navigation and motion preferences.
 
 Big John’s investigation pairs the existing opening photograph with [D’Anastasio et al., Figure 3b](https://www.nature.com/articles/s41598-022-08033-2/figures/3), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site displays panel b of the resized composite, with its arrows and scale bar. The intact comparison uses [Chris Woodrich’s photograph of a Royal Tyrrell Museum skull cast](https://commons.wikimedia.org/wiki/File:Triceratops_horridus_(TMP_1982.006.0001,_skull),_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg), resized under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The exhibit distinguishes the healing evidence from the proposed horn strike.
 
