@@ -23,6 +23,25 @@ async function checkGrowth(browser, width) {
     const age = exhibit.locator("#growth-age");
     const microscope = exhibit.getByRole("group", { name: "Microscope magnification" });
     await microscope.waitFor();
+    if (mobile) {
+      const layout = await exhibit.evaluate(section => {
+        const bounds = selector => section.querySelector(selector).getBoundingClientRect().toJSON();
+        return {
+          controls: bounds(".growth-zoom"),
+          image: bounds('[data-growth-panel="slice"] .growth-plate'),
+          note: bounds("#growth-observation"),
+          comparison: bounds(".growth-comparison"),
+          viewport: innerHeight,
+        };
+      });
+      assert.ok(layout.controls.top >= 0 && layout.controls.bottom <= layout.image.top);
+      assert.ok(layout.image.bottom <= layout.note.top && layout.note.bottom <= layout.viewport,
+        "The first microscope image and its explanation should fit on screen without scrolling");
+      assert.ok(layout.note.bottom <= layout.comparison.top);
+      if (process.env.EXHIBIT_SCREENSHOTS) {
+        await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/growth-entry-" + width + ".png" });
+      }
+    }
     assert.equal(await younger.getAttribute("aria-pressed"), "true");
     await age.getByRole("heading", { name: "At least 12 growth cycles" }).waitFor();
 
@@ -67,6 +86,11 @@ async function checkGrowth(browser, width) {
     await page.goto(new URL("#fossil-3d", base).href);
     await page.locator("#fossil-3d").getByRole("link", { name: "See growth marks inside a fossil shinbone" }).click();
     await page.waitForURL(exhibitURL);
+    if (mobile) {
+      await page.goto(new URL("#biology", base).href);
+      const { y, height } = await exhibit.locator("figure:visible .growth-plate").boundingBox();
+      assert.ok(y >= 0 && y + height <= 740, "The first image should also fit when entering from Life history");
+    }
     assert.deepEqual(errors, []);
     console.log("Growth specimen evidence, calibrated comparison and microscope passed at " + width + "px");
   } finally {
