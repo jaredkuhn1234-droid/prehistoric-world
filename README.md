@@ -75,6 +75,12 @@ Run `node scripts/narrated-tour-smoke.cjs` against the local server to check aud
 - The Late Cretaceous views use regional crops of `Data/png_equirect/equirectangular_80.png` and `equirectangular_70.png` from [Kocsis and Scotese’s PaleoCoastlines v7.1](https://doi.org/10.5281/zenodo.4297693) under CC BY 4.0. Both use the same crop (1200 × 792 at +650+135) so the reconstructions can be compared.
 - Anatomy and the 3D tour share fossil photo metadata and attribution in `data/trex-fossils.js` and `fossil-evidence.js`. In the 3D viewer, AMNH 5027 remains the scanned mount and the evidence panel names its separately photographed specimens.
 
+### Growing Up T. rex
+
+The growth exhibit in Life History compares femoral circumference for TCMI 2003.66.1 and FMNH PR 2081 using Zanno and Napoli’s [Supplementary Information, sections SI.1.6 and SI.5.b.iv](https://doi.org/10.1038/s41586-025-09801-6). The wider comparison uses a shared 0–60 cm scale. SUE’s age is a published estimate and the younger specimen’s preserved growth cycles provide a lower bound.
+
+The three microscope views use [figure 3 from Woodward, Myhrvold and Horner (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12811967/#fig-3), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site crops the original figure into its three panels in CSS, retaining the arrows and scale bars. Run `node scripts/fossil-growth-smoke.cjs` to verify the scale, interactions and evidence links.
+
 ### Visitor navigation
 
 Both exhibit pages use the same chapter navigation. On narrow screens, the **Chapters** button opens a list and displays the current chapter when closed. Each chapter offers a next stop. Add new chapters to the page’s chapter navigation in reading order and use `data-next-label` on a destination link to describe what visitors will find. Run `node scripts/chapter-navigation-smoke.cjs` for touch, keyboard and desktop checks.
