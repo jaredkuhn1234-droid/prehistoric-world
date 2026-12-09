@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Dive into a Late Cretaceous sea and rotate a real Mosasaurus hoffmannii tooth fossil in 3D.">
   <title>Mosasaurus | Prehistoric World</title>
-  <link rel="stylesheet" href="style.css?v=0.19.1">
+  <link rel="stylesheet" href="style.css?v=0.19.2">
   <link rel="stylesheet" href="museum.css?v=0.19.0">
   <link rel="stylesheet" href="mosasaurus.css?v=0.19.0">
-  <script src="species-transition.js?v=0.19.1"></script>
+  <script src="species-transition.js?v=0.19.2"></script>
 </head>
 <body class="species-page marine-page" data-exhibit-environment="marine">
   <a class="skip-link" href="#marine-fossil">Skip to the exhibit</a>
@@ -34,7 +34,7 @@
         <a class="cta" href="#marine-fossil">Examine a fossil tooth <span aria-hidden="true">↓</span></a>
       </div>
       <a class="scene-credit" href="#marine-sources">Speculative life reconstruction</a>
-      <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+      <div class="hero-controls"><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><button class="ambience-toggle" type="button" aria-pressed="false" hidden>Sound <span aria-hidden="true">off</span></button></div>
     </section>
     <nav class="chapter-nav" aria-label="Marine chapters">
       <button type="button" class="chapter-toggle" aria-controls="chapter-links" aria-expanded="false" hidden>
@@ -46,7 +46,8 @@
         <a href="#marine-discovery" data-next-label="Follow the fossils to Europe">Fossil discoveries</a>
         <a href="#marine-sources" data-next-label="Follow the research">Research</a>
       </div>
-    </nav>
+      <button class="ambience-toggle" type="button" aria-pressed="false" hidden>Sound <span aria-hidden="true">off</span></button>
+</nav>
 
     <section id="marine-fossil">
       <span class="eyebrow">Fossil evidence · Université de Liège</span>
@@ -114,11 +115,13 @@
         <li><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Université de Liège · Specimen and source model</a></li>
       </ul>
       <p>The underwater entrance is an original speculative life reconstruction. Coloration, soft tissues, and the scene are interpretive.</p>
+      <p class="visual-credit">Ocean ambience uses a modern surf recording. <a href="https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg">Luftrum · Oceanwavescrushing</a> · Filtered and looped · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
       <a class="chapter-next" href="./#explore-exhibits" data-species-link="backward"><span>Explore more</span><strong>Return to land exhibits</strong></a>
     </section>
   </main>
   <footer>Prehistoric World · Marine exhibits · Independent educational project</footer>
   <script src="marine-tooth.js?v=0.19.0" type="module"></script>
-  <script src="navigation.js?v=0.19.0" type="module"></script>
+  <script src="exhibit-ambience.js?v=0.19.2" type="module"></script>
+<script src="navigation.js?v=0.19.0" type="module"></script>
 </body>
 </html>

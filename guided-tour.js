@@ -195,6 +195,8 @@ const playback = createTourPlayback(narration, track, stops.map(stop => track.cu
     finishedTour = finished;
     narrationButton.textContent = playing ? "Stop tour" : finished ? "Replay tour" : "Play tour";
     muteButton.textContent = muted ? "Unmute" : "Mute";
+    document.documentElement.toggleAttribute("data-narration-audible", playing && !muted);
+    document.dispatchEvent(new Event("pw:narration-change"));
   },
   onError(message) {
     narrationStatus.textContent = message;

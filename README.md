@@ -89,6 +89,16 @@ Both exhibit pages use the same chapter navigation. On narrow screens, the **Cha
 
 Use the T. rex and Triceratops pages as references for a sourced account of classification, anatomy, size, feeding, habitat, growth, fossil discoveries and open scientific questions. Distinguish photographs of fossils from reconstructions, estimates and hypotheses. Where a documented, reusable 3D model exists, give it anatomy stops paired with specimen evidence and a labeled static fallback. Test the page and interactive features at desktop and phone widths.
 
+## Exhibit ambience
+
+The **Sound** controls opt into a local looping recording. The preference follows visitors between pages in the current tab, and the control offers a resume action when a browser requires a fresh gesture. A Web Audio gain ramp fades the sound at animated page transitions and while the narrated land tour is audible. The recordings are modern soundscapes for atmosphere.
+
+- Jungle uses [Amada44’s Phuket rainforest recording](https://commons.wikimedia.org/wiki/File:Jungle_Sound_Thailand_Phuket.flac) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), trimmed, level-adjusted and crossfaded into a loop.
+- Ocean uses [Luftrum’s Røsnæs surf recording](https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), filtered for a muffled underwater sound, level-adjusted and crossfaded into a loop.
+- The wave surface texture is cropped from the site’s original underwater entrance artwork.
+
+Run `node scripts/ambience-smoke.cjs` to verify playback, sound changes between exhibits, and the browser activation fallback.
+
 ## Land and marine exhibits
 
 The entrance links to the T. rex and Triceratops exhibits and opens the existing shared scale comparison. The **Marine exhibits** link leads to `mosasaurus.html`, which links back to the land exhibits. The catalog search includes Mosasaurus. Links tagged with `data-exhibit-environment="marine"` use the wave transition when entering a marine page. Marine pages use the same attribute on the body so their outgoing exhibit links lower the wave when landing. Reduced motion and the page’s **Pause motion** control skip the animation. Run `node scripts/species-wave-smoke.cjs` to verify navigation and motion preferences.
