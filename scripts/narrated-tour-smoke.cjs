@@ -33,6 +33,15 @@ async function checkDesktop(browser) {
   page.on("pageerror", error => errors.push(error.message));
 
   try {
+    await page.addInitScript(() => {
+      const scrollToNote = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (options) {
+        if (this.id !== "rex-tour-mount") return scrollToNote.call(this, options);
+        // Let a scroll update arrive while the guided section is still below the fold.
+        window.dispatchEvent(new Event("scroll"));
+        setTimeout(() => scrollToNote.call(this, options), 300);
+      };
+    });
     await page.goto(base);
     const audio = page.locator(".guide-stage audio");
     assert.equal(files.size, 0);
