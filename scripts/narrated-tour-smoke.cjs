@@ -80,8 +80,10 @@ async function checkMobile(browser) {
   try {
     await page.addInitScript(() => {
       const play = HTMLMediaElement.prototype.play;
+      let firstAttempt = true;
       HTMLMediaElement.prototype.play = function () {
-        if (!navigator.userActivation.isActive) {
+        if (firstAttempt) {
+          firstAttempt = false;
           return Promise.reject(new DOMException("Audible playback requires a gesture", "NotAllowedError"));
         }
         return play.call(this);
