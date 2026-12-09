@@ -648,7 +648,7 @@ html.skeleton-inspecting { overflow: hidden }
   .skeleton-tour-fossils .fossil-photo img { width: 100%; height: auto; max-height: 158px; object-fit: contain; object-position: left top }
 }
 
-html[data-species-turn]::after {
+html[data-species-turn]:not([data-species-wave])::after {
   --leaf-side: 1;
   content: "";
   position: fixed;
@@ -663,8 +663,8 @@ html[data-species-turn]::after {
   transform-origin: center;
 }
 html[data-species-direction="backward"]::after { --leaf-side: -1 }
-html[data-species-turn="cover"]::after { animation: species-turn-cover 320ms cubic-bezier(.52,.06,.31,1) both }
-html[data-species-turn="reveal"]::after { animation: species-turn-reveal 430ms cubic-bezier(.38,.05,.25,1) both }
+html[data-species-turn="cover"]:not([data-species-wave])::after { animation: species-turn-cover 320ms cubic-bezier(.52,.06,.31,1) both }
+html[data-species-turn="reveal"]:not([data-species-wave])::after { animation: species-turn-reveal 430ms cubic-bezier(.38,.05,.25,1) both }
 @keyframes species-turn-cover {
   from { transform: perspective(1100px) translateX(calc(110% * var(--leaf-side))) rotateY(calc(-22deg * var(--leaf-side))); }
   to { transform: none }
@@ -673,8 +673,65 @@ html[data-species-turn="reveal"]::after { animation: species-turn-reveal 430ms c
   from { transform: none }
   to { transform: perspective(1100px) translateX(calc(-112% * var(--leaf-side))) rotateY(calc(24deg * var(--leaf-side))); }
 }
+
+/* The wave sits above the viewport at rest so the crest clears even on tall screens. */
+html[data-species-turn][data-species-wave]::before,
+html[data-species-turn][data-species-wave]::after {
+  content: "";
+  position: fixed;
+  inset: -27vh -12vw -14vh;
+  pointer-events: none;
+  transform-origin: 45% 18%;
+  clip-path: polygon(0 16%, 8% 17%, 15% 15%, 22% 12%, 28% 8%, 34% 5%, 39% 4%, 44% 5%, 49% 7%, 54% 10%, 61% 13%, 69% 14%, 78% 12%, 87% 10%, 94% 10%, 100% 12%, 100% 100%, 0 100%);
+  clip-path: shape(
+    from 0% 16%,
+    curve to 39% 4% with 14% 20% / 30% 3%,
+    curve to 69% 14% with 48% 4% / 57% 15%,
+    curve to 100% 12% with 80% 13% / 90% 7%,
+    line to 100% 100%, line to 0% 100%, close
+  );
+  will-change: transform, opacity;
+}
+html[data-species-turn][data-species-wave]::before {
+  z-index: 60;
+  top: calc(-27vh - clamp(7px, 1.2vw, 15px));
+  background:
+    repeating-linear-gradient(112deg, #a8e0e47a 0 2.5%, transparent 4% 7%),
+    linear-gradient(105deg, #408797, #d4f3f0 35%, #86c6ce 66%, #317288);
+}
+html[data-species-turn][data-species-wave]::after {
+  z-index: 61;
+  background:
+    radial-gradient(ellipse at 41% 8%, #64bbca99, transparent 51%),
+    repeating-linear-gradient(155deg, #a0d9e50a 0 2%, transparent 4% 12%),
+    linear-gradient(172deg, #20748c, #0d3d54 44%, #091b2b 90%);
+}
+html[data-species-turn="cover"][data-species-wave]::before,
+html[data-species-turn="cover"][data-species-wave]::after {
+  animation: species-wave-cover 620ms cubic-bezier(.54,.08,.27,1) both;
+}
+html[data-species-turn="reveal"][data-species-wave="dive"]::before,
+html[data-species-turn="reveal"][data-species-wave="dive"]::after {
+  animation: species-wave-dive 640ms cubic-bezier(.28,.04,.32,1) both;
+}
+html[data-species-turn="reveal"][data-species-wave="surface"]::before,
+html[data-species-turn="reveal"][data-species-wave="surface"]::after {
+  animation: species-wave-surface 700ms cubic-bezier(.47,.05,.31,1) both;
+}
+@keyframes species-wave-cover {
+  from { transform: translateY(106%) rotate(-5deg) }
+  to { transform: none }
+}
+@keyframes species-wave-dive {
+  from { transform: none; opacity: 1 }
+  to { transform: translateY(-12%) scale(1.035); opacity: 0 }
+}
+@keyframes species-wave-surface {
+  from { transform: none }
+  to { transform: translateY(106%) rotate(4deg) }
+}
 @media (prefers-reduced-motion: reduce) {
-  html[data-species-turn]::after { display: none }
+  html[data-species-turn]::after, html[data-species-wave]::before { display: none }
 }
 
 .triceratops-page .skeleton-tour-stage {

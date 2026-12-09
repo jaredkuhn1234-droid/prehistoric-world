@@ -5,8 +5,25 @@
   let leaving = false;
   let cancelDeparture;
 
+  const transitions = {
+    page: { cover: ["species-turn-cover", 490], reveal: ["species-turn-reveal", 590] },
+    dive: { cover: ["species-wave-cover", 780], reveal: ["species-wave-dive", 790] },
+    surface: { cover: ["species-wave-cover", 780], reveal: ["species-wave-surface", 850] },
+  };
+
   function motionAllowed() {
     return !motion.matches && !root.classList.contains("motion-paused");
+  }
+
+  function clearTransition() {
+    delete root.dataset.speciesTurn;
+    delete root.dataset.speciesDirection;
+    delete root.dataset.speciesWave;
+  }
+
+  function prepareTransition(direction, effect) {
+    root.dataset.speciesDirection = direction;
+    if (effect !== "page") root.dataset.speciesWave = effect;
   }
 
   function afterAnimation(name, fallback, complete) {
@@ -36,18 +53,16 @@
 
   if (arrival?.path === location.pathname + location.search &&
       Date.now() - arrival.time < 20000 && motionAllowed()) {
+    const effect = arrival.effect === "dive" || arrival.effect === "surface" ? arrival.effect : "page";
     root.dataset.speciesArrival = "";
-    root.dataset.speciesDirection = arrival.direction;
+    prepareTransition(arrival.direction, effect);
     root.dataset.speciesTurn = "hold";
     document.addEventListener("DOMContentLoaded", () => {
       const image = document.querySelector(".hero-scene img");
       const ready = image?.decode ? image.decode().catch(() => {}) : Promise.resolve();
       const timeout = new Promise(resolve => setTimeout(resolve, 550));
       Promise.race([ready, timeout]).then(() => {
-        afterAnimation("species-turn-reveal", 590, () => {
-          delete root.dataset.speciesTurn;
-          delete root.dataset.speciesDirection;
-        });
+        afterAnimation(...transitions[effect].reveal, clearTransition);
         root.dataset.speciesTurn = "reveal";
       });
     }, { once: true });
@@ -67,10 +82,14 @@
       return;
     }
 
+    const direction = link.dataset.speciesLink;
+    const effect = link.dataset.exhibitEnvironment === "marine" ? "dive"
+      : document.body.dataset.exhibitEnvironment === "marine" ? "surface" : "page";
     try {
       sessionStorage.setItem(key, JSON.stringify({
         path: destination.pathname + destination.search,
-        direction: link.dataset.speciesLink,
+        direction,
+        effect,
         time: Date.now(),
       }));
     } catch {
@@ -79,8 +98,8 @@
 
     event.preventDefault();
     leaving = true;
-    root.dataset.speciesDirection = link.dataset.speciesLink;
-    cancelDeparture = afterAnimation("species-turn-cover", 490, () => location.assign(destination.href));
+    prepareTransition(direction, effect);
+    cancelDeparture = afterAnimation(...transitions[effect].cover, () => location.assign(destination.href));
     root.dataset.speciesTurn = "cover";
   });
 
@@ -88,7 +107,6 @@
   addEventListener("pageshow", event => {
     if (!event.persisted) return;
     leaving = false;
-    delete root.dataset.speciesTurn;
-    delete root.dataset.speciesDirection;
+    clearTransition();
   });
 })();

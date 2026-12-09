@@ -35,6 +35,7 @@ export const creatures = [
     period: "Late Cretaceous",
     diet: "Carnivore",
     region: "Marine",
+    environment: "marine",
     url: "mosasaurus.html",
     thumbnail: "assets/mosasaurus-current-mobile.webp",
   },

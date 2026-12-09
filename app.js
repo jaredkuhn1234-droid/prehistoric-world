@@ -1,4 +1,4 @@
-import { creatures } from "./data/creatures.js?v=0.19.0";
+import { creatures } from "./data/creatures.js?v=0.19.1";
 
 const [rex, triceratops] = creatures;
 const search = document.querySelector("#search");
@@ -15,6 +15,7 @@ function updateCollection() {
     const link = document.createElement("a");
     link.href = creature.url;
     if (!creature.url.startsWith("#")) link.dataset.speciesLink = "forward";
+    if (creature.environment) link.dataset.exhibitEnvironment = creature.environment;
     link.className = "result-card collection-entry";
 
     const thumbnail = document.createElement("img");
