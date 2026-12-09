@@ -51,6 +51,7 @@ let scrollFrame = 0;
 let autoStarted = false;
 let autoTimer = 0;
 let finishedTour = false;
+let reachedTour = false;
 
 function motionPaused() {
   return reduceMotion.matches || document.documentElement.classList.contains("motion-paused");
@@ -91,7 +92,8 @@ function updateStop() {
   scrollFrame = 0;
   if (playback.playing) {
     const { top, bottom } = guide.getBoundingClientRect();
-    if (top >= innerHeight || bottom <= 64) playback.stop();
+    if (top < innerHeight && bottom > 64) reachedTour = true;
+    else if (reachedTour) playback.stop();
     return;
   }
   const top = parseFloat(getComputedStyle(stage).top);
@@ -200,6 +202,7 @@ const playback = createTourPlayback(narration, track, stops.map(stop => track.cu
 
 function startTour(index) {
   autoStarted = true;
+  reachedTour = false;
   clearTimeout(autoTimer);
   if (manual) setManual(false);
   playback.start(index);
