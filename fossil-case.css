@@ -1,0 +1,79 @@
+.fossil-case {
+  --case-brass: #dcbc84;
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(24px, 4vw, 46px);
+}
+
+.case-intro { max-width: 630px }
+.case-intro h2 { margin-bottom: .24em }
+.case-intro p { color: var(--muted); margin: 0 0 24px }
+.case-inspection {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.case-plate { margin: 0 }
+.case-image { position: relative; border: 1px solid var(--rule); background: #101b16 }
+.case-image img { display: block; width: 100%; height: auto }
+.case-reticle {
+  position: absolute;
+  left: var(--point-x);
+  top: var(--point-y);
+  width: clamp(23px, 4.5vw, 39px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffe4a8;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #151d16bb, 0 0 13px #ffce74af;
+}
+.case-reticle::before, .case-reticle::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  background: #ffe4a8;
+  content: "";
+}
+.case-reticle::before { width: 7px; height: 1px }
+.case-reticle::after { width: 1px; height: 7px }
+.case-reticle[data-part="tooth"] { --point-x: 49%; --point-y: 66% }
+.case-reticle[data-part="vertebrae"] { --point-x: 29%; --point-y: 47% }
+.case-reticle[data-part="healing"] { --point-x: 56%; --point-y: 41% }
+.case-plate figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.case-plate figcaption span { color: var(--case-brass); font-variant-numeric: tabular-nums }
+
+.case-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 17px;
+}
+.case-controls button { min-height: 44px; padding-inline: 12px }
+.case-reading h3 { margin: 0 0 8px }
+.case-controls[hidden] + #bite-observation [data-case-observation] + [data-case-observation] { margin-top: 20px }
+.case-reading p { margin: 0 0 16px }
+.case-links { display: flex; flex-wrap: wrap; gap: 0 20px }
+.case-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: .22em }
+.case-source { margin: 18px 0 0; color: var(--muted); font-size: 14px }
+
+@media (max-width: 760px) {
+  .case-inspection { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .case-intro p { margin-bottom: 16px }
+  .case-controls:not([hidden]) { margin-bottom: 13px }
+}
+@media (max-width: 425px) {
+  .case-controls button { font-size: 14px; padding-inline: 8px }
+  .case-links { font-size: 14px; column-gap: 12px }
+}
+@media (min-width: 761px) {
+  #bite-observation { min-height: 144px }
+}

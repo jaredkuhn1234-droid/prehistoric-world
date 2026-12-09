@@ -91,12 +91,12 @@ async function check(browser, name, viewport, reducedMotion) {
   await page.locator("#anatomy .fossil-photo img").evaluate(img => img.decode());
 
   const sites = page.locator("#map-controls button");
-  assert.equal(await sites.count(), 5);
+  assert.equal(await sites.count(), 6);
   for (const site of await sites.all()) {
     await site.click();
     assert.equal(await site.getAttribute("aria-pressed"), "true");
   }
-  assert.match(await page.locator("#map-detail").textContent(), /Wankel.*Hell Creek Formation/s);
+  assert.match(await page.locator("#map-detail").textContent(), /Healed hadrosaur tail.*Hell Creek Formation/s);
   await page.locator("#map-controls").getByRole("button", { name: "Scotty", exact: true }).click();
   assert.match(await page.locator("#map-detail").textContent(), /Scotty.*Frenchman Formation/s);
   await page.locator("#map-markers .exhibit-marker").nth(1).click();
