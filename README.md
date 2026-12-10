@@ -116,3 +116,9 @@ Run `node scripts/land-and-sea-smoke.cjs` against the local server to test the e
 The scene images are original speculative reconstructions. The Hell Creek fossil leaf reuses the credited field-exhibit photo. The Maastricht fossil asset is cropped to panels A and B of [Stijn Goolaerts’s micro-CT figure of sea urchin IRSNB 11513](https://doi.org/10.20341/gb.2025.011), retaining the figure’s labels and scale bar under the [journal’s CC BY-NC-SA 4.0 license](https://doaj.org/toc/1374-8505). The text distinguishes observed punctures from the proposed identity of the animal that made them.
 
 Run `node scripts/habitat-exhibit-smoke.cjs` to check the entrance, switch, fossil evidence, history, ambience and no-JavaScript fallback.
+
+### How Mosasaurus hunted
+
+The marine investigation pairs three documented fossils with a keyboard- and touch-accessible Tooth / Jaw / Bite marks switch. The crown loads its existing 3D asset on request. Its two hotspots use surface positions sampled from that mesh, with matching feature notes available on the static preview. The jaw and sea urchin reuse the credited images from the original marine and Land & Sea exhibits. The annotated scan marks S1 and S2 in Goolaerts’s published figure and describes the proposed predator and evidence of healing separately.
+
+Run `node scripts/marine-investigation-smoke.cjs` to check the tabs, evidence, model hotspots, photograph enlargement and fallback.

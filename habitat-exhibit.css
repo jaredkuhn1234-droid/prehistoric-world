@@ -156,28 +156,3 @@
   text-underline-offset: 3px;
 }
 .habitat-enlarge > span { display: flex; align-items: center; gap: 4px; min-height: 44px; font-size: 13px }
-.habitat-viewer {
-  width: min(900px, calc(100% - 24px));
-  max-height: calc(100% - 24px);
-  padding: 0;
-  border: 1px solid var(--habitat-accent);
-  color: var(--ink);
-  background: #102023;
-}
-.habitat-viewer::backdrop { background: #050c10de }
-.habitat-viewer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 12px;
-}
-.habitat-viewer h2 { margin: 0; font-size: clamp(22px, 4vw, 36px) }
-.habitat-viewer-bar button { min-height: 44px }
-.habitat-viewer img {
-  display: block;
-  width: 100%;
-  max-height: 75svh;
-  object-fit: contain;
-  background: #090b0b;
-}

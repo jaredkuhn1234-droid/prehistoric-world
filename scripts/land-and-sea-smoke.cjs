@@ -49,7 +49,7 @@ async function checkRoute(browser, width) {
     await snapshot(page, "marine-entrance-" + width);
     assert.deepEqual(modelRequests, [], "The marine scan should load only after a visitor requests it");
 
-    await page.getByRole("link", { name: "Examine a fossil tooth" }).click();
+    await page.getByRole("link", { name: "Investigate how it hunted" }).click();
     const stage = page.locator("#marine-tooth-stage");
     const open = stage.getByRole("button", { name: "Rotate the tooth in 3D" });
     if (mobile) await open.tap();

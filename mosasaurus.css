@@ -45,3 +45,127 @@
   .marine-hero .hero-scene img { object-position: 49% 25% }
   .marine-hero::after { background: linear-gradient(0deg, #09141bf7 0%, #09141b9c 38%, transparent 75%) }
 }
+
+.marine-investigation h2 { margin-bottom: .25em }
+.marine-investigation > .section-intro { margin: 0 0 clamp(16px, 3vw, 30px) }
+.hunt-tabs:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--rule);
+  background: #102630;
+}
+.hunt-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 4px 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.hunt-tabs a:hover { background: #1d3c47 }
+.hunt-tabs a[aria-selected="true"] { background: #183642; color: #c9f3f5; border-bottom-color: var(--gold) }
+.hunt-tabs a:focus-visible { outline-offset: -5px }
+.hunt-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(16px, 3.5vw, 52px);
+  padding-block: clamp(18px, 3vw, 33px);
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 80px;
+}
+.hunt-plate { min-width: 0; margin: 0 }
+.hunt-plate .visual-credit { margin: 7px 0 0; line-height: 1.48 }
+.hunt-tooth-viewport {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+}
+.marine-tooth-stage .fossil-viewer-poster, .marine-tooth-stage model-viewer { height: 100%; aspect-ratio: auto }
+.marine-tooth-stage .fossil-viewer-poster { display: grid; place-items: center }
+.marine-tooth-stage .fossil-viewer-poster[hidden] { display: none }
+.marine-tooth-stage .fossil-viewer-poster img { display: block; width: 100%; height: auto }
+.hunt-stage-controls:has(button:not([hidden])) {
+  padding: 7px 10px;
+  background: #10252e;
+  border-top: 1px solid var(--rule);
+}
+.hunt-stage-controls button { min-height: 44px; position: static; font-size: 13px }
+.marine-tooth-stage .fossil-3d-pin {
+  position: relative;
+  isolation: isolate;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+}
+.marine-tooth-stage .fossil-3d-pin::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border: 2px solid #b7e7e7;
+  border-radius: 50%;
+  background: #132b38;
+}
+.marine-tooth-stage .fossil-3d-pin[aria-pressed="true"] { background: transparent; color: #10232e; box-shadow: none }
+.marine-tooth-stage .fossil-3d-pin[aria-pressed="true"]::before { background: #b7e7e7; box-shadow: 0 0 0 3px #b7e7e744 }
+.hunt-image { position: relative; width: 100% }
+.hunt-image img { display: block; width: 100%; height: auto }
+.hunt-photo-link {
+  display: block;
+  border: 1px solid var(--rule);
+  color: #c8eff0;
+  background: #0a151b;
+  text-underline-offset: 4px;
+}
+.hunt-photo-link:hover { border-color: var(--gold) }
+.hunt-enlarge-label { display: flex; align-items: center; min-height: 44px; padding: 4px 10px; gap: 6px; font-size: 13px }
+.hunt-photo-link .hunt-bite-ring,
+.hunt-photo-link .hunt-jaw-row { position: absolute; pointer-events: none }
+.hunt-tooth-pointer, .hunt-bite-ring {
+  position: absolute;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #b7e7e7;
+  box-shadow: 0 0 0 1px #0a1820, inset 0 0 0 1px #0a1820;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hunt-tooth-pointer[data-point="tip"] { top: 12%; left: 52.8% }
+.hunt-tooth-pointer[data-point="edge"] { top: 45%; left: 48% }
+.hunt-bite-s1 { left: 35.5%; top: calc((100% - 44px) * .685) }
+.hunt-bite-s2 { left: 14.4%; top: calc((100% - 44px) * .65) }
+.hunt-jaw-row {
+  left: 13%;
+  right: 18%;
+  top: calc((100% - 44px) * .38);
+  height: 9px;
+  border: 2px solid #b7e7e7;
+  border-top: 0;
+  filter: drop-shadow(0 1px 1px #0b1719);
+}
+.hunt-reading { min-width: 0 }
+.hunt-reading h3 { font-size: clamp(26px, 3.5vw, 40px); margin: 4px 0 8px }
+.hunt-reading p { margin: 0 0 10px }
+.hunt-parts:not([hidden]) { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 8px }
+.hunt-parts button { min-height: 44px; font-size: 14px; background: #132a35; border-color: var(--rule) }
+.hunt-parts button[aria-pressed="true"] { background: var(--gold); color: #0b2130 }
+.hunt-observation { padding: 8px 0 0 12px; margin-block: 10px; border-left: 1px solid var(--gold) }
+.hunt-observation h4 { font-size: 15px; margin: 0 0 4px; color: #cee9e9 }
+.hunt-source { display: block; width: fit-content; margin: 7px 0; font-size: 14px }
+
+@media (max-width: 760px) {
+  main > .marine-investigation { scroll-margin-top: 58px }
+  .marine-investigation h2 { font-size: clamp(31px, 8vw, 43px) }
+  .marine-investigation > .section-intro { margin-bottom: 14px; font-size: 15px; line-height: 1.45 }
+  .hunt-tabs a { min-height: 44px; padding-inline: 4px; font-size: 14px; white-space: nowrap }
+  .hunt-panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 14px }
+  .hunt-reading .eyebrow { font-size: 11px; letter-spacing: .1em }
+  .hunt-reading p { font-size: 15px }
+  .hunt-tooth-viewport { aspect-ratio: 16 / 9 }
+}
