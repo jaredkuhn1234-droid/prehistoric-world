@@ -697,8 +697,8 @@ html[data-species-turn="reveal"]:not([data-species-wave])::after { animation: sp
 @property --crest-y { syntax: "<percentage>"; inherits: false; initial-value: 5%; }
 
 /* The wave sits above the viewport at rest so the crest clears even on tall screens. */
-html[data-species-turn][data-species-wave]::before,
-html[data-species-turn][data-species-wave]::after {
+:is(html, .habitat-wave)[data-species-turn][data-species-wave]::before,
+:is(html, .habitat-wave)[data-species-turn][data-species-wave]::after {
   content: "";
   position: fixed;
   inset: -27vh -12vw -14vh;
@@ -714,7 +714,7 @@ html[data-species-turn][data-species-wave]::after {
   );
   will-change: transform, opacity, clip-path;
 }
-html[data-species-turn][data-species-wave]::before {
+:is(html, .habitat-wave)[data-species-turn][data-species-wave]::before {
   z-index: 60;
   top: calc(-27vh - clamp(7px, 1vw, 12px));
   background:
@@ -722,24 +722,24 @@ html[data-species-turn][data-species-wave]::before {
     linear-gradient(105deg, #408797, #d4f3f0 35%, #86c6ce 66%, #317288);
   background-blend-mode: screen, normal;
 }
-html[data-species-turn][data-species-wave]::after {
+:is(html, .habitat-wave)[data-species-turn][data-species-wave]::after {
   z-index: 61;
   background:
     linear-gradient(174deg, #18516733 8%, #123c56a0 29%, #0b273ae8 62%, #081b2a 92%),
     url("assets/wave-light.webp") 50% 0 / 100% 68% no-repeat,
     linear-gradient(170deg, #1b687a, #0e354d 53%, #081c2b);
 }
-html[data-species-turn="cover"][data-species-wave]::before,
-html[data-species-turn="cover"][data-species-wave]::after {
-  animation: species-wave-cover 700ms cubic-bezier(.43,.05,.29,1) both;
+:is(html, .habitat-wave)[data-species-turn="cover"][data-species-wave]::before,
+:is(html, .habitat-wave)[data-species-turn="cover"][data-species-wave]::after {
+  animation: species-wave-cover var(--wave-cover-time, 700ms) cubic-bezier(.43,.05,.29,1) both;
 }
-html[data-species-turn="reveal"][data-species-wave="dive"]::before,
-html[data-species-turn="reveal"][data-species-wave="dive"]::after {
-  animation: species-wave-dive 750ms cubic-bezier(.28,.04,.32,1) both;
+:is(html, .habitat-wave)[data-species-turn="reveal"][data-species-wave="dive"]::before,
+:is(html, .habitat-wave)[data-species-turn="reveal"][data-species-wave="dive"]::after {
+  animation: species-wave-dive var(--wave-reveal-time, 750ms) cubic-bezier(.28,.04,.32,1) both;
 }
-html[data-species-turn="reveal"][data-species-wave="surface"]::before,
-html[data-species-turn="reveal"][data-species-wave="surface"]::after {
-  animation: species-wave-surface 780ms cubic-bezier(.47,.05,.31,1) both;
+:is(html, .habitat-wave)[data-species-turn="reveal"][data-species-wave="surface"]::before,
+:is(html, .habitat-wave)[data-species-turn="reveal"][data-species-wave="surface"]::after {
+  animation: species-wave-surface var(--wave-reveal-time, 780ms) cubic-bezier(.47,.05,.31,1) both;
 }
 @keyframes species-wave-cover {
   from { --crest-x: 25%; --crest-y: 11%; transform: translateY(103%) rotate(-6deg) }

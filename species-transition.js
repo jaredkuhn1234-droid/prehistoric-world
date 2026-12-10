@@ -83,8 +83,9 @@
     }
 
     const direction = link.dataset.speciesLink;
-    const effect = link.dataset.exhibitEnvironment === "marine" ? "dive"
-      : document.body.dataset.exhibitEnvironment === "marine" ? "surface" : "page";
+    const fromMarine = document.body.dataset.exhibitEnvironment === "marine";
+    const toMarine = link.dataset.exhibitEnvironment === "marine";
+    const effect = fromMarine === toMarine ? "page" : toMarine ? "dive" : "surface";
     try {
       sessionStorage.setItem(key, JSON.stringify({
         path: destination.pathname + destination.search,
