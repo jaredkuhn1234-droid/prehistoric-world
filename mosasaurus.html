@@ -7,7 +7,7 @@
   <title>Mosasaurus | Prehistoric World</title>
   <link rel="stylesheet" href="style.css?v=0.21.0">
   <link rel="stylesheet" href="museum.css?v=0.20.0">
-  <link rel="stylesheet" href="mosasaurus.css?v=0.21.0">
+  <link rel="stylesheet" href="mosasaurus.css?v=0.21.1">
   <script src="species-transition.js?v=0.20.0"></script>
 </head>
 <body class="species-page marine-page" data-exhibit-environment="marine">
@@ -62,7 +62,7 @@
 
       <article id="marine-tooth" class="hunt-panel">
         <div class="hunt-plate">
-          <div id="marine-tooth-stage" class="fossil-viewer-stage marine-tooth-stage">
+          <div id="marine-tooth-stage" class="fossil-viewer-stage marine-tooth-stage" aria-describedby="hunt-tooth-credit">
             <div class="hunt-tooth-viewport">
               <div class="fossil-viewer-poster">
                 <div class="hunt-image">
@@ -71,13 +71,13 @@
                 </div>
               </div>
             </div>
+            <p class="hunt-takeaway">This crown has a pointed tip and a raised cutting edge.</p>
             <div class="hunt-stage-controls">
               <button type="button" id="load-marine-tooth" hidden>Rotate the tooth in 3D</button>
               <button type="button" class="fossil-reset" hidden>Reset view</button>
               <p id="marine-tooth-status" class="marine-tooth-status" role="status"></p>
             </div>
           </div>
-          <p class="visual-credit"><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Scan and preview by EDDyLab, Université de Liège</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
         </div>
         <div class="hunt-reading" data-evidence-views>
           <span class="eyebrow">ULg PA 25119a_020 · Fossil crown</span>
@@ -98,43 +98,54 @@
             </div>
           </div>
         </div>
+        <p id="hunt-tooth-credit" class="visual-credit hunt-credit"><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Scan and preview by EDDyLab, Université de Liège</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
       </article>
 
       <article id="marine-jaw" class="hunt-panel">
-        <figure class="hunt-plate">
-          <a class="hunt-photo-link hunt-image" href="assets/fossils/mosasaurus-maastricht-jaw.webp" data-fossil-image="Mosasaurus jaw">
-            <img src="assets/fossils/mosasaurus-maastricht-jaw.webp" width="1000" height="606" loading="lazy" alt="Curved tooth crowns seated in a fossil Mosasaurus jaw fragment, with other teeth laid out below it.">
-            <span class="hunt-jaw-row" aria-hidden="true"></span>
-            <span class="hunt-enlarge-label">Enlarge jaw photo <span aria-hidden="true">↗</span></span>
+        <figure class="hunt-plate" aria-describedby="hunt-jaw-credit">
+          <a class="hunt-photo-link" href="assets/fossils/mosasaurus-maastricht-jaw.webp" data-fossil-image="Mosasaurus jaw" aria-label="Enlarge jaw photo" aria-describedby="hunt-jaw-takeaway">
+            <span class="hunt-image">
+              <img src="assets/fossils/mosasaurus-maastricht-jaw.webp" width="1000" height="606" loading="lazy" alt="Curved tooth crowns seated in a fossil Mosasaurus jaw fragment, with other teeth laid out below it.">
+              <span class="hunt-jaw-row" aria-hidden="true"></span>
+            </span>
+            <span class="hunt-photo-caption">
+              <span id="hunt-jaw-takeaway" class="hunt-takeaway">The bracket marks the row of curved teeth.</span>
+              <span class="hunt-enlarge-label" aria-hidden="true">Enlarge</span>
+            </span>
           </a>
-          <figcaption class="visual-credit">Natural History Museum Maastricht display · <a href="https://commons.wikimedia.org/wiki/File:Mosasaurus_hoffmannii_-_jaw.jpg">Photo by Ghedoghedo</a> · Resized · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
         </figure>
         <div class="hunt-reading">
           <span class="eyebrow">Fossil jaw · Maastricht</span>
           <h3>How the teeth fit together</h3>
-          <p>Look along the fossil jaw for the row of curved crowns. The exposed tooth in the first view is the same kind of structure you see projecting above the bone here.</p>
-          <div class="hunt-observation">
-            <h4>Which teeth could leave a pair of marks?</h4>
-            <p>In the bite study, the researcher compared the punctures with specimens of the <i>premaxilla</i>, the bone that holds the frontmost teeth in the upper jaw. The species identification depends on how well the shape and spacing match.</p>
-          </div>
+          <p>At the tip of the upper jaw, a bone called the <i>premaxilla</i> held the front teeth. The bite study compared the front pair with the two punctures in the sea urchin.</p>
+          <figure class="hunt-jaw-diagram">
+            <img src="assets/mosasaurus-front-jaw.svg" width="360" height="148" loading="lazy" alt="Front of the upper jaw seen from below, with the snout to the left. Two highlighted tooth positions at the front of the premaxilla sit ahead of a second pair.">
+            <figcaption>Simplified view of the snout from below. Tooth spacing is illustrative.</figcaption>
+          </figure>
+          <a class="hunt-jump" href="#marine-bite-marks" data-hunt-jump>Compare with the bite marks <span aria-hidden="true">→</span></a>
           <a class="hunt-source" href="https://doi.org/10.1017/S0016756816000236">Read the skull and tooth anatomy study</a>
         </div>
+        <p id="hunt-jaw-credit" class="visual-credit hunt-credit">Natural History Museum Maastricht display · <a href="https://commons.wikimedia.org/wiki/File:Mosasaurus_hoffmannii_-_jaw.jpg">Photo by Ghedoghedo</a> · Resized · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
       </article>
 
       <article id="marine-bite-marks" class="hunt-panel">
-        <figure class="hunt-plate">
-          <a class="hunt-photo-link hunt-image" href="assets/fossils/maastricht-urchin.webp" data-fossil-image="Bite marks on a fossil sea urchin">
-            <img src="assets/fossils/maastricht-urchin.webp" width="960" height="574" loading="lazy" alt="Micro-CT views of a fossil sea urchin. The left view labels two roughly five-sided punctures S1 and S2.">
-            <span class="hunt-bite-ring hunt-bite-s1" aria-hidden="true"></span>
-            <span class="hunt-bite-ring hunt-bite-s2" aria-hidden="true"></span>
-            <span class="hunt-enlarge-label">Enlarge the scan <span aria-hidden="true">↗</span></span>
+        <figure class="hunt-plate" aria-describedby="hunt-bite-credit">
+          <a class="hunt-photo-link" href="assets/fossils/maastricht-urchin.webp" data-fossil-image="Bite marks on a fossil sea urchin" aria-label="Enlarge the scan" aria-describedby="hunt-bite-takeaway">
+            <span class="hunt-image">
+              <img src="assets/fossils/maastricht-urchin.webp" width="960" height="574" loading="lazy" alt="Micro-CT views of a fossil sea urchin. The left view labels two roughly five-sided punctures S1 and S2.">
+              <span class="hunt-bite-ring hunt-bite-s1" aria-hidden="true"></span>
+              <span class="hunt-bite-ring hunt-bite-s2" aria-hidden="true"></span>
+            </span>
+            <span class="hunt-photo-caption">
+              <span id="hunt-bite-takeaway" class="hunt-takeaway">S1 and S2 mark the punctures compared with the front teeth.</span>
+              <span class="hunt-enlarge-label" aria-hidden="true">Enlarge</span>
+            </span>
           </a>
-          <figcaption class="visual-credit">Eben-Emael, Belgium · <a href="https://doi.org/10.20341/gb.2025.011">Micro-CT by Stijn Goolaerts, fig. 2A–B</a> · Cropped and resized · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
         </figure>
         <div class="hunt-reading">
           <span class="eyebrow">IRSNB 11513 · Fossil sea urchin</span>
           <h3>Two punctures and a survivor</h3>
-          <p>Find S1 and S2 on the left. Both wounds are roughly five-sided. New skeletal material formed around the scars, showing the urchin lived long enough to begin healing.</p>
+          <p>Both wounds are roughly five-sided. New skeletal material formed around the scars, showing the urchin lived long enough to begin healing.</p>
           <div class="hunt-observation">
             <h4>The closest match in the study</h4>
             <p>The shape and spacing fit the front teeth of <i>Mosasaurus hoffmannii</i> best among the species compared. The attacker’s identity is an interpretation based on those marks.</p>
@@ -142,6 +153,7 @@
           <a class="hunt-source" href="https://doi.org/10.20341/gb.2025.011">Read the sea urchin bite study</a>
           <a class="hunt-source" href="land-and-sea.html#sea" data-species-link="backward" data-exhibit-environment="marine">Explore the urchin’s habitat in Land &amp; Sea</a>
         </div>
+        <p id="hunt-bite-credit" class="visual-credit hunt-credit">Eben-Emael, Belgium · <a href="https://doi.org/10.20341/gb.2025.011">Micro-CT by Stijn Goolaerts, fig. 2A–B</a> · Cropped and resized · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
       </article>
     </section>
 
@@ -193,7 +205,7 @@
   <footer>Prehistoric World · Marine exhibits · Independent educational project</footer>
   <script src="evidence-views.js?v=0.19.0" type="module"></script>
   <script src="marine-tooth.js?v=0.21.0" type="module"></script>
-  <script src="marine-investigation.js?v=0.21.0" type="module"></script>
+  <script src="marine-investigation.js?v=0.21.1" type="module"></script>
   <script src="fossil-lightbox.js?v=0.21.0" type="module"></script>
   <script src="exhibit-ambience.js?v=0.20.0" type="module"></script>
 <script src="navigation.js?v=0.19.0" type="module"></script>

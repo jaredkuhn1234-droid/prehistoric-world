@@ -14,6 +14,16 @@ function select(tab) {
   });
 }
 
+function activate(tab) {
+  if (activeTab === tab) return;
+  if (location.hash !== tab.hash) history.pushState(null, "", tab.hash);
+  select(tab);
+}
+
+function plainClick(event) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
 function selectFromURL() {
   const linked = tabs.find(tab => tab.hash === location.hash);
   if (linked || !activeTab || location.hash === "#marine-fossil" || !location.hash) {
@@ -32,11 +42,9 @@ tabs.forEach((tab, index) => {
   tab.setAttribute("role", "tab");
   tab.setAttribute("aria-controls", panel.id);
   tab.addEventListener("click", event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!plainClick(event)) return;
     event.preventDefault();
-    if (activeTab === tab) return;
-    if (location.hash !== tab.hash) history.pushState(null, "", tab.hash);
-    select(tab);
+    activate(tab);
   });
   tab.addEventListener("keydown", event => {
     const destinations = {
@@ -52,6 +60,18 @@ tabs.forEach((tab, index) => {
     next.click();
   });
 });
+
+for (const link of exhibit.querySelectorAll("[data-hunt-jump]")) {
+  const index = tabs.findIndex(tab => tab.hash === link.hash);
+  if (index === -1) continue;
+  link.addEventListener("click", event => {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    activate(tabs[index]);
+    panels[index].focus({ preventScroll: true });
+    tabList.scrollIntoView({ block: "start", behavior: "instant" });
+  });
+}
 
 addEventListener("hashchange", selectFromURL);
 if (selectFromURL()) {

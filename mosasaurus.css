@@ -50,6 +50,7 @@
 .marine-investigation > .section-intro { margin: 0 0 clamp(16px, 3vw, 30px) }
 .hunt-tabs:not([hidden]) {
   display: grid;
+  scroll-margin-top: 60px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--rule);
   background: #102630;
@@ -71,13 +72,17 @@
 .hunt-panel:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: clamp(16px, 3.5vw, 52px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "plate reading" "credit reading";
+  gap: 8px clamp(16px, 3.5vw, 52px);
   padding-block: clamp(18px, 3vw, 33px);
   border-bottom: 1px solid var(--rule);
   scroll-margin-top: 80px;
 }
-.hunt-plate { min-width: 0; margin: 0 }
-.hunt-plate .visual-credit { margin: 7px 0 0; line-height: 1.48 }
+.hunt-plate { grid-area: plate; align-self: start; min-width: 0; margin: 0 }
+.hunt-credit { grid-area: credit; align-self: start; margin: 0; line-height: 1.48 }
+.hunt-takeaway { margin: 0; color: #e0f2f3; font-size: 14px; line-height: 1.42 }
+.marine-tooth-stage > .hunt-takeaway { padding: 9px 10px; background: #10252e }
 .hunt-tooth-viewport {
   position: relative;
   min-width: 0;
@@ -113,17 +118,27 @@
 }
 .marine-tooth-stage .fossil-3d-pin[aria-pressed="true"] { background: transparent; color: #10232e; box-shadow: none }
 .marine-tooth-stage .fossil-3d-pin[aria-pressed="true"]::before { background: #b7e7e7; box-shadow: 0 0 0 3px #b7e7e744 }
-.hunt-image { position: relative; width: 100% }
+.hunt-image { display: block; position: relative; width: 100% }
 .hunt-image img { display: block; width: 100%; height: auto }
 .hunt-photo-link {
   display: block;
   border: 1px solid var(--rule);
   color: #c8eff0;
   background: #0a151b;
+  text-decoration: none;
   text-underline-offset: 4px;
 }
 .hunt-photo-link:hover { border-color: var(--gold) }
-.hunt-enlarge-label { display: flex; align-items: center; min-height: 44px; padding: 4px 10px; gap: 6px; font-size: 13px }
+.hunt-photo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: #10252e;
+}
+.hunt-enlarge-label { color: var(--gold); font-size: 13px; text-decoration: underline; white-space: nowrap }
 .hunt-photo-link .hunt-bite-ring,
 .hunt-photo-link .hunt-jaw-row { position: absolute; pointer-events: none }
 .hunt-tooth-pointer, .hunt-bite-ring {
@@ -138,18 +153,18 @@
 }
 .hunt-tooth-pointer[data-point="tip"] { top: 12%; left: 52.8% }
 .hunt-tooth-pointer[data-point="edge"] { top: 45%; left: 48% }
-.hunt-bite-s1 { left: 35.5%; top: calc((100% - 44px) * .685) }
-.hunt-bite-s2 { left: 14.4%; top: calc((100% - 44px) * .65) }
+.hunt-bite-s1 { left: 35.5%; top: 68.5% }
+.hunt-bite-s2 { left: 14.4%; top: 65% }
 .hunt-jaw-row {
   left: 13%;
   right: 18%;
-  top: calc((100% - 44px) * .38);
+  top: 38%;
   height: 9px;
   border: 2px solid #b7e7e7;
   border-top: 0;
   filter: drop-shadow(0 1px 1px #0b1719);
 }
-.hunt-reading { min-width: 0 }
+.hunt-reading { grid-area: reading; min-width: 0 }
 .hunt-reading h3 { font-size: clamp(26px, 3.5vw, 40px); margin: 4px 0 8px }
 .hunt-reading p { margin: 0 0 10px }
 .hunt-parts:not([hidden]) { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 8px }
@@ -158,13 +173,38 @@
 .hunt-observation { padding: 8px 0 0 12px; margin-block: 10px; border-left: 1px solid var(--gold) }
 .hunt-observation h4 { font-size: 15px; margin: 0 0 4px; color: #cee9e9 }
 .hunt-source { display: block; width: fit-content; margin: 7px 0; font-size: 14px }
+.hunt-jaw-diagram { max-width: 420px; margin: 14px 0 10px }
+.hunt-jaw-diagram img { display: block; width: 100%; height: auto; border: 1px solid var(--rule) }
+.hunt-jaw-diagram figcaption { color: var(--muted); font-size: 12px; margin-top: 5px }
+.hunt-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 5px 10px;
+  background: #15303a;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.hunt-jump:hover { background: #204653 }
 
 @media (max-width: 760px) {
   main > .marine-investigation { scroll-margin-top: 58px }
   .marine-investigation h2 { font-size: clamp(31px, 8vw, 43px) }
   .marine-investigation > .section-intro { margin-bottom: 14px; font-size: 15px; line-height: 1.45 }
   .hunt-tabs a { min-height: 44px; padding-inline: 4px; font-size: 14px; white-space: nowrap }
-  .hunt-panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 14px }
+  .hunt-panel:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "plate" "reading" "credit";
+    gap: 12px;
+    padding-block: 14px;
+  }
+  .hunt-photo-caption { gap: 8px; padding-inline: 8px }
+  .hunt-takeaway, .hunt-enlarge-label { font-size: 13px }
   .hunt-reading .eyebrow { font-size: 11px; letter-spacing: .1em }
   .hunt-reading p { font-size: 15px }
   .hunt-tooth-viewport { aspect-ratio: 16 / 9 }

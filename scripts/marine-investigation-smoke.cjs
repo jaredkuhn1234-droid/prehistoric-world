@@ -56,12 +56,36 @@ async function checkInvestigation(browser, width) {
     await jawDialog.getByRole("button", { name: "Close" }).click();
     assert.equal(await picture.evaluate(link => link === document.activeElement), true);
 
-    if (phone) await bite.tap();
-    else await jaw.press("End");
+    const diagram = jawPanel.getByRole("img", { name: /Front of the upper jaw/ });
+    await diagram.evaluate(image => image.decode());
+    assert.ok((await diagram.boundingBox()).width >= 240);
+    await diagram.scrollIntoViewIfNeeded();
+    await capture(page, "jaw-" + width);
+    const compare = jawPanel.getByRole("link", { name: "Compare with the bite marks" });
+    assert.ok((await compare.boundingBox()).height >= 44);
+    if (phone) await compare.tap();
+    else await compare.press("Enter");
     await page.waitForURL(marine + "#marine-bite-marks");
     const bitePanel = exhibit.getByRole("tabpanel", { name: "Bite marks" });
+    assert.equal(await bite.getAttribute("aria-selected"), "true");
+    assert.equal(await bitePanel.evaluate(panel => panel === document.activeElement), true);
     await bitePanel.getByRole("heading", { name: "Two punctures and a survivor" }).waitFor();
-    assert.equal(await bitePanel.locator(".hunt-bite-ring").count(), 2);
+    const rings = bitePanel.locator(".hunt-bite-ring");
+    assert.equal(await rings.count(), 2);
+    for (const ring of await rings.all()) {
+      const bounds = await ring.boundingBox();
+      const chapterBar = await page.getByRole("navigation", { name: "Marine chapters" }).boundingBox();
+      assert.ok(bounds.y >= chapterBar.y + chapterBar.height && bounds.y + bounds.height <= (phone ? 740 : 900),
+        "The comparison reveals both highlighted punctures on screen");
+    }
+    if (phone) {
+      const scan = await bitePanel.getByRole("img").boundingBox();
+      const takeaway = await bitePanel.locator(".hunt-takeaway").boundingBox();
+      const details = await bitePanel.locator(".hunt-reading").boundingBox();
+      const credit = await bitePanel.locator(".hunt-credit").boundingBox();
+      assert.ok(takeaway.y - (scan.y + scan.height) < 24, "Put the takeaway just beneath the image");
+      assert.ok(credit.y > details.y, "Show the evidence before the credit on phones");
+    }
     assert.match(await bitePanel.innerText(), /begin healing/);
     assert.match(await bitePanel.innerText(), /interpretation/);
     assert.equal(await bitePanel.getByRole("link", { name: "Read the sea urchin bite study" }).getAttribute("href"), "https://doi.org/10.20341/gb.2025.011");
@@ -108,7 +132,7 @@ async function checkInvestigation(browser, width) {
     assert.equal(modelRequests.length, 1);
     assert.deepEqual(failures, []);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    console.log("Tabs, fossil images, 3D hotspots, and history passed at " + width + "px");
+    console.log("Jaw comparison, fossil images, 3D hotspots, and history passed at " + width + "px");
   } finally {
     await page.close();
   }
@@ -137,6 +161,8 @@ async function checkFallback(browser) {
       assert.equal(await staticPage.getByRole("heading", { name: heading, exact: true }).isVisible(), true);
     }
     assert.equal(await staticPage.getByRole("tablist").count(), 0);
+    await staticPage.getByRole("link", { name: "Compare with the bite marks" }).click();
+    await staticPage.waitForURL(marine + "#marine-bite-marks");
     console.log("Direct bite link, blocked 3D model, and no-JavaScript evidence passed");
   } finally {
     await staticPage.close();
