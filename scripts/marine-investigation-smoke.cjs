@@ -161,7 +161,7 @@ async function checkFallback(browser) {
       assert.equal(await staticPage.getByRole("heading", { name: heading, exact: true }).isVisible(), true);
     }
     assert.equal(await staticPage.getByRole("tablist").count(), 0);
-    await staticPage.getByRole("link", { name: "Compare with the bite marks" }).click();
+    await staticPage.getByRole("link", { name: "Compare with the bite marks" }).press("Enter");
     await staticPage.waitForURL(marine + "#marine-bite-marks");
     console.log("Direct bite link, blocked 3D model, and no-JavaScript evidence passed");
   } finally {
