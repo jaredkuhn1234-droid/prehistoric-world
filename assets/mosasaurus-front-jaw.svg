@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="148" viewBox="0 0 360 148">
+  <title>Front of the Mosasaurus upper jaw</title>
+  <desc>Schematic view from below, with the snout pointing left. Two highlighted tooth positions mark the front pair on the premaxilla. A second pair sits just behind them.</desc>
+  <rect width="360" height="148" fill="#102630"/>
+  <path d="M346 28C280 24 214 26 153 36L112 43L104 60L154 51C222 42 283 44 346 48M346 105C280 109 214 109 153 99L112 92L104 75L154 84C222 93 283 90 346 86" fill="#263d45" stroke="#688490" stroke-width="1.4"/>
+  <path d="M116 43C100 43 90 37 77 37C55 37 37 47 26 62C22 67 22 73 26 78C37 94 55 103 77 103C90 103 100 97 116 97L110 80L101 70L110 60Z" fill="#285663" stroke="#95cbd1" stroke-width="1.5"/>
+  <path d="M28 70H345" fill="none" stroke="#8cb5bf" stroke-width="1" stroke-dasharray="4 5" opacity=".55"/>
+  <g fill="#bbd5d4" fill-opacity=".4" stroke="#93aab1">
+    <ellipse cx="81" cy="50" rx="7" ry="6"/>
+    <ellipse cx="81" cy="90" rx="7" ry="6"/>
+  </g>
+  <g fill="#b7e7e7" stroke="#f0ffff" stroke-width="1.3">
+    <ellipse cx="52" cy="57" rx="7" ry="6"/>
+    <ellipse cx="52" cy="83" rx="7" ry="6"/>
+  </g>
+  <path d="M34 57H39M34 57V83M34 83H39M34 70H15V122H54M113 70H178" fill="none" stroke="#b7e7e7" stroke-width="1.5"/>
+  <g fill="#e2f5f4" font-family="system-ui, sans-serif" font-size="16" font-weight="600">
+    <text x="62" y="128">Front pair</text>
+    <text x="186" y="76">Premaxilla</text>
+  </g>
+</svg>
