@@ -60,3 +60,20 @@ main > .museum-explore:not(.hero) { margin-block: clamp(22px, 4vw, 50px) }
   .evidence-controls { gap: 5px }
   .evidence-controls button { padding-inline: 7px; font-size: 14px }
 }
+
+.museum-ecosystems {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 10px 12px 10px 14px;
+  border-left: 2px solid #78babc;
+  background: #172728;
+  color: #e5f2ee;
+  text-decoration: none;
+}
+.museum-ecosystems strong { display: block; font: 25px/1.1 Georgia, serif }
+.museum-ecosystems small { font-size: 13px }
+.museum-ecosystems > span:last-child { font-size: 24px; color: #a1dbe0 }
+.museum-ecosystems:hover strong { text-decoration: underline; text-underline-offset: 4px }

@@ -1,0 +1,183 @@
+.habitat-page {
+  --habitat-accent: #e2c58c;
+  --habitat-bar: #18231c;
+  --scene-height: clamp(340px, 42vw, 510px);
+  background: #101713;
+}
+.habitat-page[data-exhibit-environment="marine"] {
+  --habitat-accent: #a6dfe1;
+  --habitat-bar: #16262b;
+  background: #10191d;
+}
+.habitat-main { width: min(1120px, calc(100% - 48px)); margin-inline: auto }
+.habitat-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
+  align-items: end;
+  gap: 12px 24px;
+  padding-block: clamp(30px, 6vw, 72px) clamp(19px, 3vw, 38px);
+}
+.habitat-intro h1 { font-size: clamp(62px, 9.2vw, 134px); letter-spacing: -.075em; margin: 1px 0 0; line-height: .94 }
+.habitat-intro h1 i { color: var(--habitat-accent); font-weight: 400 }
+.habitat-intro p { max-width: 36ch; color: var(--muted); margin: 0 }
+.habitat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px;
+  background: var(--habitat-bar);
+  border: 1px solid var(--rule);
+}
+.habitat-switch { display: flex; gap: 4px }
+.habitat-switch a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 100px;
+  padding: 0 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+  border: 1px solid transparent;
+}
+.habitat-switch a:hover { border-color: var(--habitat-accent) }
+.habitat-switch a[aria-current="location"] { background: var(--habitat-accent); color: #102026 }
+.habitat-toolbar .ambience-toggle { min-height: 44px; font-size: 13px }
+.habitat-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.habitat-frame { position: relative }
+.habitat-panel { scroll-margin-top: 56px }
+.habitat-scene {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: var(--scene-height);
+  isolation: isolate;
+  color: #faf5e8;
+  background: #29352b;
+}
+#sea .habitat-scene { background: #15313a }
+.habitat-scene picture, .habitat-scene::after { position: absolute; inset: 0 }
+.habitat-scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 55% }
+.habitat-scene picture { z-index: -2 }
+.habitat-scene::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(0deg, #0b1715ec, #0b171576 23%, transparent 65%),
+    linear-gradient(90deg, #09161072, transparent 64%);
+}
+#sea .habitat-scene::after {
+  background: linear-gradient(0deg, #08181cf2, #08181c70 30%, transparent 72%),
+    linear-gradient(90deg, #0b1a2861, transparent 54%);
+}
+.habitat-scene-caption { padding: 24px clamp(16px, 4vw, 46px) 35px }
+.habitat-scene-caption h2 { font-size: clamp(44px, 6.6vw, 84px); margin: 4px 0 10px; letter-spacing: -.048em }
+.habitat-scene-caption .eyebrow, .habitat-scene-caption a { color: #f5ddad }
+#sea .habitat-scene-caption .eyebrow, #sea .habitat-scene-caption a { color: #c2eef0 }
+.habitat-scene-caption a { display: inline-flex; align-items: center; min-height: 44px; gap: 9px; font-weight: 650 }
+.habitat-art-label { position: absolute; right: 13px; bottom: 10px; color: #d1ddd7; font-size: 11px }
+.habitat-wave {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: var(--scene-height);
+  overflow: hidden;
+  pointer-events: none;
+}
+.habitat-notes {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: 30px clamp(24px, 5vw, 72px);
+  padding: clamp(24px, 4vw, 46px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.habitat-fossil { grid-area: 1 / 2; min-width: 0; padding-left: clamp(14px, 2.5vw, 30px); border-left: 1px solid var(--habitat-accent) }
+.habitat-fossil-header .eyebrow { color: var(--habitat-accent) }
+.habitat-context { grid-area: 1 / 1 }
+.habitat-notes h3 { margin: 4px 0 12px; font-size: clamp(26px, 3.5vw, 39px); letter-spacing: -.026em }
+.habitat-fossil figure { margin: 0; display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 1fr); align-items: start; gap: 16px }
+.habitat-fossil img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #0d1112 }
+.habitat-fossil p, .habitat-context p { margin: 0 0 9px }
+.habitat-fossil small { font-size: 12px; line-height: 1.44; display: block }
+.habitat-research { font-size: 14px }
+.habitat-next { margin-top: 12px }
+.habitat-next a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--habitat-accent); font-weight: 650 }
+.habitat-credits { margin: 22px 0 48px; max-width: 71ch; color: var(--muted); font-size: 14px }
+.habitat-credits summary { min-height: 44px; padding-block: 10px; color: var(--ink); cursor: pointer }
+.habitat-page a:focus-visible, .habitat-page button:focus-visible { outline-color: var(--habitat-accent) }
+
+@media (max-width: 760px) {
+  .habitat-page { --scene-height: clamp(250px, 71vw, 365px) }
+  .habitat-main { width: calc(100% - 32px) }
+  .habitat-intro { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 22px }
+  .habitat-intro .eyebrow { font-size: 10px }
+  .habitat-intro p { font-size: 15px; line-height: 1.45 }
+  .habitat-switch a { min-width: 64px }
+  .habitat-scene-caption { padding-bottom: 28px }
+  .habitat-scene-caption .eyebrow { font-size: 10px; letter-spacing: .12em }
+  .habitat-scene-caption h2 { font-size: clamp(37px, 9vw, 56px); max-width: 12ch }
+  .habitat-notes { display: flex; flex-direction: column }
+  .habitat-fossil { padding-left: 11px }
+  .habitat-fossil figure { grid-template-columns: minmax(108px, .78fr) minmax(0, 1.22fr); gap: 10px }
+  .habitat-fossil p { font-size: 14px; line-height: 1.45 }
+  .habitat-context { padding-top: 18px; border-top: 1px solid var(--rule) }
+}
+
+.habitat-wave {
+  --wave-cover-time: 410ms;
+  --wave-reveal-time: 510ms;
+}
+.habitat-wave[data-species-turn][data-species-wave]::before,
+.habitat-wave[data-species-turn][data-species-wave]::after {
+  position: absolute;
+  inset: -30% -12% -22%;
+}
+.habitat-wave[data-species-turn][data-species-wave]::before { top: calc(-30% - 6px) }
+@media (prefers-reduced-motion: reduce) {
+  .habitat-wave { display: none }
+}
+
+.habitat-page > header strong a { color: var(--ink); text-decoration: none }
+.habitat-enlarge {
+  display: block;
+  min-height: 44px;
+  color: var(--habitat-accent);
+  text-underline-offset: 3px;
+}
+.habitat-enlarge > span { display: flex; align-items: center; gap: 4px; min-height: 44px; font-size: 13px }
+.habitat-viewer {
+  width: min(900px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  border: 1px solid var(--habitat-accent);
+  color: var(--ink);
+  background: #102023;
+}
+.habitat-viewer::backdrop { background: #050c10de }
+.habitat-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+}
+.habitat-viewer h2 { margin: 0; font-size: clamp(22px, 4vw, 36px) }
+.habitat-viewer-bar button { min-height: 44px }
+.habitat-viewer img {
+  display: block;
+  width: 100%;
+  max-height: 75svh;
+  object-fit: contain;
+  background: #090b0b;
+}
