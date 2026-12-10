@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Dive into a Late Cretaceous sea and rotate a real Mosasaurus hoffmannii tooth fossil in 3D.">
+  <meta name="description" content="Investigate how Mosasaurus hunted by comparing a real 3D tooth scan, a fossil jaw and bite marks on a Late Cretaceous sea urchin.">
   <title>Mosasaurus | Prehistoric World</title>
-  <link rel="stylesheet" href="style.css?v=0.20.0">
+  <link rel="stylesheet" href="style.css?v=0.21.0">
   <link rel="stylesheet" href="museum.css?v=0.20.0">
-  <link rel="stylesheet" href="mosasaurus.css?v=0.19.0">
+  <link rel="stylesheet" href="mosasaurus.css?v=0.21.0">
   <script src="species-transition.js?v=0.20.0"></script>
 </head>
 <body class="species-page marine-page" data-exhibit-environment="marine">
@@ -31,7 +31,7 @@
         <span class="eyebrow">Marine exhibits · Late Cretaceous</span>
         <h1><i>Mosasaurus</i></h1>
         <p>An air-breathing reptile that hunted in the seas while dinosaurs walked on land.</p>
-        <a class="cta" href="#marine-fossil">Examine a fossil tooth <span aria-hidden="true">↓</span></a>
+        <a class="cta" href="#marine-fossil">Investigate how it hunted <span aria-hidden="true">↓</span></a>
       </div>
       <a class="scene-credit" href="#marine-sources">Speculative life reconstruction</a>
       <div class="hero-controls"><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><button class="ambience-toggle" type="button" aria-pressed="false" hidden>Sound <span aria-hidden="true">off</span></button></div>
@@ -41,54 +41,116 @@
         <span>Chapters</span><span class="chapter-current"></span>
       </button>
       <div class="chapter-links" id="chapter-links">
-        <a href="#marine-fossil">Fossil tooth</a>
-        <a href="#marine-life" data-next-label="See how mosasaurs moved and fed">Life at sea</a>
+        <a href="#marine-fossil">Feeding evidence</a>
+        <a href="#marine-life" data-next-label="See how mosasaurs moved through water">Life at sea</a>
         <a href="#marine-discovery" data-next-label="Follow the fossils to Europe">Fossil discoveries</a>
         <a href="#marine-sources" data-next-label="Follow the research">Research</a>
       </div>
       <button class="ambience-toggle" type="button" aria-pressed="false" hidden>Sound <span aria-hidden="true">off</span></button>
 </nav>
 
-    <section id="marine-fossil">
-      <span class="eyebrow">Fossil evidence · Université de Liège</span>
-      <h2>A tooth built to grip</h2>
-      <div class="marine-columns">
-        <div>
+    <section id="marine-fossil" class="marine-investigation" aria-labelledby="marine-hunt-title">
+      <span class="eyebrow">Fossil investigation</span>
+      <h2 id="marine-hunt-title">How Mosasaurus hunted</h2>
+      <p class="section-intro">Compare three Maastricht-region fossils and see what they reveal about a possible Mosasaurus bite.</p>
+
+      <div class="hunt-tabs" data-hunt-tabs hidden>
+        <a id="hunt-tooth-tab" href="#marine-tooth">Tooth</a>
+        <a id="hunt-jaw-tab" href="#marine-jaw">Jaw</a>
+        <a id="hunt-bite-tab" href="#marine-bite-marks">Bite marks</a>
+      </div>
+
+      <article id="marine-tooth" class="hunt-panel">
+        <div class="hunt-plate">
           <div id="marine-tooth-stage" class="fossil-viewer-stage marine-tooth-stage">
-            <div class="fossil-viewer-poster">
-              <img src="assets/models/mosasaurus-tooth-poster.webp" width="1120" height="630" loading="lazy" alt="Digital scan of a curved Mosasaurus hoffmannii tooth crown, tapering to a pointed tip">
-              <button type="button" id="load-marine-tooth" hidden>Rotate the tooth in 3D</button>
+            <div class="hunt-tooth-viewport">
+              <div class="fossil-viewer-poster">
+                <div class="hunt-image">
+                  <img src="assets/models/mosasaurus-tooth-poster.webp" width="1120" height="630" loading="lazy" alt="Digital scan of a curved tooth crown with a broad base, pointed tip and raised cutting edge.">
+                  <div class="hunt-tooth-pointer" data-point="tip" aria-hidden="true" hidden></div>
+                </div>
+              </div>
             </div>
-            <button type="button" class="fossil-reset" hidden>Reset view</button>
+            <div class="hunt-stage-controls">
+              <button type="button" id="load-marine-tooth" hidden>Rotate the tooth in 3D</button>
+              <button type="button" class="fossil-reset" hidden>Reset view</button>
+              <p id="marine-tooth-status" class="marine-tooth-status" role="status"></p>
+            </div>
           </div>
-          <p id="marine-tooth-status" class="marine-tooth-status" role="status"></p>
           <p class="visual-credit"><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Scan and preview by EDDyLab, Université de Liège</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
         </div>
-        <div>
-          <span class="eyebrow">ULg PA 25119a_020 · Tooth crown</span>
-          <h3><i>Mosasaurus hoffmannii</i></h3>
-          <p>This pointed, slightly curved crown comes from a large mosasaur that lived in seas near what is now eastern Belgium. Look at its pointed tip and broad base. The crown is the exposed part of the tooth. The scan represents this fossil as preserved.</p>
-          <p>The tip and cutting edges help explain how mosasaurs could seize prey. A single tooth leaves the identity of that animal’s last meal unknown.</p>
+        <div class="hunt-reading" data-evidence-views>
+          <span class="eyebrow">ULg PA 25119a_020 · Fossil crown</span>
+          <h3>A tooth built to grip</h3>
+          <p>This scan shows the exposed crown of a <i>Mosasaurus hoffmannii</i> tooth from near Liège, Belgium.</p>
+          <div class="hunt-parts" data-evidence-controls role="group" aria-label="Tooth features" hidden>
+            <button type="button" value="tip" aria-controls="hunt-tip-note">Pointed tip</button>
+            <button type="button" value="edge" aria-controls="hunt-edge-note">Cutting edge</button>
+          </div>
+          <div class="hunt-observation" aria-live="polite">
+            <div id="hunt-tip-note" data-evidence-view="tip">
+              <h4>Pointed tip</h4>
+              <p>The curved crown tapers to a point. A pointed tooth can pierce what it grips, an inference from its shape.</p>
+            </div>
+            <div id="hunt-edge-note" data-evidence-view="edge">
+              <h4>Cutting edge</h4>
+              <p>Turn the crown to see a raised edge called a carina. Its narrow profile concentrates force along an edge that could cut as the tooth bit down.</p>
+            </div>
+          </div>
         </div>
-      </div>
+      </article>
+
+      <article id="marine-jaw" class="hunt-panel">
+        <figure class="hunt-plate">
+          <a class="hunt-photo-link hunt-image" href="assets/fossils/mosasaurus-maastricht-jaw.webp" data-fossil-image="Mosasaurus jaw">
+            <img src="assets/fossils/mosasaurus-maastricht-jaw.webp" width="1000" height="606" loading="lazy" alt="Curved tooth crowns seated in a fossil Mosasaurus jaw fragment, with other teeth laid out below it.">
+            <span class="hunt-jaw-row" aria-hidden="true"></span>
+            <span class="hunt-enlarge-label">Enlarge jaw photo <span aria-hidden="true">↗</span></span>
+          </a>
+          <figcaption class="visual-credit">Natural History Museum Maastricht display · <a href="https://commons.wikimedia.org/wiki/File:Mosasaurus_hoffmannii_-_jaw.jpg">Photo by Ghedoghedo</a> · Resized · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+        </figure>
+        <div class="hunt-reading">
+          <span class="eyebrow">Fossil jaw · Maastricht</span>
+          <h3>How the teeth fit together</h3>
+          <p>Look along the fossil jaw for the row of curved crowns. The exposed tooth in the first view is the same kind of structure you see projecting above the bone here.</p>
+          <div class="hunt-observation">
+            <h4>Which teeth could leave a pair of marks?</h4>
+            <p>In the bite study, the researcher compared the punctures with specimens of the <i>premaxilla</i>, the bone that holds the frontmost teeth in the upper jaw. The species identification depends on how well the shape and spacing match.</p>
+          </div>
+          <a class="hunt-source" href="https://doi.org/10.1017/S0016756816000236">Read the skull and tooth anatomy study</a>
+        </div>
+      </article>
+
+      <article id="marine-bite-marks" class="hunt-panel">
+        <figure class="hunt-plate">
+          <a class="hunt-photo-link hunt-image" href="assets/fossils/maastricht-urchin.webp" data-fossil-image="Bite marks on a fossil sea urchin">
+            <img src="assets/fossils/maastricht-urchin.webp" width="960" height="574" loading="lazy" alt="Micro-CT views of a fossil sea urchin. The left view labels two roughly five-sided punctures S1 and S2.">
+            <span class="hunt-bite-ring hunt-bite-s1" aria-hidden="true"></span>
+            <span class="hunt-bite-ring hunt-bite-s2" aria-hidden="true"></span>
+            <span class="hunt-enlarge-label">Enlarge the scan <span aria-hidden="true">↗</span></span>
+          </a>
+          <figcaption class="visual-credit">Eben-Emael, Belgium · <a href="https://doi.org/10.20341/gb.2025.011">Micro-CT by Stijn Goolaerts, fig. 2A–B</a> · Cropped and resized · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+        </figure>
+        <div class="hunt-reading">
+          <span class="eyebrow">IRSNB 11513 · Fossil sea urchin</span>
+          <h3>Two punctures and a survivor</h3>
+          <p>Find S1 and S2 on the left. Both wounds are roughly five-sided. New skeletal material formed around the scars, showing the urchin lived long enough to begin healing.</p>
+          <div class="hunt-observation">
+            <h4>The closest match in the study</h4>
+            <p>The shape and spacing fit the front teeth of <i>Mosasaurus hoffmannii</i> best among the species compared. The attacker’s identity is an interpretation based on those marks.</p>
+          </div>
+          <a class="hunt-source" href="https://doi.org/10.20341/gb.2025.011">Read the sea urchin bite study</a>
+          <a class="hunt-source" href="land-and-sea.html#sea" data-species-link="backward" data-exhibit-environment="marine">Explore the urchin’s habitat in Land &amp; Sea</a>
+        </div>
+      </article>
     </section>
 
     <section id="marine-life" class="panel">
       <span class="eyebrow">Life at sea</span>
       <h2>Built for the water</h2>
-      <div class="marine-columns">
-        <figure class="marine-figure">
-          <img src="assets/fossils/mosasaurus-maastricht-jaw.webp" width="1000" height="606" loading="lazy" alt="A row of pointed Mosasaurus hoffmannii teeth preserved in a fossil jaw on display in Maastricht">
-          <figcaption><i>Mosasaurus hoffmannii</i> jaw from the Natural History Museum Maastricht display. <a href="https://commons.wikimedia.org/wiki/File:Mosasaurus_hoffmannii_-_jaw.jpg">Ghedoghedo</a> · Resized · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
-        </figure>
-        <div>
-          <h3>Jaws full of pointed teeth</h3>
-          <p>Rows of pointed teeth line the jaw. Skull and jaw bones preserve the shape of this feeding equipment. <a href="https://doi.org/10.1017/S0016756816000236">Street and Caldwell · Skull anatomy</a></p>
-          <h3>A swimmer that surfaced for air</h3>
-          <p>Mosasaurs were squamates, part of the reptile group that includes living lizards and snakes. Four limbs became paddles, and a powerful tail drove swimming. A fossil of the related mosasaur <i>Prognathodon</i> preserves the outline of a two-lobed tail fin. That specimen informs reconstructions of large mosasaurs. <a href="https://doi.org/10.1038/ncomms3423">Lindgren and colleagues · Fossil tail evidence</a></p>
-          <a href="land-and-sea.html#sea" data-species-link="backward" data-exhibit-environment="marine">Explore the Maastricht sea in Land &amp; Sea</a>
-        </div>
-      </div>
+      <h3>A swimmer that surfaced for air</h3>
+      <p class="section-intro">Mosasaurs were squamates, part of the reptile group that includes living lizards and snakes. Four limbs became paddles, and a powerful tail drove swimming. A fossil of the related mosasaur <i>Prognathodon</i> preserves the outline of a two-lobed tail fin. That specimen informs reconstructions of large mosasaurs.</p>
+      <a href="https://doi.org/10.1038/ncomms3423">Lindgren and colleagues · Fossil tail evidence</a>
     </section>
 
     <section id="marine-discovery" class="panel">
@@ -112,6 +174,7 @@
       <h2>Research and credits</h2>
       <ul class="species-sources">
         <li><a href="https://doi.org/10.1017/S0016756816000236">Street and Caldwell · Redescription of Mosasaurus hoffmannii</a></li>
+        <li><a href="https://doi.org/10.20341/gb.2025.011">Goolaerts · Mosasaur bite marks on a Maastricht-region sea urchin</a></li>
         <li><a href="https://doi.org/10.1038/ncomms3423">Lindgren and colleagues · A fossil tail fin in a related mosasaur</a></li>
         <li><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Université de Liège · Specimen and source model</a></li>
       </ul>
@@ -120,8 +183,18 @@
       <a class="chapter-next" href="./#explore-exhibits" data-species-link="backward"><span>Explore more</span><strong>Return to land exhibits</strong></a>
     </section>
   </main>
+  <dialog class="fossil-image-viewer" aria-labelledby="marine-viewer-title">
+    <div class="fossil-image-viewer-bar">
+      <h2 id="marine-viewer-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <img alt="">
+  </dialog>
   <footer>Prehistoric World · Marine exhibits · Independent educational project</footer>
-  <script src="marine-tooth.js?v=0.19.0" type="module"></script>
+  <script src="evidence-views.js?v=0.19.0" type="module"></script>
+  <script src="marine-tooth.js?v=0.21.0" type="module"></script>
+  <script src="marine-investigation.js?v=0.21.0" type="module"></script>
+  <script src="fossil-lightbox.js?v=0.21.0" type="module"></script>
   <script src="exhibit-ambience.js?v=0.20.0" type="module"></script>
 <script src="navigation.js?v=0.19.0" type="module"></script>
 </body>

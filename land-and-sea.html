@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Cross from the Hell Creek floodplains to the Maastricht sea and examine the fossils that tell us about both places.">
   <title>Land &amp; Sea | Prehistoric World</title>
-  <link rel="stylesheet" href="style.css?v=0.20.0">
+  <link rel="stylesheet" href="style.css?v=0.21.0">
   <link rel="stylesheet" href="museum.css?v=0.20.0">
-  <link rel="stylesheet" href="habitat-exhibit.css?v=0.20.0">
+  <link rel="stylesheet" href="habitat-exhibit.css?v=0.21.0">
   <script src="species-transition.js?v=0.20.0"></script>
 </head>
 <body class="habitat-page">
@@ -58,7 +58,7 @@
                 <h3 id="land-fossil-title">A leaf from Mud Buttes</h3>
               </div>
               <figure>
-                <a class="habitat-enlarge" href="assets/fossils/hell-creek-leaf.webp">
+                <a class="habitat-enlarge" href="assets/fossils/hell-creek-leaf.webp" data-fossil-image="A leaf from Mud Buttes">
                   <img src="assets/fossils/hell-creek-leaf.webp" width="640" height="572" loading="lazy" alt="A dark fossil leaf impression showing the outline and veins of the leaf.">
                   <span>Enlarge leaf <span aria-hidden="true">↗</span></span>
                 </a>
@@ -98,7 +98,7 @@
                 <h3 id="sea-fossil-title">What bit this sea urchin?</h3>
               </div>
               <figure>
-                <a class="habitat-enlarge" href="assets/fossils/maastricht-urchin.webp">
+                <a class="habitat-enlarge" href="assets/fossils/maastricht-urchin.webp" data-fossil-image="What bit this sea urchin?">
                   <img src="assets/fossils/maastricht-urchin.webp" width="960" height="574" loading="lazy" alt="Two views of a fossil sea urchin shell from micro-CT. In the left view, arrows label two roughly five-sided punctures S1 and S2.">
                   <span>Enlarge scan <span aria-hidden="true">↗</span></span>
                 </a>
@@ -133,15 +133,16 @@
       <p>The optional sound uses modern recordings. <a href="https://commons.wikimedia.org/wiki/File:Jungle_Sound_Thailand_Phuket.flac">Rainforest by Amada44</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg">Surf by Luftrum</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The recordings are trimmed and looped, and the surf is filtered.</p>
     </details>
   </main>
-  <dialog class="habitat-viewer" aria-labelledby="habitat-viewer-title">
-    <div class="habitat-viewer-bar">
+  <dialog class="fossil-image-viewer" aria-labelledby="habitat-viewer-title">
+    <div class="fossil-image-viewer-bar">
       <h2 id="habitat-viewer-title"></h2>
       <form method="dialog"><button type="submit" autofocus>Close</button></form>
     </div>
     <img alt="">
   </dialog>
   <footer>Prehistoric World · Land &amp; Sea · Independent educational project</footer>
-  <script src="habitat-exhibit.js?v=0.20.0" type="module"></script>
+  <script src="habitat-exhibit.js?v=0.21.0" type="module"></script>
+  <script src="fossil-lightbox.js?v=0.21.0" type="module"></script>
   <script src="exhibit-ambience.js?v=0.20.0" type="module"></script>
 </body>
 </html>

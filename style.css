@@ -776,3 +776,29 @@ html[data-species-turn="reveal"]:not([data-species-wave])::after { animation: sp
   .trike-facts { grid-template-columns: minmax(0, 1fr) }
   .trike-facts div + div { border-top: 1px solid var(--rule) }
 }
+
+.fossil-image-viewer {
+  width: min(900px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  border: 1px solid var(--habitat-accent, var(--gold));
+  color: var(--ink);
+  background: #102023;
+}
+.fossil-image-viewer::backdrop { background: #050c10de }
+.fossil-image-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+}
+.fossil-image-viewer h2 { margin: 0; font-size: clamp(22px, 4vw, 36px) }
+.fossil-image-viewer-bar button { min-height: 44px }
+.fossil-image-viewer img {
+  display: block;
+  width: 100%;
+  max-height: 75svh;
+  object-fit: contain;
+  background: #090b0b;
+}

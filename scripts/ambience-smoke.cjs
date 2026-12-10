@@ -76,7 +76,7 @@ async function checkAmbience(browser, width) {
     const navSound = page.getByRole("navigation", { name: "Marine chapters" }).getByRole("button", { name: "Ocean sound" });
     assert.ok((await navSound.boundingBox()).height >= 44);
     if (process.env.EXHIBIT_SCREENSHOTS) {
-      await page.getByRole("link", { name: "Examine a fossil tooth" }).click();
+      await page.getByRole("link", { name: "Investigate how it hunted" }).click();
       await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/ambience-chapters-" + width + ".png" });
     }
     await navSound.click();

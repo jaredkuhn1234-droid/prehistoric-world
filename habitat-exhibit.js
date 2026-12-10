@@ -101,22 +101,3 @@ reducedMotion.addEventListener("change", () => {
   if (reducedMotion.matches) select(requested);
 });
 select(habitatFromURL());
-
-const viewer = document.querySelector(".habitat-viewer");
-const viewerTitle = viewer.querySelector("h2");
-const viewerImage = viewer.querySelector("img");
-if (typeof viewer.showModal === "function") {
-  for (const link of exhibit.querySelectorAll(".habitat-enlarge")) {
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const title = link.closest(".habitat-fossil").querySelector("h3");
-      viewerTitle.textContent = title.textContent;
-      viewerImage.src = link.href;
-      viewerImage.alt = link.querySelector("img").alt;
-      viewer.showModal();
-    });
-  }
-  viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
-}
