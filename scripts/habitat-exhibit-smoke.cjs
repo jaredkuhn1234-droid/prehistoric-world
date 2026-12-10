@@ -17,8 +17,9 @@ async function soundIs(page, scene) {
 
 async function checkHabitat(browser, width) {
   const mobile = width <= 760;
+  const height = width === 320 ? 568 : mobile ? 740 : 900;
   const page = await browser.newPage({
-    viewport: { width, height: mobile ? 740 : 900 },
+    viewport: { width, height },
     hasTouch: mobile,
     ignoreHTTPSErrors,
   });
@@ -38,8 +39,25 @@ async function checkHabitat(browser, width) {
   });
 
   try {
-    await page.goto(new URL("#explore-exhibits", base).href);
-    await page.getByRole("region", { name: "Explore the exhibits" }).getByRole("link", { name: /Land & Sea/ }).click();
+    await page.goto(base);
+    await page.locator(".book-intro").waitFor({ state: "hidden" });
+    const explore = page.getByRole("link", { name: "Explore all exhibits", exact: true });
+    const tour = page.getByRole("link", { name: "Start the narrated tour", exact: true });
+    const actions = await Promise.all([tour.boundingBox(), explore.boundingBox()]);
+    for (const box of actions) {
+      assert.ok(box?.y >= 0 && box.y + box.height <= height, "Both homepage choices fit on the first screen");
+      assert.ok(box.height >= 44, "Give each homepage choice a generous touch target");
+    }
+    assert.ok(Math.abs(actions[0].y - actions[1].y) < 2, "Show the two choices side by side");
+    if (process.env.EXHIBIT_SCREENSHOTS) {
+      await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/homepage-exhibits-" + width + ".png" });
+    }
+    if (mobile) await explore.tap();
+    else await explore.press("Enter");
+    await page.waitForURL(new URL("#explore-exhibits", base).href);
+    const entrance = page.getByRole("region", { name: "Explore the exhibits" });
+    assert.equal(await entrance.evaluate(section => section === document.activeElement), true);
+    await entrance.getByRole("link", { name: /Land & Sea/ }).click();
     await page.waitForURL(habitat);
     const land = page.getByRole("article", { name: "Hell Creek floodplain" });
     const sea = page.getByRole("article", { name: "Maastricht sea" });
@@ -112,7 +130,7 @@ async function checkHabitat(browser, width) {
     await soundIs(page, "ocean");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.deepEqual(errors, []);
-    console.log("Habitat switch, wave, fossil evidence, history and sound passed at " + width + "px");
+    console.log("Homepage discovery, habitat switch, fossil evidence, history and sound passed at " + width + "px");
   } finally {
     await page.close();
   }
