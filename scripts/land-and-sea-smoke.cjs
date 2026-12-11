@@ -124,7 +124,7 @@ async function checkRoute(browser, width) {
 async function checkModelFallback(browser) {
   const page = await browser.newPage({ ignoreHTTPSErrors, reducedMotion: "reduce" });
   try {
-    await page.route("**/assets/models/mosasaurus-crown-reconstruction.glb*", route => route.abort());
+    await page.route("**/assets/models/mosasaurus-crown-reconstruction.glb*", route => route.abort(), { times: 1 });
     await page.goto(new URL("mosasaurus.html#marine-fossil", base).href);
     await page.getByRole("button", { name: "Rotate the tooth in 3D" }).click();
     const retry = page.getByRole("button", { name: "Retry 3D model" });
