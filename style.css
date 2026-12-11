@@ -802,3 +802,10 @@ html[data-species-turn="reveal"]:not([data-species-wave])::after { animation: sp
   object-fit: contain;
   background: #090b0b;
 }
+
+footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px }
+main > .release-credits { max-width: 75ch; margin-block: clamp(36px, 6vw, 76px) }
+.release-credits h1 { margin: 0 0 18px; font-size: clamp(42px, 7vw, 76px); letter-spacing: -.04em }
+.release-credits h2 { margin-top: 1em; font-size: clamp(29px, 4.5vw, 43px) }
+.release-credits ul { padding-inline-start: 1.2em }
+.release-credits li + li { margin-top: .8em }
