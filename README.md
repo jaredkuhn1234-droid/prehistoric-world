@@ -6,7 +6,7 @@ An independent digital museum of prehistoric life, hosted on GitHub Pages. The c
 
 Run `python3 -m http.server 3000` from the repository root and open http://localhost:3000/. An HTTP server is required for the browser’s JavaScript modules.
 
-The catalog lives in `data/creatures.js`. T. rex anatomy and localities live in `data/trex-exhibit.js`, with part-specific fossil examples in `data/trex-fossils.js`. The Triceratops localities live in `triceratops.js`. Both land exhibits use `specimen-map.js` for map controls, `skeleton-tour.js` for the full-screen tour, and `fossil-evidence.js` for evidence captions and credits.
+The catalog lives in `data/creatures.js`. T. rex anatomy and localities live in `data/trex-exhibit.js`, with part-specific fossil examples in `data/trex-fossils.js`. The Triceratops and Mosasaurus localities live in `triceratops.js` and `marine-atlas.js`. All three use `specimen-map.js` for map controls. The land exhibits share `skeleton-tour.js` for the full-screen tour and `fossil-evidence.js` for evidence captions and credits.
 
 ## Browser checks
 
@@ -27,6 +27,13 @@ The public [credits and reuse page](credits.html) records source items, adaptati
 2. **Geography.** Expand the specimen inventory from published locality data and add a separately labeled inferred distribution only where supported. Evaluate licensed paleogeographic reconstructions for a modern/ancient switch.
 3. **Collection.** Add reusable species pages and richer search, filters and comparisons once the flagship template is ready.
 4. **Optional exhibits.** Prototype local 3D models and opt-in environmental audio within the static-hosting and performance budget.
+
+### Publishing and funding
+
+- Keep the educational exhibits freely accessible on GitHub Pages. When adding an exhibit, update `sitemap.xml` and give the page a unique title, description, canonical URL, and social preview. Store social images in `assets/share/` as 1200 × 630 JPEGs and describe them in the image metadata. Run `node scripts/release-discovery-smoke.cjs` against the local or public site.
+- An optional supporter link is a first funding option to evaluate. Confirm the intended setup fits [GitHub Pages’ usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and the payment provider’s terms before publishing a link. If the project grows into a storefront or online business, move that operation to hosting that permits it and keep the museum available.
+- Check the public [credits and reuse page](credits.html) before using third-party assets in commercial material. Keep the source, attribution, and license with each reused item or adaptation. Any sponsorship would get a clear visitor-facing disclosure.
+- On iPhone VoiceOver, check the guided tour stops and audio controls, the evidence tabs, and whether the 3D exhibit announces its title and returns focus to its opener when closed. Include the keyboard-accessible region list and the static evidence fallback. Browser accessibility-tree and automated checks cover part of this pass.
 
 ## Interactive fossil model
 
@@ -108,6 +115,8 @@ The entrance links to the T. rex and Triceratops exhibits and opens the existing
 Big John’s investigation pairs the existing opening photograph with [D’Anastasio et al., Figure 3b](https://www.nature.com/articles/s41598-022-08033-2/figures/3), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site displays panel b of the resized composite, with its arrows and scale bar. The intact comparison uses [Chris Woodrich’s photograph of a Royal Tyrrell Museum skull cast](https://commons.wikimedia.org/wiki/File:Triceratops_horridus_(TMP_1982.006.0001,_skull),_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg), resized under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The exhibit distinguishes the healing evidence from the proposed horn strike.
 
 The marine entrance is an original speculative reconstruction. The rotatable crown is an original teaching model based on descriptions in [Street and Caldwell](https://doi.org/10.1017/S0016756816000236). Its procedural enamel finish is illustrative. Run `blender -b --python scripts/build-mosasaurus-crown.py` to rebuild the mesh and texture and recheck the hotspots in `marine-tooth.js`. Ghedoghedo’s [jaw photograph](https://commons.wikimedia.org/wiki/File:Mosasaurus_hoffmannii_-_jaw.jpg) is resized under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The [historic Maastricht engraving](https://commons.wikimedia.org/wiki/File:Mosasaurus_Paris_-_Faujas_de_Saint-Fond.png) is in the public domain.
+
+The marine atlas plots documented fossil regions and uses an inset for Belgium and the Netherlands. Rebuild it with `python3 scripts/build-marine-map.py COUNTRIES_110M.geojson COUNTRIES_50M.geojson` using [Natural Earth Vector](https://github.com/nvkelso/natural-earth-vector) admin-0 data. The marine comparison uses the same pixel scale for both animals and the 1.75 m human reference. The Mosasaurus silhouette is adapted from the shorter reconstruction in [Slate Weasel’s MosaScale](https://commons.wikimedia.org/wiki/File:MosaScale.svg) under CC0 1.0. The length discussion cites estimates separately from the artwork.
 
 Run `node scripts/land-and-sea-smoke.cjs` against the local server to test the exhibit entrance, both directions of the land and marine links, the frill evidence and map handoff, and the local tooth viewer at desktop and phone widths.
 
