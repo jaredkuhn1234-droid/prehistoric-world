@@ -32,7 +32,7 @@ async function checkDesktop(browser) {
   let modelRequests = 0;
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", request => {
-    if (request.url().endsWith("/amnh-5027.glb")) modelRequests++;
+    if (request.url().endsWith("/trex-replica.glb")) modelRequests++;
   });
   try {
     await page.goto(new URL("#skeleton-3d", base).href);
@@ -49,7 +49,7 @@ async function checkDesktop(browser) {
 
     await page.getByRole("button", { name: "Rotate freely" }).waitFor();
     assert.equal(modelRequests, 1);
-    await expectTarget(page, 19.8196);
+    await expectTarget(page, -3.5396);
     const skullRadius = await viewer.evaluate(model => model.getCameraOrbit().radius);
     await snapshot(page, "guide-skull-desktop");
 
@@ -59,7 +59,7 @@ async function checkDesktop(browser) {
     await page.mouse.wheel(0, stageBox.height);
     await page.waitForFunction(y => scrollY > y + 280, scrollBefore);
     await expectStop(page, "Arms");
-    await expectTarget(page, 13.1460);
+    await expectTarget(page, -4.8234);
     assert.equal(Math.round((await stage.boundingBox()).y), 62);
 
     await page.getByRole("button", { name: "Rotate freely" }).click();
@@ -80,10 +80,10 @@ async function checkDesktop(browser) {
     assert.ok(Math.abs((await viewer.evaluate(model => model.getCameraTarget().x)) - freeTarget) < .25);
     await page.getByRole("button", { name: "Follow scroll" }).click();
     assert.equal(await viewer.getAttribute("camera-controls"), null);
-    await expectTarget(page, 5.9294);
+    await expectTarget(page, -5.3042);
     await guidedStop(page, "Tail").click();
     await expectStop(page, "Tail");
-    await expectTarget(page, -24.2891);
+    await expectTarget(page, -7.0041);
     await guidedStop(page, "Mount").click();
     await expectStop(page, "Mount");
     await page.waitForFunction(radius => {
@@ -120,7 +120,7 @@ async function checkMobile(browser, width) {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     await page.getByRole("button", { name: "Rotate freely" }).waitFor();
-    await expectTarget(page, 19.8196);
+    await expectTarget(page, -3.5396);
     await snapshot(page, "guide-skull-" + width);
 
     const before = await page.evaluate(() => scrollY);
@@ -141,7 +141,7 @@ async function checkMobile(browser, width) {
 
     await picker.selectOption("#rex-tour-legs");
     await page.waitForURL("**/#rex-tour-legs");
-    await expectTarget(page, -6.8418);
+    await expectTarget(page, -6.2066);
     assert.equal(await picker.inputValue(), "#rex-tour-legs");
     const plate = page.locator("#rex-tour-legs .fossil-photo");
     await plate.locator("img").evaluate(img => img.decode());
@@ -156,7 +156,7 @@ async function checkFallback(browser) {
   const page = await browser.newPage({ reducedMotion: "reduce", ignoreHTTPSErrors });
   try {
     let attempts = 0;
-    await page.route(url => url.pathname.endsWith("/amnh-5027.glb"), route => {
+    await page.route(url => url.pathname.endsWith("/trex-replica.glb"), route => {
       attempts++;
       return attempts === 1 ? route.abort() : route.continue();
     });
@@ -171,7 +171,7 @@ async function checkFallback(browser) {
     await poster.evaluate(img => img.decode());
     await page.getByRole("button", { name: "Retry 3D" }).click();
     await page.getByRole("button", { name: "Rotate freely" }).waitFor();
-    await expectTarget(page, 5.9294);
+    await expectTarget(page, -5.3042);
     assert.equal(attempts, 2);
     console.log("Hero entry, still-image fallback, and model retry passed");
   } finally {

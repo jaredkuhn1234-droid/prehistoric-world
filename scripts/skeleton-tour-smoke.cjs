@@ -23,7 +23,7 @@ async function checkDesktop(browser) {
   try {
     let requests = 0;
     page.on("request", request => {
-      if (request.url().endsWith("/amnh-5027.glb")) requests++;
+      if (request.url().endsWith("/trex-replica.glb")) requests++;
     });
     await page.goto(base);
     await page.locator(".book-intro").waitFor({ state: "hidden" });
@@ -48,7 +48,7 @@ async function checkDesktop(browser) {
     await inspector.getByRole("button", { name: "Whole skeleton" }).click();
     await page.waitForFunction(() => {
       const theta = document.querySelector(".skeleton-tour-stage model-viewer").getCameraOrbit().theta;
-      return Math.abs(Math.atan2(Math.sin(theta - Math.PI), Math.cos(theta - Math.PI))) < 0.03;
+      return Math.abs(Math.atan2(Math.sin(theta - 1.75 * Math.PI), Math.cos(theta - 1.75 * Math.PI))) < 0.03;
     });
     await snapshot(page, "skeleton-desktop");
     const whole = await modelOrbit(viewer);
@@ -59,7 +59,7 @@ async function checkDesktop(browser) {
     }, whole.radius);
     await page.waitForFunction(() => {
       const target = document.querySelector(".skeleton-tour-stage model-viewer").getCameraTarget();
-      return Math.abs(target.x - 19.8196) < 0.4;
+      return Math.abs(target.x + 3.5396) < 0.25;
     });
     await snapshot(page, "skeleton-skull");
     await inspector.locator(".skeleton-tour-fossils summary").click();
@@ -188,7 +188,7 @@ async function checkMobile(browser, width) {
 async function checkFallback(browser) {
   const page = await browser.newPage({ ignoreHTTPSErrors });
   try {
-    await page.route("**/amnh-5027.glb", route => route.abort());
+    await page.route("**/trex-replica.glb", route => route.abort());
     await page.goto(url);
     await page.getByRole("button", { name: "Open interactive 3D viewer" }).click();
     await page.getByRole("button", { name: "Retry 3D scan" }).waitFor();

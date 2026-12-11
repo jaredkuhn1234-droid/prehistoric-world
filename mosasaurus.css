@@ -151,10 +151,11 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.hunt-tooth-pointer[data-point="tip"] { top: 12%; left: 52.8% }
-.hunt-tooth-pointer[data-point="edge"] { top: 45%; left: 48% }
-.hunt-bite-s1 { left: 35.5%; top: 68.5% }
-.hunt-bite-s2 { left: 14.4%; top: 65% }
+.hunt-tooth-pointer[data-point="tip"] { top: 17.9%; left: 58.7% }
+.hunt-tooth-pointer[data-point="edge"] { top: 48.4%; left: 56.5% }
+.hunt-bite-ring { width: 11% }
+.hunt-bite-s1 { left: 66.5%; top: 59% }
+.hunt-bite-s2 { left: 33.2%; top: 56.4% }
 .hunt-jaw-row {
   left: 13%;
   right: 18%;

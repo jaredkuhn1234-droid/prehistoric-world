@@ -20,7 +20,7 @@ async function checkRoute(browser, width) {
   const modelRequests = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", request => {
-    if (new URL(request.url()).pathname.endsWith("/mosasaurus-tooth.glb")) modelRequests.push(request.url());
+    if (new URL(request.url()).pathname.endsWith("/mosasaurus-crown-reconstruction.glb")) modelRequests.push(request.url());
   });
 
   try {
@@ -47,7 +47,7 @@ async function checkRoute(browser, width) {
     assert.equal((await hero.evaluate(image => image.currentSrc)).includes("-mobile.webp"), mobile);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await snapshot(page, "marine-entrance-" + width);
-    assert.deepEqual(modelRequests, [], "The marine scan should load only after a visitor requests it");
+    assert.deepEqual(modelRequests, [], "The marine model should load only after a visitor requests it");
 
     await page.getByRole("link", { name: "Investigate how it hunted" }).click();
     const stage = page.locator("#marine-tooth-stage");
@@ -115,7 +115,7 @@ async function checkRoute(browser, width) {
     await page.waitForURL(new URL("triceratops.html#trike-frill-evidence", base).href);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.deepEqual(errors, []);
-    console.log("Land and marine switching, shared scale, tooth scan and frill evidence passed at " + width + "px");
+    console.log("Land and marine switching, shared scale, tooth model and frill evidence passed at " + width + "px");
   } finally {
     await page.close();
   }
@@ -124,7 +124,7 @@ async function checkRoute(browser, width) {
 async function checkModelFallback(browser) {
   const page = await browser.newPage({ ignoreHTTPSErrors, reducedMotion: "reduce" });
   try {
-    await page.route("**/assets/models/mosasaurus-tooth.glb", route => route.abort());
+    await page.route("**/assets/models/mosasaurus-crown-reconstruction.glb", route => route.abort());
     await page.goto(new URL("mosasaurus.html#marine-fossil", base).href);
     await page.getByRole("button", { name: "Rotate the tooth in 3D" }).click();
     const retry = page.getByRole("button", { name: "Retry 3D model" });
@@ -133,7 +133,7 @@ async function checkModelFallback(browser) {
     await retry.click();
     await page.waitForFunction(() => document.querySelector("#marine-tooth-stage model-viewer")?.loaded);
     await page.getByRole("button", { name: "Reset view" }).waitFor();
-    console.log("Marine scan fallback and retry passed");
+    console.log("Marine model fallback and retry passed");
   } finally {
     await page.close();
   }

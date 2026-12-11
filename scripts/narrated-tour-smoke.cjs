@@ -59,14 +59,14 @@ async function checkDesktop(browser) {
     await audio.evaluate(element => { element.playbackRate = 8; });
     await expectStop(page, "rex-tour-skull");
     await audio.evaluate(element => { element.playbackRate = 1; });
-    await expectCamera(page, 19.8196);
+    await expectCamera(page, -3.5396);
     await page.getByRole("button", { name: "Unmute", exact: true }).click();
     assert.equal(await audio.evaluate(element => !element.muted && !element.paused), true);
     await snapshot(page, 1440);
 
     await page.locator(".guide-chapters").getByRole("link", { name: "Tail", exact: true }).click();
     await expectStop(page, "rex-tour-tail");
-    await expectCamera(page, -24.2891);
+    await expectCamera(page, -7.0041);
     await page.waitForFunction(() => {
       const audio = document.querySelector(".guide-stage audio");
       return !audio.paused && !audio.muted && audio.currentTime >= 85 && audio.currentTime < 90;

@@ -86,8 +86,8 @@
   <div class="guide-layout">
     <div class="guide-stage">
       <div class="guide-view">
-        <img class="guide-poster" src="assets/models/amnh-5027-poster.webp" alt="AMNH 5027 mount viewed from the side" width="1000" height="550" loading="lazy">
-        <span class="guide-view-label">AMNH 5027 <span class="guide-view-title">Whole skeleton</span></span>
+        <img class="guide-poster" src="assets/models/trex-replica-poster.webp" alt="T. rex skeletal replica viewed from the side" width="1000" height="550" loading="lazy">
+        <span class="guide-view-label">Skeletal replica <span class="guide-view-title">Whole skeleton</span></span>
       </div>
       <div class="guide-controls">
         <select class="guide-stop-picker" aria-label="Jump to an anatomy stop" hidden></select>
@@ -109,9 +109,9 @@
       </nav>
     </div>
     <div class="guide-reading">
-      <article id="rex-tour-mount" class="guide-stop" data-region="Whole skeleton" data-fossil="Skeleton" data-poster="amnh-5027-poster.webp">
+      <article id="rex-tour-mount" class="guide-stop" data-region="Whole skeleton" data-fossil="Skeleton" data-poster="trex-replica-poster.webp">
         <h3>Meet the mounted skeleton</h3>
-        <p>Barnum Brown collected AMNH 5027 in Montana in 1908. The museum mount includes fossil and restored material. In the photograph, green highlights show which parts of a different mount, SUE, are original fossils.</p>
+        <p>This scan shows a skeletal replica displayed at Knuthenborg Safaripark in Denmark. In the photograph, green highlights mark original bones in SUE, a different mounted skeleton.</p>
       </article>
       <article id="rex-tour-skull" class="guide-stop" data-region="Skull" data-fossil="Skull" data-poster="rex-guide-skull.webp">
         <h3>A skull built for feeding</h3>
@@ -150,17 +150,17 @@
       </figcaption>
     </figure>
   </template>
-  <p class="visual-credit"><a href="https://www.amnh.org/exhibitions/permanent/saurischian-dinosaurs/tyrannosaurus-rex">Museum specimen record</a> · Scan by <a href="https://sketchfab.com/3d-models/tyrannosaurus-rex-amnh-quick-scan-135a235bd3d743fbad55ab0919df23db">Thomas Flynn</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · Textures optimized for the web</p>
+  <p class="visual-credit"><a href="https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95">Skeletal replica scan by Rigsters</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Mesh and texture optimized. Still views rendered from the scan.</p>
 </section>
 
 <dialog id="skeleton-inspector" aria-labelledby="skeleton-inspector-title">
   <div class="skeleton-inspector-shell">
     <header class="skeleton-inspector-header">
-      <h2 id="skeleton-inspector-title">Tyrannosaurus rex <span>AMNH 5027</span></h2>
+      <h2 id="skeleton-inspector-title">Tyrannosaurus rex <span>Skeletal replica</span></h2>
       <button type="button" id="close-skeleton-tour">Close exhibit</button>
     </header>
     <div class="skeleton-tour-stage">
-      <img class="skeleton-tour-poster" src="assets/models/amnh-5027-poster.webp" alt="The AMNH 5027 mount in profile" width="1000" height="550" loading="lazy">
+      <img class="skeleton-tour-poster" src="assets/models/trex-replica-poster.webp" alt="The T. rex replica in profile" width="1000" height="550" loading="lazy">
       <div class="skeleton-tour-load">
         <p class="skeleton-tour-status" role="status"></p>
         <button type="button" id="retry-skeleton-tour" hidden>Retry 3D scan</button>
@@ -170,7 +170,7 @@
       <div class="skeleton-tour-reading">
       <article id="skeleton-tour-detail" aria-live="polite" aria-atomic="true">
         <h3>Whole skeleton</h3>
-        <p>This scan shows the assembled museum mount, including restored areas. Drag to rotate, use the wheel or pinch to zoom, and select a bone to focus on it.</p>
+        <p>This scan shows a full-size skeletal replica displayed at Knuthenborg Safaripark. Drag to rotate, use the wheel or pinch to zoom, and select a bone to focus on it.</p>
       </article>
         <details class="skeleton-tour-fossils">
           <summary>See fossil evidence</summary>
@@ -453,13 +453,13 @@
   <p class="visual-credit">Jungle ambience uses a modern field recording. <a href="https://commons.wikimedia.org/wiki/File:Jungle_Sound_Thailand_Phuket.flac">Amada44 · Jungle Sound Thailand Phuket</a> · Edited and looped · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
   <a class="chapter-next" href="triceratops.html" data-species-link="forward"><span>Next exhibit</span><strong>Meet Triceratops</strong></a>
 </section></main>
-<footer>Prehistoric World · Prototype 0.21.2 · Independent educational project · <a href="credits.html">Credits and reuse</a></footer>
+<footer>Prehistoric World · Prototype 0.21.3 · Independent educational project · <a href="credits.html">Credits and reuse</a></footer>
 <script src="app.js?v=0.19.1" type="module"></script>
 <script src="exhibit.js?v=0.16.0" type="module"></script>
 <script src="entrance.js?v=0.10.1" defer></script>
 <script src="fossil-viewer.js?v=0.8.0" type="module"></script>
-<script src="skeleton-tour.js?v=0.12.0" type="module"></script>
-<script src="guided-tour.js?v=0.19.2" type="module"></script>
+<script src="skeleton-tour.js?v=0.21.3" type="module"></script>
+<script src="guided-tour.js?v=0.21.3" type="module"></script>
 <script src="field-exhibit.js?v=0.16.0" type="module"></script>
 <script src="fossil-case.js?v=0.16.0" type="module"></script>
 <script src="fossil-growth.js?v=0.18.0" type="module"></script>

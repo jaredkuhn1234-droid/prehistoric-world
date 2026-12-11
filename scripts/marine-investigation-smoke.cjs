@@ -21,7 +21,7 @@ async function checkInvestigation(browser, width) {
   const modelRequests = [];
   page.on("pageerror", error => failures.push(error.message));
   page.on("request", request => {
-    if (new URL(request.url()).pathname.endsWith("mosasaurus-tooth.glb")) modelRequests.push(request.url());
+    if (new URL(request.url()).pathname.endsWith("mosasaurus-crown-reconstruction.glb")) modelRequests.push(request.url());
   });
 
   try {
@@ -41,7 +41,7 @@ async function checkInvestigation(browser, width) {
     await edge.click();
     assert.equal(await edge.getAttribute("aria-pressed"), "true");
     assert.equal(await figure.locator(".hunt-tooth-pointer").getAttribute("data-point"), "edge");
-    assert.deepEqual(modelRequests, [], "The fossil can be inspected without loading 3D");
+    assert.deepEqual(modelRequests, [], "The tooth can be inspected without loading 3D");
 
     if (phone) await jaw.tap();
     else await tooth.press("ArrowRight");
@@ -92,7 +92,7 @@ async function checkInvestigation(browser, width) {
     await bitePanel.getByRole("img").evaluate(image => image.decode());
     await tabs.scrollIntoViewIfNeeded();
     await capture(page, "bite-" + width);
-    await bitePanel.getByRole("link", { name: /Enlarge the scan/ }).click();
+    await bitePanel.getByRole("link", { name: /Enlarge the puncture diagram/ }).click();
     const biteDialog = page.getByRole("dialog", { name: "Bite marks on a fossil sea urchin" });
     await biteDialog.waitFor();
     await page.keyboard.press("Escape");
@@ -145,7 +145,7 @@ async function checkFallback(browser) {
     await direct.getByRole("tabpanel", { name: "Bite marks" }).waitFor();
     assert.equal(await direct.getByRole("tab", { name: "Bite marks" }).getAttribute("aria-selected"), "true");
     await direct.getByRole("tab", { name: "Tooth" }).click();
-    await direct.route("**/assets/models/mosasaurus-tooth.glb*", route => route.abort());
+    await direct.route("**/assets/models/mosasaurus-crown-reconstruction.glb*", route => route.abort());
     await direct.getByRole("button", { name: "Rotate the tooth in 3D" }).click();
     await direct.getByRole("button", { name: "Retry 3D model" }).waitFor();
     await direct.getByRole("button", { name: "Cutting edge", exact: true }).click();

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="574" viewBox="0 0 960 574">
+  <title>Diagram of punctures S1 and S2 on a fossil sea urchin</title>
+  <desc>An illustrative view of part of the rigid shell, showing two reported five-sided punctures. Shapes and spacing are schematic.</desc>
+  <defs>
+    <radialGradient id="surface" cx="40%" cy="12%" r="100%">
+      <stop stop-color="#e0d3b0"/>
+      <stop offset=".54" stop-color="#b3a27c"/>
+      <stop offset="1" stop-color="#76694d"/>
+    </radialGradient>
+    <pattern id="pores" width="23" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="4" r="1.2" fill="#554e3a" opacity=".36"/>
+      <circle cx="17" cy="13" r="1.3" fill="#fcf2d4" opacity=".3"/>
+    </pattern>
+    <path id="shell" d="M100 448C136 258 285 115 488 124C675 131 825 252 863 448C697 492 271 502 100 448Z"/>
+  </defs>
+  <rect width="960" height="574" fill="#10242d"/>
+  <use href="#shell" fill="url(#surface)" stroke="#f1dfb6" stroke-width="2"/>
+  <use href="#shell" fill="url(#pores)"/>
+  <g fill="none" stroke="#6f644d" opacity=".42" stroke-width="2">
+    <path d="M111 419C297 454 685 454 850 415"/>
+    <path d="M143 340C322 368 656 368 820 339"/>
+    <path d="M198 257C354 282 627 283 766 258"/>
+    <path d="M288 178C420 196 564 198 673 184"/>
+    <path d="M431 131C376 218 327 355 324 475M538 132C587 243 626 359 628 475"/>
+  </g>
+  <g fill="#493d2a" stroke="#f9e8bc" stroke-width="4" stroke-linejoin="round">
+    <path d="M290 304Q317 283 344 299L356 334Q339 356 307 358L281 335Z"/>
+    <path d="M605 315Q638 299 669 315L680 349Q657 377 626 373L597 348Z"/>
+  </g>
+  <g fill="none" stroke="#d0f4f2" stroke-width="4">
+    <path d="M318 293V96H258M638 307V96H702"/>
+    <circle cx="318" cy="293" r="5" fill="#d0f4f2"/>
+    <circle cx="638" cy="307" r="5" fill="#d0f4f2"/>
+  </g>
+  <g fill="#eefbfa" font-family="system-ui, sans-serif" font-size="38" font-weight="650">
+    <text x="198" y="108">S2</text>
+    <text x="720" y="108">S1</text>
+  </g>
+  <text x="480" y="535" text-anchor="middle" fill="#c0d5d5" font-family="system-ui, sans-serif" font-size="29">Shell surface · schematic</text>
+</svg>

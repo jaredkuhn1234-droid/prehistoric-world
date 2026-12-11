@@ -2,14 +2,14 @@
 export const narrationTracks = {
   "rex": {
     "file": "rex-tour.mp3",
-    "duration": 103.46,
+    "duration": 98.447,
     "cues": {
       "rex-tour-mount": 0.0,
-      "rex-tour-skull": 19.154,
-      "rex-tour-arms": 35.111,
-      "rex-tour-ribs": 51.089,
-      "rex-tour-legs": 68.517,
-      "rex-tour-tail": 85.455
+      "rex-tour-skull": 14.141,
+      "rex-tour-arms": 30.097,
+      "rex-tour-ribs": 46.075,
+      "rex-tour-legs": 63.504,
+      "rex-tour-tail": 80.442
     }
   },
   "hatcher": {
