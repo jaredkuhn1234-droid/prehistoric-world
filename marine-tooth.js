@@ -89,7 +89,7 @@ load.addEventListener("click", async () => {
       timeout = setTimeout(reject, 25000);
     });
     viewport.prepend(model);
-    const source = new URL("assets/models/mosasaurus-crown-reconstruction.glb", document.baseURI);
+    const source = new URL("assets/models/mosasaurus-crown-reconstruction.glb?v=0.22.0", document.baseURI);
     if (failedLoads) source.searchParams.set("retry", failedLoads);
     model.src = source.href;
     await ready;
