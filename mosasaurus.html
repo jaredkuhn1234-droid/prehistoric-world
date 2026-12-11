@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Investigate how Mosasaurus hunted by comparing a real 3D tooth scan, a fossil jaw and bite marks on a Late Cretaceous sea urchin.">
+  <meta name="description" content="Investigate how Mosasaurus hunted by comparing a 3D tooth reconstruction, a fossil jaw and a diagram of bite marks on a Late Cretaceous sea urchin.">
   <title>Mosasaurus | Prehistoric World</title>
   <link rel="stylesheet" href="style.css?v=0.21.2">
   <link rel="stylesheet" href="museum.css?v=0.20.0">
-  <link rel="stylesheet" href="mosasaurus.css?v=0.21.1">
+  <link rel="stylesheet" href="mosasaurus.css?v=0.21.3">
   <script src="species-transition.js?v=0.20.0"></script>
 </head>
 <body class="species-page marine-page" data-exhibit-environment="marine">
@@ -52,7 +52,7 @@
     <section id="marine-fossil" class="marine-investigation" aria-labelledby="marine-hunt-title">
       <span class="eyebrow">Fossil investigation</span>
       <h2 id="marine-hunt-title">How Mosasaurus hunted</h2>
-      <p class="section-intro">Compare three Maastricht-region fossils and see what they reveal about a possible Mosasaurus bite.</p>
+      <p class="section-intro">Explore a tooth reconstruction, a fossil jaw, and a diagram of two punctures from the Maastricht region.</p>
 
       <div class="hunt-tabs" data-hunt-tabs hidden>
         <a id="hunt-tooth-tab" href="#marine-tooth">Tooth</a>
@@ -66,7 +66,7 @@
             <div class="hunt-tooth-viewport">
               <div class="fossil-viewer-poster">
                 <div class="hunt-image">
-                  <img src="assets/models/mosasaurus-tooth-poster.webp" width="1120" height="630" loading="lazy" alt="Digital scan of a curved tooth crown with a broad base, pointed tip and raised cutting edge.">
+                  <img src="assets/models/mosasaurus-crown-poster.webp?v=0.22.0" width="1120" height="630" loading="lazy" alt="Reconstruction of a curved Mosasaurus tooth crown with a broad base, pointed tip and raised cutting edge.">
                   <div class="hunt-tooth-pointer" data-point="tip" aria-hidden="true" hidden></div>
                 </div>
               </div>
@@ -80,9 +80,9 @@
           </div>
         </div>
         <div class="hunt-reading" data-evidence-views>
-          <span class="eyebrow">ULg PA 25119a_020 · Fossil crown</span>
+          <span class="eyebrow">Anatomical reconstruction</span>
           <h3>A tooth built to grip</h3>
-          <p>This scan shows the exposed crown of a <i>Mosasaurus hoffmannii</i> tooth from near Liège, Belgium.</p>
+          <p>This teaching model shows the shape of a <i>Mosasaurus hoffmannii</i> tooth crown. It illustrates the curve and cutting edges described in fossil teeth.</p>
           <div class="hunt-parts" data-evidence-controls role="group" aria-label="Tooth features" hidden>
             <button type="button" value="tip" aria-controls="hunt-tip-note">Pointed tip</button>
             <button type="button" value="edge" aria-controls="hunt-edge-note">Cutting edge</button>
@@ -98,7 +98,7 @@
             </div>
           </div>
         </div>
-        <p id="hunt-tooth-credit" class="visual-credit hunt-credit"><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Scan by EDDyLab, Université de Liège</a> · Material converted and preview rendered · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+        <p id="hunt-tooth-credit" class="visual-credit hunt-credit">Original teaching model · <a href="https://doi.org/10.1017/S0016756816000236">Tooth anatomy described by Street and Caldwell</a></p>
       </article>
 
       <article id="marine-jaw" class="hunt-panel">
@@ -130,9 +130,9 @@
 
       <article id="marine-bite-marks" class="hunt-panel">
         <figure class="hunt-plate" aria-describedby="hunt-bite-credit">
-          <a class="hunt-photo-link" href="assets/fossils/maastricht-urchin.webp" data-fossil-image="Bite marks on a fossil sea urchin" aria-label="Enlarge the scan" aria-describedby="hunt-bite-takeaway">
+          <a class="hunt-photo-link" href="assets/fossils/urchin-puncture-diagram.svg" data-fossil-image="Bite marks on a fossil sea urchin" aria-label="Enlarge the puncture diagram" aria-describedby="hunt-bite-takeaway">
             <span class="hunt-image">
-              <img src="assets/fossils/maastricht-urchin.webp" width="960" height="574" loading="lazy" alt="Micro-CT views of a fossil sea urchin. The left view labels two roughly five-sided punctures S1 and S2.">
+              <img src="assets/fossils/urchin-puncture-diagram.svg" width="960" height="574" loading="lazy" alt="Diagram of a sea urchin shell with the two reported five-sided punctures labeled S1 and S2. Shapes and spacing are schematic.">
               <span class="hunt-bite-ring hunt-bite-s1" aria-hidden="true"></span>
               <span class="hunt-bite-ring hunt-bite-s2" aria-hidden="true"></span>
             </span>
@@ -153,7 +153,7 @@
           <a class="hunt-source" href="https://doi.org/10.20341/gb.2025.011">Read the sea urchin bite study</a>
           <a class="hunt-source" href="land-and-sea.html#sea" data-species-link="backward" data-exhibit-environment="marine">Explore the urchin’s habitat in Land &amp; Sea</a>
         </div>
-        <p id="hunt-bite-credit" class="visual-credit hunt-credit">Eben-Emael, Belgium · <a href="https://doi.org/10.20341/gb.2025.011">Micro-CT by Stijn Goolaerts, fig. 2A–B</a> · Cropped and resized · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · <a href="credits.html">Source terms</a></p>
+        <p id="hunt-bite-credit" class="visual-credit hunt-credit">Original diagram based on <a href="https://doi.org/10.20341/gb.2025.011">Stijn Goolaerts’s study of IRSNB 11513</a> · Eben-Emael, Belgium</p>
       </article>
     </section>
 
@@ -177,7 +177,7 @@
           <h3>Maastricht, Netherlands</h3>
           <p>A skull discovered near Maastricht in the late 1700s helped establish the identity of <i>Mosasaurus hoffmannii</i>. The specimen, MNHN AC 9648, is held at the Muséum national d’Histoire naturelle in Paris. <a href="https://doi.org/10.1017/S0016756816000236">Street and Caldwell · Specimen history</a></p>
           <h3>Liège region, Belgium</h3>
-          <p>The tooth in the 3D exhibit comes from the region around modern Liège. The museum dates the animal to more than 67 million years ago, when marine reptiles lived in the seas covering the area. <a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Université de Liège · Tooth record</a></p>
+          <p>The Université de Liège collection holds a documented <i>Mosasaurus hoffmannii</i> tooth crown from the region. The museum dates the specimen to more than 67 million years ago. <a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Université de Liège · Tooth record</a></p>
         </div>
       </div>
     </section>
@@ -188,7 +188,7 @@
         <li><a href="https://doi.org/10.1017/S0016756816000236">Street and Caldwell · Redescription of Mosasaurus hoffmannii</a></li>
         <li><a href="https://doi.org/10.20341/gb.2025.011">Goolaerts · Mosasaur bite marks on a Maastricht-region sea urchin</a></li>
         <li><a href="https://doi.org/10.1038/ncomms3423">Lindgren and colleagues · A fossil tail fin in a related mosasaur</a></li>
-        <li><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Université de Liège · Specimen and source model</a></li>
+        <li><a href="https://sketchfab.com/3d-models/tooth-crown-of-mosasaurus-hoffmannii-1df3db41a81449838334070de82fafc8">Université de Liège · A separate fossil tooth record</a></li>
       </ul>
       <p>The underwater entrance is an original speculative life reconstruction. Coloration, soft tissues, and the scene are interpretive.</p>
       <p class="visual-credit">Ocean ambience uses a modern surf recording. <a href="https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg">Luftrum · Oceanwavescrushing</a> · Filtered and looped · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
@@ -204,7 +204,7 @@
   </dialog>
   <footer>Prehistoric World · Marine exhibits · Independent educational project · <a href="credits.html">Credits and reuse</a></footer>
   <script src="evidence-views.js?v=0.19.0" type="module"></script>
-  <script src="marine-tooth.js?v=0.21.0" type="module"></script>
+  <script src="marine-tooth.js?v=0.22.0" type="module"></script>
   <script src="marine-investigation.js?v=0.21.1" type="module"></script>
   <script src="fossil-lightbox.js?v=0.21.0" type="module"></script>
   <script src="exhibit-ambience.js?v=0.20.0" type="module"></script>

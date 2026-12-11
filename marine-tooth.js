@@ -6,14 +6,14 @@ const load = stage.querySelector("#load-marine-tooth");
 const reset = stage.querySelector(".fossil-reset");
 const status = document.querySelector("#marine-tooth-status");
 const features = Array.from(document.querySelectorAll("#marine-tooth [data-evidence-controls] button"));
-const initialOrbit = "-60deg 83deg 124m";
+const initialOrbit = "28deg 82deg 2.75m";
 const fieldOfView = "30deg";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Surface points sampled from the web mesh with model-viewer's positionAndNormalFromPoint.
 const surface = {
-  tip: { label: "Inspect the pointed tip", position: "-27.36111m 288.12734m -33.80614m", normal: "-0.58043 0.28268 0.76367" },
-  edge: { label: "Inspect the cutting edge", position: "-36.81299m 268.23829m -39.57546m", normal: "-0.97594 0.19074 0.10568" },
+  tip: { label: "Inspect the pointed tip", position: "0.27834m 0.96216m 0.00945m", normal: "0.04671 0.18611 0.98142" },
+  edge: { label: "Inspect the cutting edge", position: "0.22721m 0.53725m 0.01438m", normal: "0.82493 -0.07715 0.55994" },
 };
 let selected = features[0].value;
 let model;
@@ -53,11 +53,11 @@ load.addEventListener("click", async () => {
     await import("./assets/vendor/model-viewer-4.0.0.min.js");
     model = document.createElement("model-viewer");
     for (const [name, value] of Object.entries({
-      alt: "Scan of a Mosasaurus hoffmannii tooth crown. Drag to rotate or pinch to zoom.",
+      alt: "Illustrative reconstruction of a Mosasaurus hoffmannii tooth crown. Drag to rotate or pinch to zoom.",
       "camera-controls": "",
       "camera-orbit": initialOrbit,
       "field-of-view": fieldOfView,
-      "max-camera-orbit": "auto auto 172m",
+      "max-camera-orbit": "auto auto 3.8m",
       "interaction-prompt": "none",
       "touch-action": "pan-y",
       loading: "eager",
@@ -89,7 +89,7 @@ load.addEventListener("click", async () => {
       timeout = setTimeout(reject, 25000);
     });
     viewport.prepend(model);
-    const source = new URL("assets/models/mosasaurus-tooth.glb", document.baseURI);
+    const source = new URL("assets/models/mosasaurus-crown-reconstruction.glb?v=0.22.0", document.baseURI);
     if (failedLoads) source.searchParams.set("retry", failedLoads);
     model.src = source.href;
     await ready;
@@ -107,7 +107,7 @@ load.addEventListener("click", async () => {
     model = undefined;
     load.disabled = false;
     load.textContent = "Retry 3D model";
-    status.textContent = "The scan couldn’t load. The preview remains available.";
+    status.textContent = "The model couldn’t load. The preview remains available.";
   } finally {
     clearTimeout(timeout);
   }

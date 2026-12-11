@@ -103,16 +103,16 @@ async function checkHabitat(browser, width) {
     await sea.getByRole("link", { name: "Inspect a fossil sea urchin" }).click();
     await page.waitForURL(habitat + "#sea-fossil");
     const evidence = page.getByRole("region", { name: "What bit this sea urchin?" });
-    const scan = evidence.getByRole("img", { name: /micro-CT/ });
+    const scan = evidence.getByRole("img", { name: /Schematic view/ });
     await scan.waitFor();
     await page.waitForFunction(() => document.querySelector("#sea-fossil img").naturalWidth > 0);
     assert.equal(await evidence.getByRole("link", { name: /Goolaerts/ }).getAttribute("href"), "https://doi.org/10.20341/gb.2025.011");
     assert.match(await evidence.innerText(), /led the researcher to propose/);
-    const enlarge = evidence.getByRole("link", { name: /Enlarge scan/ });
+    const enlarge = evidence.getByRole("link", { name: /Enlarge diagram/ });
     await enlarge.click();
     const viewer = page.getByRole("dialog", { name: "What bit this sea urchin?" });
     await viewer.waitFor();
-    await viewer.getByRole("img", { name: /micro-CT/ }).waitFor();
+    await viewer.getByRole("img", { name: /Schematic view/ }).waitFor();
     if (process.env.EXHIBIT_SCREENSHOTS) {
       await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/habitat-fossil-" + width + ".png" });
     }

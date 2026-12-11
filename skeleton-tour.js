@@ -1,4 +1,4 @@
-import { tours } from "./data/skeleton-tours.js?v=0.12.0";
+import { tours } from "./data/skeleton-tours.js?v=0.21.3";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 
 const inspector = document.querySelector("#skeleton-inspector");
@@ -179,6 +179,7 @@ function createViewer() {
     "camera-controls": "",
     "camera-orbit": wholeView(),
     "field-of-view": fullFieldOfView,
+    exposure: tour.exposure ?? 1,
     "min-camera-orbit": "auto 15deg 13%",
     "max-camera-orbit": "auto 165deg 290%",
     "interpolation-decay": "170",

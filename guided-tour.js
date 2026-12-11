@@ -1,5 +1,5 @@
-import { tours } from "./data/skeleton-tours.js?v=0.12.0";
-import { narrationTracks } from "./data/tour-cues.js?v=0.15.0";
+import { tours } from "./data/skeleton-tours.js?v=0.21.3";
+import { narrationTracks } from "./data/tour-cues.js?v=0.21.3";
 import { createTourPlayback } from "./tour-playback.js?v=0.17.0";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 
@@ -140,6 +140,7 @@ async function enableCamera() {
       "min-camera-orbit": "auto 15deg 13%",
       "max-camera-orbit": "auto 165deg 290%",
       "field-of-view": "30deg",
+      exposure: tour.exposure ?? 1,
       "interpolation-decay": "275",
       "touch-action": "pan-y",
       "interaction-prompt": "none",
