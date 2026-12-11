@@ -47,7 +47,7 @@ exhibit.innerHTML = `
   <p>${rex.overview}</p>
   <div class="stats">
     <div><strong id="adult-length"></strong>Reference adult length</div>
-    <div><strong id="hip-height"></strong>Hip height estimate</div>
+    <div><strong id="hip-height"></strong><a href="https://www.fieldmuseum.org/blog/sue-t-rex">SUE’s hip height</a></div>
     <div><strong>${rex.age}</strong>Time range</div>
     <div><strong>${rex.diet}</strong>Diet</div>
   </div>
@@ -105,7 +105,7 @@ function updateScale() {
   compare.setAttribute("aria-pressed", String(comparison));
   document.querySelector("#comparison-credit").hidden = !comparison;
   document.querySelector("#adult-length").textContent = measurement(rex.length);
-  document.querySelector("#hip-height").textContent = metric ? "3.5–4 m" : "11.5–13.1 ft";
+  document.querySelector("#hip-height").textContent = metric ? "≈4 m" : "≈13 ft";
 }
 units.addEventListener("click", () => { metric = !metric; updateScale(); });
 compare.addEventListener("click", () => { comparison = !comparison; updateScale(); });
@@ -122,8 +122,8 @@ document.querySelector("#references").replaceChildren(...rex.sources.map(([name,
 
 const periods = {
   triassic: "Approximately 252–201 million years ago. The earliest dinosaurs appeared.",
-  jurassic: "Approximately 201–145 million years ago. Dinosaurs diversified.",
-  cretaceous: "Approximately 145–66 million years ago. T. rex lived near its end.",
+  jurassic: "Approximately 201–143 million years ago. Dinosaurs diversified.",
+  cretaceous: "Approximately 143–66 million years ago. T. rex lived near its end.",
 };
 const periodButtons = Array.from(document.querySelectorAll("[data-period]"));
 const periodDetail = document.querySelector("#period-detail");

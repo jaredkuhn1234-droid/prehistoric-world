@@ -82,3 +82,23 @@ if (selectFromURL()) {
   }, { once: true });
 }
 tabList.hidden = false;
+
+const verdictForm = exhibit.querySelector(".hunt-verdict-form");
+const feedback = verdictForm.querySelector(".hunt-feedback");
+const finding = exhibit.querySelector(".hunt-finding");
+const responses = {
+  certain: "A match between teeth and scars supports an identification. The study treats the attacker’s identity as an inference.",
+  match: "Yes. The healing shows the urchin survived the injury. Tooth shape and spacing support the best match among the animals compared.",
+  fatal: "Look again at the CT evidence. New skeletal material grew around the scars, so the urchin was alive after the injury.",
+};
+
+verdictForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const verdict = new FormData(verdictForm).get("verdict");
+  feedback.textContent = responses[verdict];
+  if (verdict === "match") finding.open = true;
+});
+verdictForm.addEventListener("change", () => {
+  feedback.textContent = "";
+});
+verdictForm.hidden = false;

@@ -218,7 +218,7 @@ button[aria-pressed="true"] { background: var(--gold); color: #121812; border-co
 .dossier p { color: var(--muted) }
 .scale-board { background: #e8e2d2; padding: clamp(4px, 2vw, 18px); margin: 16px 0 8px }
 .scale-board svg { display: block; width: 100%; height: auto }
-.timeline { height: 22px; position: relative; margin: 24px 0 8px; background: linear-gradient(to right, #617659 27.42%, #8b986e 27.42% 57.53%, #a98c55 57.53%) }
+.timeline { height: 22px; position: relative; margin: 24px 0 8px; background: linear-gradient(to right, #617659 27.17%, #8b986e 27.17% 58.53%, #a98c55 58.53%) }
 .timeline i { position: absolute; left: 98.92%; width: 1.08%; height: 100%; background: #fff0c8 }
 .periods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
 .result-card { display: block; border-block: 1px solid var(--rule); padding: 12px 0 }

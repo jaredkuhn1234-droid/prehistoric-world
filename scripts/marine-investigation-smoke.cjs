@@ -26,9 +26,9 @@ async function checkInvestigation(browser, width) {
 
   try {
     await page.goto(marine);
-    await page.getByRole("link", { name: "Investigate how it hunted" }).click();
+    await page.getByRole("link", { name: "Investigate the bite" }).click();
     await page.waitForURL(marine + "#marine-fossil");
-    const exhibit = page.getByRole("region", { name: "How Mosasaurus hunted" });
+    const exhibit = page.getByRole("region", { name: "What bit this sea urchin?" });
     const tabs = exhibit.getByRole("tablist", { name: "Feeding evidence" });
     const tooth = tabs.getByRole("tab", { name: "Tooth" });
     const jaw = tabs.getByRole("tab", { name: "Jaw" });
@@ -98,6 +98,30 @@ async function checkInvestigation(browser, width) {
     await page.keyboard.press("Escape");
     await biteDialog.waitFor({ state: "hidden" });
 
+    const verdictLink = bitePanel.getByRole("link", { name: "Make your call" });
+    if (phone) await verdictLink.tap();
+    else await verdictLink.press("Enter");
+    await page.waitForURL(marine + "#marine-verdict");
+    const verdict = page.getByRole("region", { name: "Make your call" });
+    assert.equal(await verdict.evaluate(section => document.activeElement === section), true);
+    const check = verdict.getByRole("button", { name: "Check my answer" });
+    const choices = verdict.getByRole("radio");
+    const summary = verdict.locator("summary");
+    await choices.first().check();
+    await check.press("Enter");
+    assert.match(await verdict.getByRole("status").innerText(), /identity as an inference/);
+    assert.equal(await verdict.locator("details").getAttribute("open"), null);
+    await choices.first().press("ArrowDown");
+    assert.equal(await choices.nth(1).isChecked(), true);
+    if (phone) await check.tap();
+    else await check.press("Enter");
+    assert.match(await verdict.getByRole("status").innerText(), /best match/);
+    assert.equal(await verdict.locator("details").getAttribute("open"), "");
+    await summary.scrollIntoViewIfNeeded();
+    await capture(page, "conclusion-" + width);
+
+    await page.goBack();
+    await bitePanel.waitFor();
     await page.goBack();
     await jawPanel.waitFor();
     await tooth.click();
@@ -163,7 +187,13 @@ async function checkFallback(browser) {
     assert.equal(await staticPage.getByRole("tablist").count(), 0);
     await staticPage.getByRole("link", { name: "Compare with the bite marks" }).press("Enter");
     await staticPage.waitForURL(marine + "#marine-bite-marks");
-    console.log("Direct bite link, blocked 3D model, and no-JavaScript evidence passed");
+    await staticPage.getByRole("link", { name: "Make your call" }).press("Enter");
+    await staticPage.waitForURL(marine + "#marine-verdict");
+    const verdict = staticPage.getByRole("region", { name: "Make your call" });
+    await verdict.locator("summary").press("Enter");
+    assert.equal(await verdict.locator("details").getAttribute("open"), "");
+    assert.match(await verdict.innerText(), /exact attacker.*uncertain/);
+    console.log("Direct bite link, blocked 3D model, and no-JavaScript evidence and conclusion passed");
   } finally {
     await staticPage.close();
   }

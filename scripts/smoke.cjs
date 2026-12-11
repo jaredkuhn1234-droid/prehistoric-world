@@ -99,6 +99,8 @@ async function check(browser, name, viewport, reducedMotion) {
   assert.match(await page.locator("#map-detail").textContent(), /Healed hadrosaur tail.*Hell Creek Formation/s);
   await page.locator("#map-controls").getByRole("button", { name: "Scotty", exact: true }).click();
   assert.match(await page.locator("#map-detail").textContent(), /Scotty.*Frenchman Formation/s);
+  await page.locator("#map-controls").getByRole("button", { name: "AMNH 5027", exact: true }).click();
+  assert.match(await page.locator("#map-detail").textContent(), /New York.*replica.*Knuthenborg Safaripark/s);
   await page.locator("#map-markers .exhibit-marker").nth(1).click();
   assert.match(await page.locator("#map-detail").textContent(), /SUE.*Hell Creek Formation/s);
 
@@ -128,6 +130,7 @@ async function check(browser, name, viewport, reducedMotion) {
   assert.ok(Math.abs(animalBounds.baseline - 245) < 0.01);
   await page.locator("#units").click();
   assert.match(await page.locator(".scale-board").textContent(), /39\.4 ft/);
+  assert.equal(await page.locator("#hip-height").textContent(), "≈13 ft");
   assert.equal(await page.locator("#units").evaluate(button => button === document.activeElement), true);
   await page.locator("#units").click();
   assert.match(await page.locator(".scale-board").textContent(), /1\.75 m/);
@@ -139,6 +142,10 @@ async function check(browser, name, viewport, reducedMotion) {
   assert.match(await page.locator(".scale-board").textContent(), /Triceratops · 26\.2 ft/);
   await page.locator("[data-period=triassic]").click();
   assert.match(await page.locator("#period-detail").textContent(), /earliest dinosaurs/);
+  await page.locator("[data-period=jurassic]").click();
+  assert.match(await page.locator("#period-detail").textContent(), /201–143/);
+  await page.locator("[data-period=cretaceous]").click();
+  assert.match(await page.locator("#period-detail").textContent(), /143–66/);
   await page.locator("#search").fill("tyrannosaurus");
   assert.equal(await page.locator("#results a").count(), 1);
   await page.locator("#search").fill("herbivore");

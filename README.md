@@ -82,11 +82,11 @@ Run `node scripts/narrated-tour-smoke.cjs` against the local server to check aud
 - The Triceratops page uses original generated entrance artwork, licensed fossil photographs, and a public-domain outline adapted from Slate Weasel. Its map pins use the precision published by each institution, ranging from country subdivision to county. The exhibit credits the original sources.
 - The fossil atlas uses modern regional markers with published specimen references. The optional rock layer is a generalized crop of the [USGS State Geologic Map Compilation](https://doi.org/10.5066/F7WH2N65), restricted to units named exactly Hell Creek Formation or Lance Formation. Rebuild it with the countries, borders, and SGMC GeoJSON files as the three arguments to `scripts/build-map.py`.
 - The Late Cretaceous views use regional crops of `Data/png_equirect/equirectangular_80.png` and `equirectangular_70.png` from [Kocsis and Scotese’s PaleoCoastlines v7.1](https://doi.org/10.5281/zenodo.4297693) under CC BY 4.0. Both use the same crop (1200 × 792 at +650+135) so the reconstructions can be compared.
-- Anatomy and the 3D tour share fossil photo metadata and attribution in `data/trex-fossils.js` and `fossil-evidence.js`. In the 3D viewer, AMNH 5027 remains the scanned mount and the evidence panel names its separately photographed specimens.
+- Anatomy and the 3D tour share fossil photo metadata and attribution in `data/trex-fossils.js` and `fossil-evidence.js`. The 3D scan is the Rigsters replica from Knuthenborg Safaripark. AMNH 5027 is a separate fossil mount in New York. Each evidence caption identifies its own specimen.
 
 ### Growing Up T. rex
 
-The growth exhibit in Life History compares femoral circumference for TCMI 2003.66.1 and FMNH PR 2081 using Zanno and Napoli’s [Supplementary Information, sections SI.1.6 and SI.5.b.iv](https://doi.org/10.1038/s41586-025-09801-6). The wider comparison uses a shared 0–60 cm scale. SUE’s age is a published estimate and the younger specimen’s preserved growth cycles provide a lower bound.
+The growth exhibit in Life History compares femoral circumference for TCMI 2003.66.1 and FMNH PR 2081 using Zanno and Napoli’s [Supplementary Information, section SI.5.b](https://doi.org/10.1038/s41586-025-09801-6). The comparison uses a shared 0–60 cm scale. SUE’s age is a published estimate. The TCMI specimen’s preserved growth cycles provide a lower bound.
 
 The three microscope views use [figure 3 from Woodward, Myhrvold and Horner (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12811967/#fig-3), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site crops the original figure into its three panels in CSS, retaining the arrows and scale bars. Run `node scripts/fossil-growth-smoke.cjs` to verify the scale, interactions and evidence links.
 
@@ -97,6 +97,8 @@ Both exhibit pages use the same chapter navigation. On narrow screens, the **Cha
 ### Standard for new species exhibits
 
 Use the T. rex and Triceratops pages as references for a sourced account of classification, anatomy, size, feeding, habitat, growth, fossil discoveries and open scientific questions. Distinguish photographs of fossils from reconstructions, estimates and hypotheses. Where a documented, reusable 3D model exists, give it anatomy stops paired with specimen evidence and a labeled static fallback. Test the page and interactive features at desktop and phone widths.
+
+Use the [source review](docs/science-review.md) to track support for claims and identify the original figures, measurements, specimen records, and scope of each comparison.
 
 ## Exhibit ambience
 
@@ -128,10 +130,10 @@ The scene images are original speculative reconstructions. The Hell Creek fossil
 
 Run `node scripts/habitat-exhibit-smoke.cjs` to check the entrance, switch, fossil evidence, history, ambience and no-JavaScript fallback.
 
-### How Mosasaurus hunted
+### Mosasaurus fossil investigation
 
-The marine investigation pairs an original tooth reconstruction, a documented fossil jaw photograph, and an original diagram of two published fossil punctures. The keyboard- and touch-accessible Tooth / Jaw / Bite marks switch keeps the evidence together. The teaching crown loads on request. Its two hotspots use positions sampled from that mesh, with matching feature notes on the static preview. The bite view distinguishes the proposed predator from evidence of healing.
+The marine investigation pairs an original tooth reconstruction, a documented fossil jaw photograph, and an original diagram of two published fossil punctures. Follow Tooth, Jaw, and Bite marks to the conclusion check. Feedback explains how healing and tooth shape answer different questions. The published conclusion is also readable without JavaScript. The teaching crown loads on request. Its two hotspots use positions sampled from that mesh, with matching feature notes on the static preview.
 
-Run `node scripts/marine-investigation-smoke.cjs` to check the tabs, evidence, model hotspots, photograph enlargement and fallback.
+Run `node scripts/marine-investigation-smoke.cjs` to check the tabs, evidence, model hotspots, photograph enlargement, conclusion feedback, and fallback.
 
 The Jaw view includes an original schematic of the front upper jaw informed by [Street and Caldwell](https://doi.org/10.1017/S0016756816000236) and [Goolaerts’s comparison of the front premaxillary pair with punctures S1 and S2](https://doi.org/10.20341/gb.2025.011). Tooth spacing in the diagram is illustrative. The comparison link uses the Bite marks fragment and works as a normal anchor when JavaScript is unavailable.

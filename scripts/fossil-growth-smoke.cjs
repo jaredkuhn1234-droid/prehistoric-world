@@ -18,7 +18,7 @@ async function checkGrowth(browser, width) {
     await page.goto(exhibitURL);
     const exhibit = page.getByRole("region", { name: "Growing Up T. rex" });
     const specimens = exhibit.getByRole("group", { name: "Compare specimens" });
-    const younger = specimens.getByRole("button", { name: "Younger T. rex 53.5 cm" });
+    const tcmi = specimens.getByRole("button", { name: "TCMI specimen 53.5 cm" });
     const sue = specimens.getByRole("button", { name: "SUE ≈57.4 cm" });
     const age = exhibit.locator("#growth-age");
     const microscope = exhibit.getByRole("group", { name: "Microscope magnification" });
@@ -42,19 +42,19 @@ async function checkGrowth(browser, width) {
         await page.screenshot({ path: process.env.EXHIBIT_SCREENSHOTS + "/growth-entry-" + width + ".png" });
       }
     }
-    assert.equal(await younger.getAttribute("aria-pressed"), "true");
+    assert.equal(await tcmi.getAttribute("aria-pressed"), "true");
     await age.getByRole("heading", { name: "At least 12 growth cycles" }).waitFor();
 
     const proportions = await specimens.locator(".growth-ruler span").evaluateAll(bars =>
       bars.map(bar => bar.getBoundingClientRect().width / bar.parentElement.clientWidth)
     );
-    assert.ok(Math.abs(proportions[0] - 53.5 / 60) < .01, "Younger femur should use the 60 cm scale");
+    assert.ok(Math.abs(proportions[0] - 53.5 / 60) < .01, "The TCMI femur should use the 60 cm scale");
     assert.ok(Math.abs(proportions[1] - 57.4 / 60) < .01, "SUE should use that same scale");
 
     const choose = button => mobile ? button.tap() : button.press("Enter");
     await choose(sue);
     assert.equal(await sue.getAttribute("aria-pressed"), "true");
-    assert.equal(await younger.getAttribute("aria-pressed"), "false");
+    assert.equal(await tcmi.getAttribute("aria-pressed"), "false");
     await age.getByRole("heading", { name: "About 28 years at death" }).waitFor();
     assert.equal(await age.getByRole("heading").count(), 1);
     if (process.env.EXHIBIT_SCREENSHOTS) {
