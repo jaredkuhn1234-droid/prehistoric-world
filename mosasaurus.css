@@ -39,8 +39,62 @@
 .marine-columns .marine-tooth-status { color: var(--muted); margin: 8px 0 0 }
 .marine-tooth-status:empty { display: none }
 
+.marine-scale-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 20px;
+}
+.marine-scale-figure { min-width: 0; margin: 0 }
+.marine-scale-figure svg {
+  display: block;
+  width: 100%;
+  background: #dbe9e7;
+}
+.marine-scale-figure figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.marine-scale-notes { border-top: 1px solid var(--rule); padding-top: 12px }
+.marine-scale-notes h3 { margin: 0 0 7px }
+.marine-scale-notes p { margin: 0 0 12px }
+.marine-atlas { align-items: start }
+.marine-atlas .exhibit-marker {
+  background: #102936;
+  width: 27px;
+  height: 27px;
+  font-weight: 650;
+}
+.marine-atlas .exhibit-marker.selected {
+  background: var(--gold);
+  color: var(--bg);
+}
+.marine-atlas .exhibit-marker::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+.marine-atlas #map-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.marine-atlas #map-controls button {
+  min-height: 44px;
+  border-color: #69919c;
+}
+.marine-atlas #map-controls button[aria-pressed="false"] { background: #112831 }
+.marine-atlas #map-controls button:hover { border-color: var(--gold) }
+.marine-atlas .exhibit-detail { min-height: 0 }
+.marine-atlas .exhibit-detail h3 { margin: 6px 0 9px }
+
 @media (max-width: 760px) {
   .marine-columns { grid-template-columns: minmax(0, 1fr) }
+  .marine-scale-layout { grid-template-columns: minmax(0, 1fr); gap: 14px }
+  .marine-atlas { gap: 12px }
+  .marine-atlas #map-controls button { padding-inline: 6px }
   .marine-hero { min-height: 78svh }
   .marine-hero .hero-scene img { object-position: 49% 25% }
   .marine-hero::after { background: linear-gradient(0deg, #09141bf7 0%, #09141b9c 38%, transparent 75%) }

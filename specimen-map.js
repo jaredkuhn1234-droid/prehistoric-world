@@ -1,4 +1,8 @@
-export function mountSpecimenMap(sites) {
+function projectWesternNorthAmerica([lon, lat]) {
+  return [(lon + 130) * 100 / 45, (59 - lat) * 100 / 30];
+}
+
+export function mountSpecimenMap(sites, project = projectWesternNorthAmerica) {
   const controls = document.querySelector("#map-controls");
   const markers = document.querySelector("#map-markers");
   const leaders = document.querySelector("#map-leaders");
@@ -41,8 +45,7 @@ export function mountSpecimenMap(sites) {
     buttons.push(button);
     controls.append(button);
 
-    const [lon, lat] = site.point;
-    const anchor = [(lon + 130) * 100 / 45, (59 - lat) * 100 / 30];
+    const anchor = project(site.point, site);
     const [dx, dy] = site.offset || [0, 0];
     const x = anchor[0] + dx;
     const y = anchor[1] + dy;
