@@ -246,6 +246,55 @@
 }
 .hunt-jump:hover { background: #204653 }
 
+.hunt-verdict {
+  max-width: 690px;
+  margin: clamp(20px, 4vw, 42px) 0 0;
+  padding-left: clamp(12px, 2.5vw, 24px);
+  border-left: 2px solid var(--gold);
+}
+.hunt-verdict h3 { margin: 0 0 10px }
+.hunt-verdict fieldset { padding: 0; border: 0; margin: 0 0 10px; min-width: 0 }
+.hunt-verdict legend { padding: 0; margin-bottom: 9px; font-weight: 650 }
+.hunt-verdict label {
+  position: relative;
+  display: block;
+  min-height: 44px;
+  padding: 9px 10px 9px 38px;
+  margin-bottom: 5px;
+  border: 1px solid var(--rule);
+  background: #112831;
+  cursor: pointer;
+}
+.hunt-verdict label:has(input:checked) { border-color: var(--gold); background: #183642 }
+.hunt-verdict label:focus-within { outline: 2px solid var(--gold); outline-offset: 2px }
+.hunt-verdict input {
+  position: absolute;
+  top: 14px;
+  left: 11px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+.hunt-verdict button {
+  min-height: 44px;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 650;
+}
+.hunt-feedback { margin: 8px 0 0; color: var(--gold) }
+.hunt-finding { margin-top: 12px }
+.hunt-finding summary {
+  min-height: 44px;
+  padding-block: 8px;
+  color: var(--gold);
+  cursor: pointer;
+}
+.hunt-finding dl { margin: 4px 0 10px }
+.hunt-finding dt { font-weight: 650 }
+.hunt-finding dd { margin: 0 0 8px; color: var(--muted) }
+
 @media (max-width: 760px) {
   main > .marine-investigation { scroll-margin-top: 58px }
   .marine-investigation h2 { font-size: clamp(31px, 8vw, 43px) }

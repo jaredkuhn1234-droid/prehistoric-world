@@ -107,7 +107,8 @@ async function checkHabitat(browser, width) {
     await scan.waitFor();
     await page.waitForFunction(() => document.querySelector("#sea-fossil img").naturalWidth > 0);
     assert.equal(await evidence.getByRole("link", { name: /Goolaerts/ }).getAttribute("href"), "https://doi.org/10.20341/gb.2025.011");
-    assert.match(await evidence.innerText(), /led the researcher to propose/);
+    assert.match(await evidence.innerText(), /new skeletal material formed/);
+    assert.match(await evidence.innerText(), /what might have bitten it/);
     const enlarge = evidence.getByRole("link", { name: /Enlarge diagram/ });
     await enlarge.click();
     const viewer = page.getByRole("dialog", { name: "What bit this sea urchin?" });
@@ -119,7 +120,7 @@ async function checkHabitat(browser, width) {
     await page.keyboard.press("Escape");
     await viewer.waitFor({ state: "hidden" });
     assert.equal(await enlarge.evaluate(link => link === document.activeElement), true);
-    assert.equal(await sea.getByRole("link", { name: "Explore the Mosasaurus exhibit" }).getAttribute("href"), "mosasaurus.html");
+    assert.equal(await sea.getByRole("link", { name: "Work through the Mosasaurus case" }).getAttribute("href"), "mosasaurus.html#marine-fossil");
 
     await switchToLand.click();
     await land.waitFor();

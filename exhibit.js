@@ -1,4 +1,4 @@
-import { anatomy, localities, research } from "./data/trex-exhibit.js?v=0.16.0";
+import { anatomy, localities, research } from "./data/trex-exhibit.js?v=0.24.0";
 import { fossilExamples, skullDetails } from "./data/trex-fossils.js?v=0.10.0";
 import { renderFossil } from "./fossil-evidence.js?v=0.10.2";
 import { mountSpecimenMap } from "./specimen-map.js";
