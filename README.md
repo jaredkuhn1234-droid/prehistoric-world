@@ -14,6 +14,8 @@ With Playwright and Chromium available, run `node scripts/smoke.cjs` against the
 
 ## Artwork and data
 
+The public [credits and reuse page](credits.html) records source items, adaptations, and license versions. Keep its credits and the relevant exhibit caption current when an asset changes. Third-party licenses apply to their respective materials.
+
 - The entrance uses original generated art. It depicts a speculative floodplain scene and life reconstruction. Desktop and mobile WebP files are served locally.
 - The anatomy plate uses side and top views of [Scott A. Hartman’s skeletal reconstruction of SUE](https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Sue_skeletal_reconstruction.png), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The local WebP views and labeled skull, jaw and teeth close-ups are cropped and omit the original panel labels and scale bar. The [photo of SUE’s original skull by Rklawton](https://commons.wikimedia.org/wiki/File:Sues_original_head.jpg) is resized and distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The black scale silhouette is the SUE (FMNH PR 2081) outline isolated, cropped and recolored from [Tyrannosaurus specimens by KoprX](https://commons.wikimedia.org/wiki/File:Tyrannosaurus_specimens.svg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The chart uses 50 SVG units per metre, with a 12 m animal and 1.75 m person on the same baseline. Both are reference sizes.
 - The modern locator uses public-domain [Natural Earth data](https://www.naturalearthdata.com/about/terms-of-use/). Rebuild it with `python3 scripts/build-map.py COUNTRIES.geojson BOUNDARY_LINES.geojson` using the 110m admin-0 countries and 50m admin-1 boundary lines from [Natural Earth Vector](https://github.com/nvkelso/natural-earth-vector). Markers represent selected fossil discovery regions. No inferred range polygon is displayed.
@@ -32,7 +34,7 @@ The right tibia of “Peter” (Peter_014) is a digital scan by Palaeo3D, archiv
 
 The web mesh was produced with gltfpack 1.3 using `gltfpack -i SOURCE.glb -o assets/models/peter-tibia.glb -si 0.008 -sp -se 0.003`. Recheck the three surface coordinates in `data/peter-tibia.js` if the mesh or its orientation changes.
 
-The locally bundled [model-viewer 4.0.0](https://www.npmjs.com/package/@google/model-viewer/v/4.0.0) and its license are in `assets/vendor`. The module and GLB load only when a visitor chooses to open the model. With the local server running, `node scripts/fossil-viewer-smoke.cjs` exercises the 3D interactions and the fallback using Chromium.
+The locally bundled [model-viewer 4.0.0](https://github.com/google/model-viewer/releases/tag/v4.0.0), its license, and bundled dependency notices are in `assets/vendor`. The module and GLB load only when a visitor chooses to open the model. With the local server running, `node scripts/fossil-viewer-smoke.cjs` exercises the 3D interactions and the fallback using Chromium.
 
 ### Full skeleton tour
 
@@ -113,7 +115,7 @@ Run `node scripts/land-and-sea-smoke.cjs` against the local server to test the e
 
 `land-and-sea.html` compares the Hell Creek floodplain with the shallow sea of the Maastricht region. Open `#land` or `#sea` directly. Both habitat descriptions and fossils remain available without JavaScript. The enhanced switch reuses the wave texture and respects reduced motion. When sound is enabled, the exhibit fades between the two existing tracks and pauses the previous recording.
 
-The scene images are original speculative reconstructions. The Hell Creek fossil leaf reuses the credited field-exhibit photo. The Maastricht fossil asset is cropped to panels A and B of [Stijn Goolaerts’s micro-CT figure of sea urchin IRSNB 11513](https://doi.org/10.20341/gb.2025.011), retaining the figure’s labels and scale bar under the [journal’s CC BY-NC-SA 4.0 license](https://doaj.org/toc/1374-8505). The text distinguishes observed punctures from the proposed identity of the animal that made them.
+The scene images are original speculative reconstructions. The Hell Creek fossil leaf reuses the credited field-exhibit photo. The Maastricht fossil asset is cropped to panels A and B of [Stijn Goolaerts’s micro-CT figure of sea urchin IRSNB 11513](https://doi.org/10.20341/gb.2025.011), retaining the figure’s labels and scale bar under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), a later version permitted by the [publisher’s stated CC BY-NC-SA 3.0 terms](https://popups.uliege.be/1374-8505/index.php?page=presentation). The text distinguishes observed punctures from the proposed identity of the animal that made them.
 
 Run `node scripts/habitat-exhibit-smoke.cjs` to check the entrance, switch, fossil evidence, history, ambience and no-JavaScript fallback.
 
